@@ -219,6 +219,8 @@
                          &nbsp;&nbsp;
                         <asp:RadioButton ID="rdbtahpermission" runat="server" OnCheckedChanged="rdbtahpermission_CheckedChanged" Text="भूधारणा सरकार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्यासाठी परवानगी घेणे दुरुस्ती " AutoPostBack ="true"  />
                         <br />
+                        &nbsp;&nbsp;
+                        <asp:RadioButton ID="testButton1" runat="server" OnCheckedChanged="testpermission_CheckedChanged" Text="git hub testing purposed" AutoPostBack ="true"  />
                         <br />
                         <%--<asp:RadioButton ID="rdb32G" runat="server" OnCheckedChanged ="rdb32G_CheckedChanged" Text ="आदेशाने भूधारणा बदलणे, अनुषंगिक भोगवटा आणि इतर अधिकारात दुरुस्ती करणे" AutoPostBack ="true" />
                          <br />--%>

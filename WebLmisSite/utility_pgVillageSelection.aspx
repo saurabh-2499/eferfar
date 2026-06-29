@@ -187,13 +187,13 @@
                                             </ItemTemplate>
                                         </asp:TemplateField>
 
-                                  <asp:TemplateField HeaderText="प्रलंबित ई-हक्क(pde) अर्ज" >
+                                <%--  <asp:TemplateField HeaderText="प्रलंबित ई-हक्क(pde) अर्ज" >
                                       <ItemStyle HorizontalAlign="Center" VerticalAlign="Middle"  />
                                             <ItemTemplate >
                                                 <asp:ImageButton ID="btnPDE" runat="server"  CssClass="ButtonAsLink"  AlternateText='<%# Bind("pendancy") %>'  CommandName="PDE"
                                                     CommandArgument="<%# ((GridViewRow) Container).RowIndex %>"  />
                                             </ItemTemplate>
-                                        </asp:TemplateField>
+                                        </asp:TemplateField>--%>
                           
                                
                                 <asp:TemplateField HeaderText="सेन्सस कोड" Visible="false">
