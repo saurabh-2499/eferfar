@@ -1,0 +1,161 @@
+﻿
+using System;
+using System.Configuration;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Globalization;
+using System.Data;
+using System.IO;
+using System.Data.Common;
+using ClassLibrary1;
+using Npgsql;
+using NIC.WebLMISLibrary;
+using System.Net;
+using System.Text;
+using System.Web.UI.WebControls;
+
+public partial class rptIncorrectTenure : System.Web.UI.Page
+{
+
+    clsInputEntry objclsInputEntry;
+    clscommonfunedit objclscommonfunedit;
+    clscommonfun objclsCommFun;
+    NIC.WebLMISLibrary.clsCommonFunction objclsCommFunction;
+    protected void page_Init(object sender, EventArgs e)
+    {
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+        objclsCommFunction = new clsCommonFunction((clsUser)Session["User"]);
+
+        objclscommonfunedit = new clscommonfunedit((clsUser)Session["User"]);
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            if (!IsPostBack)
+            {
+                if (Convert.ToString(Session["ccode"]) != string.Empty)
+                {
+                    string htmlstring = "";
+
+                    Session["htmlstring"] = htmlstring;
+                    lblIncorrectTenure.Text = getIncorrectTenure();
+
+                }
+                else
+                {
+                    string popupScript = "<script language='javascript'>alert('कृपया, कामाची सुरुवात करण्यापूर्वी गावाची निवड करा.');</script>";
+                    ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                    Response.Redirect("pgVillageSelection.aspx");
+                }
+            }
+
+        }
+        catch (Exception ex)
+        {
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupScript = "<script language='javascript'>alert('" + error + "');</script>";
+            ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+        }
+    }
+
+    public string getIncorrectTenure()
+    {
+        int CurrentMonth = Convert.ToInt32(DateTime.Now.ToString("MM"));
+        int CurrentYear = Convert.ToInt32(DateTime.Now.Year.ToString());
+        StringBuilder sb = new StringBuilder();
+        DateTime dt = new DateTime(2000, CurrentMonth, 1);
+        string sMonthName = dt.ToString("MMMM", CultureInfo.CreateSpecificCulture("mr"));
+        DataSet dsIncorrectTenure = new DataSet();
+        sb.Append("<table cellpadding='0' cellspacing='0' width='100%'>");
+        sb.Append("<tr>");
+        sb.Append("<td style='width: 50%; text-align: right; height: 83px;'  colspan='8'>");
+        sb.Append("<span style='font-family: Sakal Marathi'><strong>अहवाल&nbsp;दिनांक&nbsp;:&nbsp;" + DateTime.Now.ToString("dd/MM/yyyy") + "</strong></span></td>");
+        sb.Append("</tr>");
+        sb.Append("<tr>");
+        sb.Append("<td style='height: 29px; text-align: center;' colspan='8'>");
+        sb.Append("&nbsp;<strong><span style='font-size: 14pt;font-family: Sakal Marathi;'> चुकीची भूधारणा पध्दती असलेल्या सर्व्हे क्रमांकाची यादी </span></strong></td>");
+        sb.Append("</tr>");
+        sb.Append("<hr/>");
+        sb.Append("<tr>");
+
+
+        sb.Append("<td style='width:33%; height: 29px;text-align: left;'>");
+        sb.Append("<span style='font-family: Sakal Marathi'><strong>गाव  : " + Convert.ToString(Session["villagename"]) + "</strong></span></td>");
+
+        sb.Append("<td style='width:33%; height: 29px;text-align: centre;'>");
+        sb.Append("<span style='font-family: Sakal Marathi'><strong>तालुका : " + Convert.ToString(Session["TalukaName"]) + "</strong></span></td>");
+
+        sb.Append("<td style='width:33%; height: 29px;text-align: right;'>");
+        sb.Append("<span style='font-family: Sakal Marathi'><strong>जिल्हा : " + Convert.ToString(Session["DistrictName"]) + "</strong></span></td>");
+        sb.Append("</tr>");
+
+        sb.Append("</table>");
+        sb.Append("<table id='a' border='1' cellpading='0' cellspacing='0' width='100%' bordercolorlight='#000000' bordercolordark='#FFFFFF'>");
+        sb.Append("<thead>");
+        sb.Append("<tr>");
+        sb.Append("<td   style='width:5%; height: 10px;font-family: Sakal Marathi;text-align: center;'><B> &nbsp;अ.क्र.</B>");
+        sb.Append("</td>");
+        sb.Append("<td style='width: 15%;height: 30px;font-family: Sakal Marathi;text-align: center;'><B> &nbsp;सर्व्हे क्रमांक</B>");
+        sb.Append("</td>");
+        sb.Append("<td style='width: 80%;height: 30px;font-family: Sakal Marathi;text-align: center;'><B> &nbsp;भूधारणा कोड</B>");
+        sb.Append("</td>");
+
+
+        sb.Append("</tr>");
+        sb.Append("</thead>");
+        sb.Append("<tbody>");
+
+        dsIncorrectTenure = objclscommonfunedit.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), "select distinct village_name,rtrim(pin||'/'||pin1||'/'||pin2||'/'||pin3||'/'||pin4||'/'||pin5||'/'||pin6||'/'||pin7||'/'||pin8,'/')as survey, tenure_code from " + Convert.ToString(Session["SchemaName"]) + ".form7 f , " + Convert.ToString(Session["SchemaName"]) + ".m_village_census m where  f.ccode='" + Session["ccode"].ToString().Trim() + "' and f.ccode= m.ccode and tenure_code not in (1,2,3,4) group by f.ccode,village_name,pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8,tenure_code ");
+
+        DataSet ds_bobpayment = new DataSet();
+        if (dsIncorrectTenure.Tables[0].Rows.Count > 0)
+        {
+
+            int sr = 1;
+
+            foreach (DataRow dr in dsIncorrectTenure.Tables[0].Rows)
+            {
+                sb.Append("<tr>");
+                sb.Append("<td style='width:5%; height: 10px;font-family: Sakal Marathi;text-align: center;'>&nbsp;" + sr);
+                sb.Append("</td>");
+
+                sb.Append("<td  style='width: 10%; height: 30px;font-family: Sakal Marathi;text-align: center;'>&nbsp;" + Convert.ToString(dr["survey"]));
+                sb.Append("</td>");
+
+                sb.Append("<td  style='width:80%; height: 30px;font-family: Sakal Marathi;text-align: center;'>&nbsp;" + Convert.ToString(dr["tenure_code"]));
+                sb.Append("</td>");
+
+                sr++;
+
+            }
+
+            sb.Append("</tbody>");
+            sb.Append("</table>");
+
+        }
+        else
+        {
+            sb.Append("<tr>");
+            sb.Append("<td colspan ='11' style='height: 29px;font-family: Sakal Marathi;width: 90%;'><center>  माहिती उपलब्ध नाही. </center> ");
+            sb.Append("</td>");
+            sb.Append("</tr>");
+        }
+        sb.Append("</tbody>");
+        sb.Append("</table>");
+
+        return sb.ToString();
+    }
+}

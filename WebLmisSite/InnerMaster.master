@@ -1,0 +1,647 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="master_InnerMaster.master.cs" Inherits="InnerMaster" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mr-IN" xml:lang="mr-IN">
+<head id="Head1" runat="server">
+
+    <script type="text/javascript" language="javascript">
+        javascript: window.history.forward(1)
+    </script>
+
+    <!-- 1  16-12-2015 script for logout when user close the browser-->
+    <script language="JavaScript" type="text/javascript">
+        var x;
+        var y;
+        window.onclick = clicked;
+        window.onkeypress = keypress;
+
+        function clicked() {
+            x = window.event.clientX;
+            y = window.event.clientY;
+        }
+
+        function keypress() {
+            x = 1;
+            y = 1;
+        }
+
+        window.onbeforeunload = windowclose;
+        function windowclose() {//this function is used to alert user that he should log out properly and not just close browser
+            var newwindow;
+            if ((x < 0 || x == undefined) && (y < 0 || y == undefined)) {
+                //if ((window.event.clientX < 0 || window.event.clientX == undefined) && (window.event.clientY < 0 || window.event.clientY == undefined)) {
+                //    alert("कृपया, आपले काम पूर्ण झाल्यावर \"बाहेर पडा/ Log out\" या पर्यायाचा वापर करावा.");
+                    //newwindow = window.open("Logout.aspx", "myWindow", "width=1600, height=996, toolbar = yes, resizable = yes");
+                    //if (newwindow != null && !newwindow.closed && newwindow.closed != undefined) {
+
+                    //    return;
+                    //}
+                    //else
+                    //    windowclose();
+                //}
+            }
+        }
+        function msg() {
+            alert("सदर पर्याय हा https://mahaferfarnas.enlightcloud.com/cdkdcm येथे उपलब्ध करून दिलेला आहे  ");
+        }
+
+        function CheckSign() {//this is activated for every 15 min for checking of DSC if it is attached to user client
+            try {
+                var certificte = new ActiveXObject("pdfSigner.Class1");
+                var c = certificte.certificate_token();
+                var pk = '<%# Session["pk"].ToString() %>';//public key stored in session[pk] and currently sected from activex
+                //are checked if matched then allowed to work / continue else warning 0on incorrect DSC is given with foreceful logout
+                if (c.split('#')[0] == pk) {
+                    // if (certificte.CheckTokenActive(pk))                    {
+                }
+                else {
+                    alert('तुम्ही चुकीची डिजिटल सिग्नेचर वापरात आहात..');
+                    window.location = window.location.protocol + '//' + window.location.hostname + '/eferfar2beta/logout.aspx';
+                }
+            }
+            catch (ex) {
+                alert("An exception occurred !! Error name: " + ex.name + ". Error message: " + ex.message);
+                window.location = window.location.protocol + '//' + window.location.hostname + '/eferfar2beta/logout.aspx';
+            }
+        }
+
+    </script>
+
+
+    <meta name="keywords" content="डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP),बोजा फेरफार ,तहसिलदार,ग्राम महसूल अधिकारी,सर्कल ऑफिसर,तालुका ,जिल्हा,गाव,खाता,वारस,अंगठा तपासनी,७/१२ प्रमाणीत करणे,फ़ेरफ़ार रद्द करणे,
+  तलाठि शेरा,७/१२ पहा" />
+    <title>.::डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP),महाराष्ट्र राज्य::.</title>
+
+    <%--  menu css is dropdown.css , style css for applying common style for all controls stylesheet.css, input.js for javascript for all
+          input validations, 3 meta tags for internet explorer rendering one is UTF-8 for conversion of special characters to UTF-8 >, < &LT etc
+         so proper rendering display--%>
+    <link href="CSS/dropdown.css" rel="stylesheet" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" type="text/css" charset="utf-8" id="themestyle" runat="server" />
+    <link href="CSS/StyleSheet.css" rel="stylesheet" type="text/css" charset="utf-8" />
+    <script src="stylescript/InputCheck.js" type="text/javascript"></script>
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="CSS/MenuStyle.css" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <script  type="text/javascript" src="Javascript/jquery-3.1.1.js"></script>
+</head>
+<body>
+    <form id="form1" runat="server" enctype="multipart/form-data" >
+
+        <%--  <p>   A timeout warning popup will be shown every <%= Session.Timeout -1 %> min. </p>--%>
+        <%-- <uc1:TimeoutControl ID="TimeoutControl1" runat="server" />--%>
+        <asp:ScriptManager ID="ScriptManager1" runat="server" AsyncPostBackTimeout="3600">
+        </asp:ScriptManager>
+
+        <div id="talathiFeader" class="headBG">
+
+            <div class="headMid">
+
+                <div class="depName">
+                    <a href="" class="govLogo">
+                        <img id="HeaderMain1_ImgGovtLogo" style="width: 100px; height: 112px;" title="महाराष्ट्र शासनाचे बोधचिन्ह"
+                            alt="महाराष्ट्र शासनाचे बोधचिन्ह" src="" runat="server" />
+                    </a>
+                </div>
+
+                <div class="depNameR">
+                    <a href="" target="_blank"><span>
+                        <img id="HeaderMain1_ImgEmblem" style="width: 100px; height: 112px;" title="भारत सरकार (भारत सरकारच्या पोर्टलवर)" src="" alt="भारत सरकार (भारत सरकारच्या पोर्टलवर)"
+                            runat="server" /></span> </a>
+                </div>
+
+                <center>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50px; width: 500px; margin-bottom: 5px;">
+
+                        <asp:Label ID="Label3" runat="server" CssClass="header_text1" Text="महाराष्ट्र शासन"></asp:Label>
+                        <br />
+                        <asp:Label ID="Label1" runat="server" Text="डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP)"
+                            CssClass="form_header_txt"></asp:Label>
+                        <br />
+                        <asp:Label ID="Label4" runat="server" Text="ई - फेरफार (आवृत्ती २.४ रिलीज : डिसेंबर २०२४)" CssClass="header_text12"></asp:Label>
+
+                    </div>
+                </center>
+
+                <div class="clear">
+                </div>
+            </div>
+
+            <asp:Panel ID="pnlmenu" runat="server">
+            </asp:Panel>
+
+        </div>
+        <div style="width: 100%; height: 1px;">
+            <img alt='' src="Image/supp.png" style="width: 90%; height: 80px;" />
+        </div>
+        <asp:Panel ID="pnlmenu_sub" CssClass="zindex0" runat="server">
+            <div style="clear: both">
+            </div>
+            <div class="stripe">
+            </div>
+            <div id="Navigation">
+                <div id="Content" class="container_upper">
+                    <asp:Label ID="lblusername" runat="server" CssClass="form_lbl"></asp:Label>
+
+                    <div class="leftPanel">
+                        <asp:SiteMapDataSource ID="SiteMapDataSource1" runat="server" />
+                        <asp:Label ID="Label2" Text="तुम्ही आता येथे आहात:" runat="server"></asp:Label>
+                        <asp:SiteMapPath ID="SiteMapPath1" SiteMapProvider="SiteMapDataSource1" CssClass="sitemap" runat="server">
+                        </asp:SiteMapPath>
+
+                    </div>
+
+                </div>
+                <%--  <a href="Downloads/Release Notes Summary-16092016" target="_blank">Release Notes Summary-16092016</a>--%>
+                <%-- <asp:HyperLink ID="hrlHelpDesk" Target="_blank" CssClass="form_lbl" runat="server" NavigateUrl="~/Downloads/Release Notes Summary-16092016.pdf">Release Notes Summary-16092016</asp:HyperLink>--%>
+            </div>
+            <div style="clear: both">
+            </div>
+
+
+        </asp:Panel>
+
+        <div id='cssleftmenu' style="position: absolute; display: none;">
+            <ul>
+                <li title="DILRMP कामकाजाचे प्रगती अहवाल (Work Status)"><a href='repo_HourlyMIS.aspx' target="_blank"><span>DILRMP कामकाजाचे प्रगती अहवाल (Work Status)</span></a></li>
+
+                <li title="फेरफाराची माहिती भरणे" class='has-sub'><a href='#'><span>फेरफाराची माहिती भरणे</span></a>
+                    <ul>
+                        <li title="अनोंदणीकृत नवीन फेरफार व रि-एन्ट्री नोंद घेणे"><a href='#'><span>अनोंदणीकृत नवीन फेरफार व रि-एन्ट्री नोंद घेणे</span></a>
+
+                            <ul>
+                                <li title="अनोंदणीकृत नवीन फेरफार" class='has-sub'><a href='utility_pgselectMutation.aspx?rid=1'><span>अनोंदणीकृत नवीन फेरफार</span></a></li>
+                                <li title="अनोंदणीकृत फेरफार रि-एन्ट्री"><a href='utility_pgselectNonRegisteredMutation.aspx'><span>अनोंदणीकृत फेरफार रि-एन्ट्री</span></a></li>
+
+                                <%--<li title="हे.आर.चौ.मी. एकक असलेले NA ७/१२ आर.चौ.मी. एकक मध्ये समाविष्ठ करणे"><a href='template_pgNAAreaUnitConversion.aspx'><span>हे.आर.चौ.मी. एकक असलेले NA ७/१२ आर.चौ.मी. एकक मध्ये समाविष्ठ करणे</span></a></li>
+                                <li title="नियंत्रित सत्ता प्रकाराची नोंद " class='last'><a href='sec155_pg1c_mutation.aspx'><span>नियंत्रित सत्ता प्रकाराची नोंद</span></a></li>--%>
+                            </ul>
+                        </li>
+                        <%-- <li title="अ-नोंदणीकृत फेरफार" class='has-sub'><a href='#'><span>अ-नोंदणीकृत फेरफार</span></a>
+                                    <ul>
+
+                                        <li title="हे.आर.चौ.मी. एकक असलेले NA ७/१२ आर.चौ.मी. एकक मध्ये समाविष्ठ करणे"><a href='template_pgNAAreaUnitConversion.aspx'><span>हे.आर.चौ.मी. एकक असलेले NA ७/१२ आर.चौ.मी. एकक मध्ये समाविष्ठ करणे</span></a></li>
+                                        <li title="नियंत्रित सत्ता प्रकाराची नोंद " class='last'><a href='sec155_pg1c_mutation.aspx'><span>नियंत्रित सत्ता प्रकाराची नोंद</span></a></li>
+                                        <li title="क्षेत्र दुरुस्ती आदेश"><a href='sec155_pgAreachangeOrder.aspx'><span>क्षेत्र दुरुस्ती आदेश</span></a></li>
+                                        <li title="भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे"><a href='sec155_pgGovLandOrderDashbord.aspx'><span>भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे</span></a></li>
+                                    </ul>
+                                </li>
+                        --%>
+                        <li title="नोंदणीकृत नवीन फेरफार व रि-एन्ट्री नोंद घेणे" class='has-sub'><a href='utility_pgselectMutation.aspx?rid=1'><span>नोंदणीकृत नवीन फेरफार व रि-एन्ट्री नोंद घेणे</span></a>
+                            <ul>
+
+                                <li title="नोंदणीकृत फेरफार" class='has-sub'><a href='#'><span>नोंदणीकृत दस्त (फेरफार)</span></a>
+                                    <ul>
+                                        <%-- <li title="नोंदणीकृत दस्त (फेरफार)" class='has-sub'><a href='#'><span>नोंदणीकृत दस्त (फेरफार)</span></a>
+                                            <ul>--%>
+                                        <li title="SRO प्राप्त दस्ताची माहिती"><a href='linkage_pgLREntry.aspx'><span>SRO प्राप्त दस्ताची माहिती</span></a></li>
+                                        <li title="नवीन फेरफार तयार करणे"><a href='linkage_pgNoticeVB.aspx'><span>नवीन फेरफार तयार करणे</span></a></li>
+                                        <li title="भाडेपट्टा फेरफारांचे तपशील पाहणे / दुरुस्त करणे"><a href='template_change_deal.aspx'><span>भाडेपट्टा फेरफारांचे तपशील पाहणे / दुरुस्त करणे </span></a></li>
+                                        <li title="फेरफार दुरुस्ती (SKN-TKN)"><a href='linkage_pgSROFailedMutEdit.aspx'><span>फेरफार दुरुस्तीt (SKN-TKN)</span></a></li>
+                                        <li title="सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे "><a href='repo_pgViewRegDocuments.aspx'><span>सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे </span></a></li>
+                                        <li title="सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे (Deleted) "><a href='repo_pgViewRegDocuments.aspx'><span>सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे (Deleted)</span></a></li>
+                                        <li title="सहदुय्यम निबंधकाकडून चुकीची माहिती आलेले दस्त नष्ट करणे."><a href='linkage_pgNameMissmatchDoc.aspx'><span>सहदुय्यम निबंधकाकडून चुकीची माहिती आलेले दस्त नष्ट करणे.</span></a></li>
+                                        <li title="दुय्यम निबंधकाकडे नोंदणीकृत झालेल्या दस्तांना दिलेले परंतु प्रत्यक्षात तयार न झालेले फेरफार क्र.(Blank Mutations)"><a href='repo_reg_empty_nodes.aspx'><span>दुय्यम निबंधकाकडे नोंदणीकृत झालेल्या दस्तांना दिलेले परंतु प्रत्यक्षात तयार न झालेले फेरफार क्र.(Blank Mutations)</span></a></li>
+
+                                        <li title="सहदुय्यम निबंधकाकडून स्किप केलेले दस्त"><a href='linkage_skipped.aspx'><span>सहदुय्यम निबंधकाकडून स्किप केलेले दस्त</span></a></li>
+
+                                        <%-- </ul>--%>
+
+                                        <%-- </li>--%>
+
+
+                                        <%-- <li title="फेरफार कक्ष कडून देणाऱ्यांचे चुकीच्या नावाने आलेले दस्त रद्द करणे." ><a href='pgNameMissmatchDoc.aspx'><span>फेरफार कक्ष कडून देणाऱ्यांचे चुकीच्या नावाने आलेले दस्त रद्द करणे.</span></a></li>
+                        <li title="सहदुय्यम निबंधकाकडून देणाऱ्यांचे चुकीच्या नावाने आलेले दस्तांचा अहवाल." ><a href='pgDeleteDoc.aspx' target="_blank"><span>सहदुय्यम निबंधकाकडून देणाऱ्यांचे चुकीच्या नावाने आलेले दस्तांचा अहवाल.</span></a></li>--%>
+                                    </ul>
+
+
+                                </li>
+                                <li title="नोंदणीकृत फेरफार रि-एन्ट्री"><a href='utility_pgselectRegisterMutation.aspx'><span>नोंदणीकृत फेरफार रि-एन्ट्री</span></a></li>
+
+                                <li title="ग्राम महसूल अधिकारी स्तरावर परत घेतले गेलेल्या SRO दस्तांची नोंद कमी करणे"><a href='linkage_pgSroDuplicate.aspx'><span>ग्राम महसूल अधिकारी स्तरावर परत घेतले गेलेल्या SRO दस्तांची नोंद कमी करणे</span></a></li>
+                            </ul>
+
+
+                        </li>
+                        <li title="चालू फेरफारातील इतर अधिकाराच्या नोंदी समाविष्ट करणे अथवा कंस करणे"><a href='utility_generic_otherrights.aspx'><span>चालू फेरफारातील इतर अधिकाराच्या नोंदी समाविष्ट करणे अथवा कंस करणे</span></a></li>
+
+                        <li title="वारस नोंदवही(गा.न.नं. ६ क)" class='has-sub'><a href='#'><span>वारस नोंदवही(गा.न.नं. ६ क)</span></a>
+                            <ul>
+                                <li title="गाव नमुना ६ क - वारस नोंदवही क्रमांक भरणे"><a href='utility_pgLastWarasNondNoUpdate.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही क्रमांक भरणे</span></a></li>
+                                <li title="गाव नमुना ६ क - वारस नोंदवहीची माहिती भरणे"><a href='template_pgWarasrVFVIRegistration.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवहीची माहिती भरणे</span></a></li>
+                                <%--<li title="गाव नमुना ६ क -  मयताचे नाव कमी करणे नोंदवहीची माहिती भरणे"><a href='template_pgMayatVFVIRegistration.aspx?rid=5'><span>गाव नमुना ६ क - मयताचे नाव कमी करणे नोंदवहीची माहिती भरणे</span></a></li>--%>
+                                <li title="गाव नमुना ६ क - वारस नोंदवही संबंधी वारसांचा अर्ज ,प्रतिज्ञापत्र , मृत्यू दाखला व संबंधित इतर दस्तऐवज अपलोड करणे/पहाणे"><a href='utility_pg6CDocUpload_first.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही संबंधी वारसांचा अर्ज ,प्रतिज्ञापत्र , मृत्यू दाखला व संबंधित इतर दस्तऐवज अपलोड करणे/पहाणे</span></a></li>
+                                <li title="गाव नमुना ६ क - वारस नोंदवही संबंधी वारसाचा स्थानिक चौकशी अहवाल व संबंधित इतर दस्तऐवज अपलोड करणे/पहाणे"><a href='utility_pg6CDocUpload.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही संबंधी वारसाचा स्थानिक चौकशी अहवाल व संबंधित इतर दस्तऐवज अपलोड करणे/पहाणे</span></a></li>
+                                <li title="गाव नमुना ६ क - वारस नोंदवही बघणे"><a href='repo_waras_ferfar_register.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही पहाणे</span></a></li>
+                                <li title="गाव नमुना ६ क - वारस नोंदवही प्रमाणित वारस फेरफारांच्या व्यवहाराची अतिरीक्त माहिती भरणे"><a href='utility_warasDealAdd.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही प्रमाणित वारस फेरफारांच्या व्यवहाराची अतिरीक्त माहिती भरणे</span></a></li>
+				<li title="गाव नमुना ६ क - वारस नोंदवही  अपलोड केलेले दस्तऐवज पहाणे "><a href='utility_pg6CDocview.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही  अपलोड केलेले दस्तऐवज पहाणे</span></a></li>
+                                <li title="प्रमाणित गाव नमुना ६ क - वारस नोंदवहीसाठी फेरफार तयार करणे"><a href='sec155_pgFerfarNoCreation_6cWaras?rid=6'><span>प्रमाणित गाव नमुना ६ क - वारस नोंदवहीसाठी फेरफार तयार करणे</span></a></li>
+                                <<%--li title="प्रमाणित गाव नमुना ६ क - वारस / मयताचे नाव कमी करणे नोंदवहीसाठी फेरफार तयार करणे"><a href='sec155_pgFerfarNoCreation_6cWaras?rid=6'><span>प्रमाणित गाव नमुना ६ क - वारस / मयताचे नाव कमी करणे नोंदवहीसाठी फेरफार तयार करणे</span></a></li>--%>
+                               <%-- <li title="प्रमाणित गाव नमुना ६ क - मयताचे नाव कमी करणे नोंदवहीसाठी फेरफार तयार करणे"><a href='utility_pg6CDocview.aspx?rid=7'><span>प्रमाणित गाव नमुना ६ क - मयताचे नाव कमी करणे नोंदवहीसाठी फेरफार तयार करणे</span></a></li>--%>
+                                <%-- <li title="गाव नमुना ६ क - 9 नोटीस तयार करणे"><a href='notice_pgLrwarasVFVIMutationEntry.aspx'><span>गाव नमुना ६ क - नमुना-9 नोटीस तयार करणे</span></a></li>
+                                 <li title="गाव नमुना ६ क - नोटीस दिल्याच्या तारखा भरणे"><a href='utility_pgselectMutation_warasvfvi.aspx?rid=3'><span>गाव नमुना ६ क - नोटीस दिल्याच्या तारखा भरणे</span></a></li>
+                                <li title="गाव नमुना ६ क - हरकतीचा शेरा भरणे"><a href='utility_pgselectMutation_warasvfvi.aspx?rid=4'><span>गाव नमुना ६ क - हरकतीचा शेरा भरणे</span></a></li>--%>
+                            </ul>
+                        </li>
+
+
+                        <li title="तहसीलदार यांच्या आदेशाचे फेरफार" class='has-sub'><a href='#'><span>तहसीलदार यांच्या आदेशाचे फेरफार</span></a>
+                            <ul>
+                                <li title="कलम १५५ च्या फेरफाराची माहिती भरणे"><a href='sec155_pgCIR.aspx?rid=5'><span>कलम १५५ च्या फेरफाराची माहिती भरणे</span></a></li>
+                                <li title="तहसीलदार यांच्या आदेशाच्या फेरफाराची माहिती भरणे"><a href='sec155_pgCIR_Order.aspx?rid=5'><span>तहसीलदार यांच्या आदेशाच्या फेरफाराची माहिती भरणे</span></a></li>
+                                <li title="फेरफारासाठी तहसीलदार यांची सर्व्हेनिहाय परवानगी"><a href='sec155_pgCIR_Permission.aspx?rid=5'><span>फेरफारासाठी तहसीलदार यांची सर्व्हेनिहाय परवानगी</span></a></li>
+                                <li title="आदेश व परिशिष्ट क पाहणे"><a href='repo_pgReport.aspx'><span>आदेश व परिशिष्ट क पाहणे</span></a></li>
+
+                                <li title="सर्व्हे क्रमांक कलम १५५ आदेशाच्या फेरफारासाठी दुबार उपलब्ध करणे"><a href='sec155_pg155NTimesAllow.aspx'><span>सर्व्हे क्रमांक कलम १५५ आदेशाच्या फेरफारासाठी दुबार उपलब्ध करणे</span></a></li>
+                            </ul>
+                        </li>
+
+                        <li title="आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणे" class='has-sub'><a href='#'><span>आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणे</span></a>
+                            <ul>
+                                <li title="आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणेची माहिती भरणे "><a href='sec155_pgclose712Opennew712.aspx'><span>आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणेची माहिती भरणे</span></a></li>
+                                <li title="आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणे फेरफाराची घोषणा"><a href='sec155_pgCloseOpenSurveyDeclaration.aspx?rid=6'><span>आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करणे फेरफाराची घोषणा</span></a></li>
+                                <li title="आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करण्यासाठी केलेली घोषणा रद्द करणे"><a href='sec155_pgClose712New712DecRevert.aspx?rid=7'><span>आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करण्यासाठी केलेली घोषणा रद्द करणे</span></a></li>
+                                <li title="आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करण्यासाठी केलेले काम रद्द करणे"><a href='sec155_pgClose712New712WorkCancel.aspx?rid=8'><span>आदेशाने जुना ७/१२ बंद व नवीन पोट हिस्सा तयार करण्यासाठी केलेले काम रद्द करणे</span></a></li>
+
+                            </ul>
+                        </li>
+
+
+                        <li title="कलम १५५ आदेशाने खात्यात दुरुस्ती फेरफार" class='has-sub'><a href='#'><span>कलम १५५ आदेशाने खात्यात दुरुस्ती फेरफार</span></a>
+                            <ul>
+                                <li title="कलम १५५ आदेशाने खात्यात दुरुस्तीची माहिती भरणे"><a href='sec155_pgCIR_kdf.aspx?rid=5'><span>कलम १५५ आदेशाने खात्यात दुरुस्तीची माहिती भरणे</span></a></li>
+                                <li title="कलम १५५ आदेशाने खाता दुरुस्तीचे काम संपल्याची घोषणा करणे"><a href='sec155_KhataSurveyWorkDeclaration.aspx'><span>कलम १५५ आदेशाने खाता दुरुस्तीचे काम संपल्याची घोषणा करणे</span></a></li>
+                                <li title="कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे"><a href='sec155_PgTranNoCreation_kdf.aspx'><span>कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे</span></a></li>
+                                <li title="कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी फेरफार क्रमांक तयार करणे"><a href='sec155_pgFerfarNoCreation_kdf.aspx'><span>कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी फेरफार क्रमांक तयार करणे</span></a></li>
+                                <li title="कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी फेरफार रेजीस्टर"><a href='repo_Report6_kdf.aspx'><span>कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी फेरफार रेजीस्टर</span></a></li>
+                                <li title="कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे"><a href='repo_pgReport_kdf.aspx'><span>कलम १५५ आदेशाने खात्यात दुरुस्तीसाठी तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे</span></a></li>
+
+                            </ul>
+                        </li>
+
+
+
+                        <li title="कलम १५५ आदेशाने चुक दुरुस्ती फेरफार" class='has-sub'><a href='#'><span>कलम १५५ आदेशाने चुक दुरुस्ती फेरफार</span></a>
+
+                            <ul>
+                                <li title="मंडळ आधिकारी यांनी प्रमाणीत केलेले परंतू योग्यरीत्या अंमल झाला नाही असे फेरफार क्रमांकांच्या दुरुस्त्या" class='has-sub'><a href='#'><span>मंडळ आधिकारी यांनी प्रमाणीत केलेले परंतू योग्यरीत्या अंमल झाला नाही असे फेरफार क्रमांकांच्या दुरुस्त्या</span></a>
+                                    <ul>
+                                        <li title=" ७/१२ पाहुन सर्व्हे/गट क्रमांकावर १५५ च्या आदेशाने मंजुर फेरफारांची चुक दुरुस्ती करणे"><a href='sec155_pgEh_cdf.aspx'><span>७/१२ पाहुन सर्व्हे/गट क्रमांकावर १५५ च्या आदेशाने मंजुर फेरफारांची चुक दुरुस्ती करणे</span></a></li>
+                                        <li title="तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे"><a href='sec155_PgTranNoCreation_cdf.aspx'><span>तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे</span></a></li>
+                                        <li title="फेरफार क्रमांक तयार करणे"><a href='sec155_pgFerfarNoCreation_cdf.aspx'><span>फेरफार क्रमांक तयार करणे</span></a></li>
+                                        <li title="फेरफार रेजीस्टर"><a href='repo_Report6_cdf.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                                        <li title="तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे"><a href='repo_pgReport_cdf.aspx'><span>तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे</span></a></li>
+                                    </ul>
+                                </li>
+
+                                <li title="ग्राम महसूल अधिकारी यांच्या मार्फत चुक दुरुस्ती फेरफार घेणे" class='has-sub' ><a href='#'><span>ग्राम महसूल अधिकारी यांच्या मार्फत चुक दुरुस्ती फेरफार घेणे</span></a>
+                                    <ul>
+                                        <li title="७/१२ पाहुन सर्व्हे/गट क्रमांकावर चुक दुरुस्ती फेरफार घेणे"><a href='repo_View712_cd.aspx'><span>७/१२ पाहुन सर्व्हे/गट क्रमांकावर चुक दुरुस्ती फेरफार घेणे</span></a></li>
+                                       <%-- <li title="७/१२ पाहुन सर्व्हे/गट क्रमांकावर चुक दुरुस्ती फेरफार घेणे"><a href='#'><span>७/१२ पाहुन सर्व्हे/गट क्रमांकावर चुक दुरुस्ती फेरफार घेणे</span></a></li>--%>
+                                        <li title="तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे"><a href='sec155_PgTranNoCreation_cd.aspx'><span>तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क तयार करणे</span></a></li>
+                                        <li title="फेरफार क्रमांक तयार करणे"><a href='sec155_pgFerfarNoCreation_cd.aspx'><span>फेरफार क्रमांक तयार करणे</span></a></li>
+                                        <li title="फेरफार रेजीस्टर"><a href='repo_Report6_cd.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                                        <li title="तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे"><a href='repo_pgReport_cd.aspx'><span>तहसिलदारांचा दुरुस्त्या मान्येतेचा आदेश व परिशिष्ट क पाहणे</span></a></li>
+                                    </ul>
+                                </li>
+
+
+                            </ul>
+                        </li>
+
+
+                        <li title="वाडीविभाजन" class='has-sub'><a href='#'><span>वाडीविभाजन</span></a>
+                            <ul>
+                                <li title="वाडीविभाजन फेरफार घेणे"><a href='utility_pgselectMutation_wadi.aspx'><span>वाडीविभाजन फेरफार घेणे</span></a></li>
+                                <li title="Wadi Durusti"><a href='template_WadiDurusti.aspx'><span>वाडीविभाजन Duplicate Survey दुरुस्ती</span></a></li>
+                                <li title="Wadi Durusti"><a href='template_WadiDurustiForm7.aspx'><span>वाडीविभाजन Existing Survey दुरुस्ती</span></a></li>
+                                <li title="WadiEditWork"><a href='template_pgWadiEditWork.aspx'><span>वाडी विभाजनाने तयार झालेल्या नवीन गावांचे एडिट चे काम घोषित करणे  </span></a></li>
+                            </ul>
+                        </li>
+                        <li title="कलम १५५  फेरफाराची माहिती रद्द करणे " class='has-sub'><a href='sec155_pg155EntryCancel.aspx'><span>कलम १५५  फेरफाराची माहिती रद्द करणे</span></a> </li>
+                        <%-- <li title="खाता दुरुस्ती दरम्यान प्रमाणित केलेल्या इतर फेरफारांची दुरुस्ती "  onclick="msg();" class='has-sub'><a href='#'><span>खाता दुरुस्ती दरम्यान प्रमाणित केलेल्या इतर फेरफारांची दुरुस्ती </span></a> </li>
+                        --%>
+                    </ul>
+                </li>
+
+                <li title="गाव निवडा"><a href='utility_pgVillageSelection.aspx'><span>गाव निवडा</span></a></li>
+                <li title="" class='has-sub'><a href='#'><span>डॅशबोर्ड</span></a>
+                    <ul>
+                        <li title="डॅशबोर्ड (eFerfar)"><a href='dashboard_pgEntryverify_talathi.aspx'><span>डॅशबोर्ड (eFerfar)</span></a></li>
+                        <li title="डॅशबोर्ड (PDE)"><a href='pde_frm_PdeEntries.aspx'><span>डॅशबोर्ड (PDE)</span></a></li>
+                         <li title="ई-हक्क प्रणालीमध्ये भरलेल्या खातेदारांची माहिती"><a href='PDE_frm_khatedar_profile.aspx'><span>ई-हक्क प्रणालीमध्ये भरलेल्या खातेदारांची माहिती</span></a></li>
+
+                         
+                        <%--  <li title="डॅशबोर्ड (Rejected)"><a href='dashboard_pgEntryverify_talathi_Rejected.aspx'><span>डॅशबोर्ड (Rejected)</span></a></li>--%>
+                    </ul>
+                </li>
+                <li title="नोटीस, हरकत व संवाद" class='has-sub'><a href='#'><span>नोटीस, हरकत व संवाद</span></a>
+                    <ul>
+                        <li title="Upload"><a href='utility_pgUpload.aspx'><span>फेरफारा संबंधी दस्तऐवज अपलोड करणे</span></a></li>
+                         <li title="Upload"><a href='utility_pgUploadedFiles.aspx'><span>फेरफारा संबंधी अपलोडेड दस्तऐवज पाहणे</span></a></li>
+                        <li title="Upload Objection Documents"><a href='utility_pgUploadObjectionDocuments.aspx'><span>फेरफाराच्या हरकती संबंधी दस्तऐवज अपलोड करणे</span></a></li>
+
+                        <li title="आदेश फेरफारातील सर्व सर्व्हे क्रमांक साठवल्याची घोषणा करणे" class='has-sub'><a href='sec155_orderMutationsDeclaration.aspx'><span>आदेश फेरफारातील सर्व सर्व्हे क्रमांक साठवल्याची घोषणा करणे</span></a></li>
+                        <li title="नमुना-9 नोटीस तयार करणे"><a href='notice_pgLrMutationEntry.aspx?rid=2'><span>नमुना-9 नोटीस तयार करणे</span></a></li>
+                         <li title="अपलोड केलेली नोटिस पहाणे"><a href='pgViewUplodedNotice.aspx?rid=3'><span>अपलोड केलेली नोटिस पहाणे</span></a></li>
+                        <li title="नोटीस दिल्याच्या तारखा भरणे"><a href='utility_pgselectMutation.aspx?rid=3'><span>नोटीस दिल्याच्या तारखा भरणे</span></a></li>
+                        <li title="हरकतीचा शेरा भरणे"><a href='utility_pgselectMutation.aspx?rid=4'><span>हरकतीचा शेरा भरणे</span></a></li>
+                        <li title="आदेशावरील स्थगितीची नोंद घेणे"><a href='utility_Adesh_objection.aspx'><span>आदेशावरील स्थगितीची नोंद घेणे</span></a></li>
+
+                        <%--   <li title="मागील ३ वर्षातील फेरफारनिहाय संख्या भरणे"><a href='MutDetails.aspx?rid=5'><span>मागील ३ वर्षातील फेरफारनिहाय संख्या भरणे</span></a></li>
+                        <li title="ई फेरफार प्रश्नमंच"><a href='PgMenu.aspx?rid=6'><span>ई फेरफार प्रश्नमंच</span></a></li>--%>
+                        <li title="फेरफार संवाद"><a href='utility_pgtcchat.aspx'><span>फेरफार संवाद</span></a></li>
+                       
+                        <%-- <li title="फेरफार  घोषणा"><a href='PgDeclarationNameAddInKhata.aspx'><span>फेरफार घोषणा</span></a></li>--%>
+                    </ul>
+                </li>
+                <li title="अहवाल" class='has-sub'><a href='#'><span>अहवाल</span></a>
+                    <ul>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>महत्वाचे अहवाल</span></a>
+                            <ul>
+                                <%-- <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल 6</span></a>
+                                     <ul>
+                                         <li title="७/१२ वरील पोटखराब क्षेत्र खातेदारां समोर नमूद नसलेल्या सर्व्हे क्रमांकांची यादी"><a href='repo_potkharaba_area_not_match.aspx'   target="_blank"><span>७/१२ वरील पोटखराब क्षेत्र खातेदारां समोर नमूद नसलेल्या सर्व्हे क्रमांकांची यादी </span></a></li>
+                                         <li title="खाता प्रकार निहाय सर्व्हे  क्रमांकांची संख्या"><a href='repo_SurveyCountByKhataType.aspx'  target="_blank" ><span>खाता प्रकार निहाय सर्व्हे  क्रमांकांची संख्या</span></a></li>
+                                         
+                                        
+                                         </ul>
+                                    </li>--%>
+                                <li title="अहवाल" class='has-sub'><a href='#'><span>गाव नमुना ७ व फेरफार अभिलेख</span></a>
+                                    <ul>
+                                        <li title="७/१२ पहा"><a href='repo_View712.aspx'><span>गाव नमुना ७ पहा</span></a></li>
+                                        <li title="फेरफार रेजीस्टर"><a href='repo_Report6.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                                        <li title="गाव नमुना ६-अ"><a href='repo_Report6A.aspx'><span>गाव नमुना ६-अ</span></a></li>
+                                        <li title="नमुना-9 नोटीस"><a href='notice_pgNotice9.aspx'><span>नमुना-9 नोटीस</span></a></li>
+                                        <li title="गाव नमुना ८अ"><a href='repo_namuna8a.aspx'><span>गाव नमुना ८अ</span></a></li>
+                                        <li title="गाव नमुना ८ब (Demand)"><a href='repo_8aDemand.aspx'><span>गाव नमुना ८ब (Demand)</span></a></li>
+                                        <li title="गावातील सर्व सर्वेंची इतर अधिकाराची माहिती(updated)"><a href='repo_other_rights_details_new.aspx'><span>गावातील सर्व सर्वेंची इतर अधिकाराची माहिती(updated)</span></a></li>
+
+
+                                    </ul>
+                                </li>
+                                <li title="अहवाल" class='has-sub'><a href='#'><span>ULPIN</span></a>
+                                    <ul>
+                                        <li title="संपूर्ण गावाचा सर्व्हे क्रमांक निहाय ULPIN अहवाल"><a href='repo_ULPINSn.aspx'><span>संपूर्ण गावाचा सर्व्हे क्रमांक निहाय ULPIN अहवाल</span></a></li>
+                                        <li title="फेरफार क्रमांकाचा सर्व्हे क्रमांक निहाय ULPIN अहवाल"><a href='utility_ULPINSearch.aspx'><span>फेरफार क्रमांकाचा सर्व्हे क्रमांक निहाय ULPIN अहवाल</span></a></li>
+                                        <li title="संपूर्ण गावाचा फेरफार क्रमांक निहाय सर्व्हे क्रमांक - ULPIN अहवाल"><a href='repo_ULPINMn.aspx'><span>संपूर्ण गावाचा फेरफार क्रमांक निहाय सर्व्हे क्रमांक - ULPIN अहवाल</span></a></li>
+
+                                    </ul>
+                                </li>
+                                <li title="अहवाल" class='has-sub'><a href='#'><span>खातेदारसंबंधित अहवाल</span></a>
+                                    <ul>
+                                        <li title="खातेदारांची माहिती"><a href='repo_wfrmNamuna-8-A.aspx'><span>खातेदारांची माहिती</span></a></li>
+                                        <li title="खातेदारांची माहिती (सर्व्हे सहित)"><a href='repo_wfrmNamuna_8_A_with_survey.aspx'><span>खातेदारांची माहिती (सर्व्हे सहित)</span></a></li>
+                                        <li title="खातेदारांची माहिती (सर्व्हे सहित) सुधारित"><a href='repo_wfrmNamuna_8_A_with_khataInfo.aspx'><span>खातेदारांची माहिती (सर्व्हे सहित) सुधारित</span></a></li>
+                                        <li title="७/१२ वरील पोटखराब क्षेत्र खातेदारां समोर नमूद नसलेल्या सर्व्हे क्रमांकांची यादी"><a href='repo_potkharaba_area_not_match.aspx' target="_blank"><span>७/१२ वरील पोटखराब क्षेत्र खातेदारां समोर नमूद नसलेल्या सर्व्हे क्रमांकांची यादी </span></a></li>
+                                        <li title="खाता प्रकार निहाय सर्व्हे  क्रमांकांची संख्या"><a href='repo_SurveyCountByKhataType.aspx' target="_blank"><span>खाता प्रकार निहाय सर्व्हे  क्रमांकांची संख्या</span></a></li>
+
+                                        <li title="बंद झालेली व इमॅजिनरी फेरफार असलेल्या  खात्यांची यादी"><a href='repo_wfrmDeadAndImaginaryMutationKhataList.aspx'><span>बंद झालेली व इमॅजिनरी फेरफार असलेल्या  खात्यांची यादी</span></a></li>
+                                        <li title="७/१२ खात्यावरील खातेदारांची संख्या "><a href='repo_Pg712KhataCount.aspx'><span>७/१२ खात्यावरील खातेदारांची संख्या </span></a></li>
+                                        <li title="खाता नोंदणी व ७/१२ वरील खात्यांच्या नावामध्ये फरक असलेल्या खात्यांची माहिती"><a href='repo_PgRptMissMatch.aspx'><span>खाता नोंदणी व ७/१२ वरील खात्यांच्या नावामध्ये फरक असलेल्या खात्यांची माहिती</span></a></li>
+
+                                        <li title="क्षेत्र निहाय खातेदारांची यादी"><a href='repo_rptKhataArea.aspx'><span>क्षेत्र निहाय खातेदारांची माहिती यादी</span></a></li>
+                                        <li title="क्षेत्र निहाय खातेदारांची संख्या"><a href='repo_pgAreaWiseCount.aspx'><span>क्षेत्र निहाय खातेदारांची संख्या</span></a></li>
+                                        <li title="खातेदार नसलेले सर्वे क्रमांक यांची यादी "><a href='repo_PgRptNotKhatedar.aspx'><span>खातेदार नसलेले सर्वे क्रमांक यांची यादी </span></a></li>
+                                        <li title="अहवाल-१, चुकीचे एकक व २० हेक्टर पेक्षा मोठे सर्वे क्रमांक यांची माहिती तयार करणे"><a href='utility_pgPopulateData.aspx'><span>सर्व्हे - खाते माहिती</span></a></li>
+                                        <li title="नावामध्ये क्रमांक असलेल्या खातेदारांची यादी"><a href='repo_ownersNamesWithDigits.aspx'><span>नावामध्ये क्रमांक असलेल्या खातेदारांची यादी </span></a></li>
+                                        <li title="१०० किंवा १०० पेक्षा जास्त खातेदार असलेल्या सर्व्हे क्रमांकांची यादी"><a href='repo_RORWithmorethan100owners.aspx'><span>१०० किंवा १०० पेक्षा जास्त खातेदार असलेल्या सर्व्हे क्रमांकांची यादी </span></a></li>
+                                        <li title="सर्व्हे क्रमांक निहाय खातेदारांची माहिती"><a href='repo_SelectSurveyNo.aspx'><span>सर्व्हे क्रमांक निहाय खातेदारांची माहिती </span></a></li>
+                                        <li title=" गाव निहाय  सरकारी खाती असलेल्या सर्व्हे क्रमांकांची यादी"><a href='repo_ownersNamesWithKeywords.aspx'><span>गाव निहाय सरकारी खाती असलेल्या सर्व्हे क्रमांकांची यादी</span></a></li>
+                                        <li title=" गाव निहाय  सरकारी खाती असलेल्या सर्व्हे क्रमांकांची क्षेत्राची माहिती"><a href='repo_ownersNamesWithKeywordswithArea.aspx'><span>गाव निहाय सरकारी खाती असलेल्या सर्व्हे क्रमांकांची क्षेत्राची माहिती</span></a></li>
+                                        <li title="खाता प्रकार निहाय क्षेत्राची माहिती"><a href='repo_khatatype_area.aspx'><span>खाता प्रकार निहाय क्षेत्राची माहिती</span></a></li>
+
+
+
+
+                                    </ul>
+                                </li>
+                                <li title="अहवाल" class='has-sub'><a href='#'><span>आदेश अहवाल</span></a>
+                                    <ul>
+                                        <li title="तहसीलदारांनी दुरुस्तीसाठी राखीव ठेवलेल्या ( मार्क केलेल्या ) सर्व्हे क्रमांकांची यादी" i><a href='repo_surveyNoReservedByTah.aspx'><span>तहसीलदारांनी दुरुस्तीसाठी राखीव ठेवलेल्या ( मार्क केलेल्या ) सर्व्हे क्रमांकांची यादी</span></a></li>
+                                        <li title="गावातील चालू फेरफार क्रमांकापेक्षा मोठ्या फेरफार क्रमांकांची यादी"><a href='repo_hgherMutNo.aspx'><span>गावातील चालू फेरफार क्रमांकापेक्षा मोठ्या फेरफार क्रमांकांची यादी</span></a></li>
+                                        <li title="गावातील चालू फेरफार क्रमांकापेक्षा कायम केलेल्या मोठ्या फेरफार क्रमांकांची यादी"><a href='repo_ConfirmedHigherMutNo.aspx'><span>गावातील चालू फेरफार क्रमांकापेक्षा कायम केलेल्या मोठ्या फेरफार क्रमांकांची यादी</span></a></li>
+
+
+                                        <li title="डुप्लिकेट  सर्वे क्रमांक यांची यादी "><a href='repo_pgPinalike.aspx'><span>डुप्लिकेट सर्वे क्रमांक यांची यादी </span></a></li>
+                                        <li title="भूधारणा सरकार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्यासाठी तहसीलदारांनी परवानगी दिलेल्या सर्व्हे क्रमांकांची यादी व स्थिती"><a href='repo_GovTenurePermittedStatus.aspx'><span>भूधारणा सरकार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्यासाठी तहसीलदारांनी परवानगी दिलेल्या सर्व्हे क्रमांकांची यादी व स्थिती</span></a></li>
+
+
+
+                                    </ul>
+                                </li>
+                                <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल</span></a>
+                                    <ul>
+                                        <%--   <li title="Mutation Track Report"><a href='rptAllAppMutations.aspx'><span>Mutation Track Report</span></a></li>--%>
+                                        <%-- <li title="ODU मधून घेण्यासाठी उपलब्ध असलेले फेरफार"><a href='rptMissingFerfar.aspx'><span>ODU मधून घेण्यासाठी उपलब्ध असलेले फेरफार</span></a></li>--%>
+                                        <%--<li title="ODU मधुन घेतलेल्या नोंदींचा अहवाल"><a href='repo_pgMutDeal_VI_Detail.aspx'><span>ODU मधुन घेतलेल्या नोंदींचा अहवाल</span></a></li>
+                                <li title="ODU व इफेरफार मधुन घेतलेल्या नोंदींचा अहवाल"><a href='repo_survey_mut_report.aspx'><span>ODU व इफेरफार मधुन घेतलेल्या नोंदींचा अहवाल</span></a></li>--%>
+                                        <li title="फेरफार रेजिस्टर सैनिंग प्रलंबित असलेल्या फेरफार क्रमांकाची यादी"><a href='repo_mutation_register_signing_pendancy.aspx' target="_blank"><span>फेरफार रेजिस्टर सैनिंग प्रलंबित असलेल्या फेरफार क्रमांकाची यादी</span></a></li>
+                                        <li title="अतिरिक्त अहवाल ५ दुरुस्ती अहवाल"><a href='repo_PgAhwal5Correction.aspx' target="_blank"><span>अतिरिक्त अहवाल ५ दुरुस्ती अहवाल</span></a></li>
+
+
+                                        <li title="एडिट आणि रि-एडिट मॉड्युल मध्ये घेतलेल्या फेरफार क्रमांकाची यादी"><a href='repo_edit_reedit_mutation.aspx' target="_blank"><span>एडिट आणि रि-एडिट मॉड्युल मध्ये घेतलेल्या फेरफार क्रमांकाची यादी</span></a></li>
+                                        <li title="चूक दुरुस्ती अथवा खाता दुरुस्ती फेरफार घेऊन प्रमाणित करण्याअगोदर इतर फेरफार प्रमाणित झाले अशा मूळ चूक अथवा खाता फेरफारांची यादी"><a href='repo_cdandkdmutations.aspx' target="_blank"><span>चूक दुरुस्ती अथवा खाता दुरुस्ती फेरफार घेऊन प्रमाणित करण्याअगोदर इतर फेरफार प्रमाणित झाले अशा मूळ चूक अथवा खाता फेरफारांची यादी</span></a></li>
+                                        <li title="दुय्यम निबंधक अहवाल"><a href='repo_SRODetails.aspx' target="_blank"><span>दुय्यम निबंधक अहवाल</span></a></li>
+                                        <li title="प्रमाणित झालेल्या फेरफार क्रमांकांची यादी"><a href='repo_CertifiedMutationList.aspx'><span>प्रमाणित झालेल्या फेरफार क्रमांकांची यादी</span></a></li>
+                                        <li title="डीजिटल स्वाक्षरी प्रमाणपत्र (DSC Token) वापर समाप्त (Expiry) चा अहवाल"><a href='repo_DSCDetails.aspx' target="_blank"><span>डीजिटल स्वाक्षरी प्रमाणपत्र (DSC Token) वापर समाप्त (Expiry) चा अहवाल</span></a></li>
+
+                                    </ul>
+                            </ul>
+                        </li>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>क्षेत्र अहवाल </span></a>
+                            <ul>
+                        </li>
+
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>बिनशेती क्षेत्र अहवाल </span></a>
+                            <ul>
+                                <li title="3"><a href='repo_pgAreaReport3.aspx'><span>बिनशेती  ७/१२ची यादी ज्यांचे क्षेत्र ९९ पेक्षा जास्त आहे व ज्यांचे एकक   आर. चौ. मी. आहे</span></a></li>
+                                <li title="4"><a href='repo_pgAreaReport4.aspx'><span>बिनशेती  ७/१२ची यादी ज्यांचे क्षेत्र २० पेक्षा जास्त आहे व ज्यांचे एकक  हेक्टर आहे</span></a></li>
+                                <%--<li title="5"><a href='repo_pgAreaReport5.aspx'><span>बिनशेती  ७/१२ची यादी ज्यांचे क्षेत्र ९९९ पेक्षा जास्त आहे व ज्यांचे एकक   आर. चौ. मी. आहे</span></a></li>
+                                         <li title="6"><a href='repo_pgAreaReport6.aspx'><span>बिनशेती  ७/१२ची यादी ज्यांचे क्षेत्र ९९९ पेक्षा जास्त आहे व ज्यांचे एकक  हेक्टर आहे </span></a></li>--%>
+                            </ul>
+                        </li>
+
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>कृषिक क्षेत्र अहवाल </span></a>
+                            <ul>
+                                <li title="1"><a href='repo_pgAreaReport1.aspx'><span>कृषिक ७/१२ची यादी ज्यांचे क्षेत्र २० पेक्षा जास्त आहे व ज्यांचे एकक हेक्टर आहे </span></a></li>
+                                <li title="2"><a href='repo_pgAreaReport2.aspx'><span>कृषिक ७/१२ची यादी ज्यांचे क्षेत्र ९९ पेक्षा जास्त आहे व ज्यांचे एकक आर. चौ. मी. आहे </span></a></li>
+
+                            </ul>
+                        </li>
+                        <%--   <li title="Mutation Track Report"><a href='rptAllAppMutations.aspx'><span>Mutation Track Report</span></a></li>--%>
+
+
+                        <li title="7"><a href='repo_pgAreaReport7.aspx'><span>गावातील सर्व कृषिक व बिनशेती ७/१२ची यादी ज्यांचे एकक हेक्टर किंवा आर.चौ.मी. आहे </span></a></li>
+                        <li title="कृषिक ७/१२ चे क्षेत्र २० हेक्टर पेक्षा जास्त,अकृषिक ७/१२ चे क्षेत्र ९९ आर पेक्षा जास्त असुन सदर क्षेत्र व एकक बरोबर असल्याचे , तहसीलदारांनी अमान्य केलेल्या सर्व्हे क्रमांकाची यादी"><a href='repo_BigSurveyKramank.aspx' target="_blank"><span>कृषिक ७/१२ चे क्षेत्र २० हेक्टर पेक्षा जास्त,अकृषिक ७/१२ चे क्षेत्र ९९ आर पेक्षा जास्त असुन सदर क्षेत्र व एकक बरोबर असल्याचे , तहसीलदारांनी अमान्य केलेल्या सर्व्हे क्रमांकाची यादी</span></a></li>
+                        <li title="सर्व्हे क्रमांक अहवाल - १ मध्ये असुन कृषिक ७/१२ चे क्षेत्र २० हेक्टर पेक्षा जास्त अथवा अकृषिक ७/१२ चे क्षेत्र ९९ आर पेक्षा जास्त  असलेले,  फेरफार घेण्यासाठी तहसीलदारांनी अमान्य केलेल्या सर्व्हे क्रमांकाची यादी "><a href='repo_BigSurveyKramankInAhwal1.aspx' target="_blank"><span>सर्व्हे क्रमांक अहवाल - १ मध्ये असुन कृषिक ७/१२ चे क्षेत्र २० हेक्टर पेक्षा जास्त अथवा अकृषिक ७/१२ चे क्षेत्र ९९ आर पेक्षा जास्त  असलेले,  फेरफार घेण्यासाठी तहसीलदारांनी अमान्य केलेल्या सर्व्हे क्रमांकाची यादी </span></a></li>
+                        <li title="क्षेत्र निहाय सर्व्हे क्रमांकाची यादी"><a href='repo_rpthectorarea.aspx'><span>क्षेत्र निहाय सर्व्हे क्रमांकाची यादी</span></a></li>
+                        <li title="७/१२ वरील आणेवारी व क्षेत्रातील फरक आसलेली खाती"><a href='repo_PgRptAnevariAndAreaDifference.aspx'><span>७/१२ वरील आणेवारी व क्षेत्रातील फरक आसलेली खाती</span></a></li>
+                        <li title="क्षेत्र दुरुस्ती आदेश"><a href='sec155_pgAreachangeOrder.aspx'><span>क्षेत्र दुरुस्ती आदेश</span></a></li>
+                    </ul>
+                </li>
+
+                <li title="अहवाल" class='has-sub'><a href='#'><span>भूधारणा प्रकार अहवाल </span></a>
+                    <ul>
+                        <%--   <li title="Mutation Track Report"><a href='rptAllAppMutations.aspx'><span>Mutation Track Report</span></a></li>--%>
+                        <li title="1"><a href='repo_pgTenureReport1.aspx'><span>भूधारणा प्रकार १ अहवाल </span></a></li>
+                        <li title="2"><a href='repo_pgTenureReport2.aspx'><span>भूधारणा प्रकार २ अहवाल </span></a></li>
+                        <li title="3"><a href='repo_pgTenureReport3.aspx'><span>भूधारणा प्रकार सरकार  </span></a></li>
+                        <li title="4"><a href='repo_pgTenureReport4.aspx'><span>भूधारणा प्रकार सरकारी पट्टेदार </span></a></li>
+                        <li title="भूधारणा :भोगवटदार -१  व १ क मध्ये असलेले सर्वे क्रमांक"><a href='repo_PgRptBhudharnaBhogavatdar1.aspx'><span>भूधारणा :भोगवटदार -१  व १ क मध्ये असलेले सर्वे क्रमांक</span></a></li>
+                        <li title="भोगवटादार वर्ग 1 -उपप्रकार असलेल्या सर्व्हे क्रमांकाची यादी"><a href='repo_Tenure1withsubcode.aspx' target="_blank"><span>भोगवटादार वर्ग 1 -उपप्रकार असलेल्या सर्व्हे क्रमांकाची यादी</span></a></li>
+                        <li title="भूधारणा :भोगवटदार -२ व १ क मध्ये नसलेले सर्वे क्रमांक"><a href='repo_PgRptBhudharnaBhogavatdar2.aspx'><span>भूधारणा :भोगवटदार -२  व १ क मध्ये नसलेले सर्वे क्रमांक</span></a></li>
+                        <li title="१क च्या जमीनींची यादी "><a href='repo_rptTenureChangeAll.aspx' target="_blank"><span>१क च्या जमीनींची यादी </span></a></li>
+                        <li title="चुकीची भूधारणा पध्दती असलेल्या सर्व्हे क्रमांकाची यादी"><a href='repo_IncorrectTenure.aspx' target="_blank"><span>चुकीची भूधारणा पध्दती असलेल्या सर्व्हे क्रमांकाची यादी</span></a></li>
+                        <li title="भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे"><a href='sec155_pgGovLandOrderDashbord.aspx'><span>भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे</span></a></li>
+                    </ul>
+                </li>
+
+
+                 <li title="अहवाल" class='has-sub'><a href='#'><span>सरकारी जमिनींचा अहवाल</span></a>
+                    <ul>
+                        <%--   <li title="Mutation Track Report"><a href='rptAllAppMutations.aspx'><span>Mutation Track Report</span></a></li>--%>
+                        <li title="1"><a href='repo_sarakrOwner.aspx'><span>सरकारी जमिनींचा अहवाल </span></a></li>
+                       
+                    </ul>
+                </li>
+
+
+            </ul>
+
+
+            <li title="खाता संबंधित माहिती" class='has-sub'><a href='#'><span>खाता संबंधित माहिती</span></a>
+
+                <ul>
+                     <li title="repo_possible_duplicate_khata"><a href='rptSameNamesDifferentKhataOnSameSurvey28A.aspx' target="_blank"><span>२८ (अ) : डुप्लिकेट खात्यांचा अहवाल</span></a></li>
+                   
+                    <li title="repo_possible_duplicate_khata"><a href='repo_possible_duplicate_khata.aspx' target="_blank"><span>२८ (ब) : संभाव्य डुप्लिकेट खात्यांचा अहवाल</span></a></li>
+                    <li title="khata seperation"><a href='utility_pgKhataSeperation.aspx'><span>फेरफारामुळे होणारे खाते विभाजन</span></a></li>
+                    <li title="नविन खाते तयार करणे"><a href='utility_khata_creation.aspx'><span>नविन खाते तयार करणे</span></a></li>
+                    <li title="खाते एकत्रिकरण "><a href='pgChangeKhata.aspx'><span>खाते एकत्रिकरण</span></a></li>
+                  <%--   <li title="गावाची खाता क्रमांक पुनर्रचना करणे"><a href='utility_pgKhataRearrangement.aspx'><span>गावाची खाता क्रमांक पुनर्रचना करणे</span></a></li>--%>
+
+
+                    
+                </ul>
+            </li>
+
+            <li title="इतर" class='has-sub'><a href='#'><span>इतर</span></a>
+                <ul>
+                    <%-- <li title="फेरफार संवाद"><a href='utility_pgtcchat.aspx'><span>फेरफार संवाद</span></a></li>--%>
+                      <%-- <li title="Document Retrieval System"><a href='utility_doc_retrieval_system.aspx'><span>Document Retrieval System</span></a></li>
+                    <li title="View Document Files"><a href='utility_doc_retrieval_system_ViewFiles.aspx'><span>View Document Files</span></a></li>--%>                   
+                   <li title="चुकीच्या पद्धतीने लिहिलेले सर्व्हे /गट क्रमांक "><a target="_blank" href='repo_wrong_written_surveys.aspx'><span>चुकीच्या पद्धतीने लिहिलेले सर्व्हे /गट क्रमांक</span></a></li>                      
+                    <li title="Remove --"><a href='utility_pgRemoveDoubleDash.aspx'><span>नावांमधील अथवा इतर अधिकार मधील "--" असलेल्या नोंदी दुरुस्त करणे.</span></a></li>
+                    <li title="Generate OTP"><a href='utility_pgAppOTP.aspx'><span>DDM आज्ञावली वापरण्यासाठी सांकेतांक (password) तयार करा.</span></a></li>
+                    <li title="मागील नोटीस बजावल्याची दिनांक भरण्याची परवानगी घेणे"><a href='utility_pgNoticeDateRequest.aspx'><span>मागील नोटीस बजावल्याची दिनांक भरण्याची परवानगी घेणे.</span></a></li>
+                     <li title="व्यक्ती/संस्था/मंडळाच्या नावामध्ये सरकार/सरकारी नावाचा उल्लेख असलेले खाते दस्त नोंदणीस उपलब्ध करून देणे"><a href='pgUnBlockGovtSurvey.aspx'><span>व्यक्ती/संस्था/मंडळाच्या नावामध्ये सरकार/सरकारी नावाचा उल्लेख असलेले खाते दस्त नोंदणीस उपलब्ध करून देणे</span></a></li>
+                      <li title="डाटा सैनिंग" class='has-sub'><a href='#'><span>डाटा सैनिंग</span></a>
+                        <ul>
+                            <li title="सर्व्हे निहाय सैनिंग करणे"><a href='utility_View712Sign.aspx'><span>सर्व्हे निहाय सैनिंग करणे</span></a></li>
+                            <li title="गावनिहाय साईन झालेल्या सर्वे क्रमांकाचा अहवाल "><a href='repo_PgRptBilkSign.aspx'><span>गावनिहाय साईन झालेल्या सर्वे क्रमांकाचा अहवाल </span></a></li>
+                        </ul>
+                    </li>
+                    <li title="हस्तलिखित ७/१२ प्रमाणे क्षेत्र किंवा एकक न जुळणाऱ्या ७/१२ च्या दुरुस्तीची निवड"><a href='utility_pgCheckSurveyArea.aspx'><span>हस्तलिखित ७/१२ प्रमाणे क्षेत्र किंवा एकक न जुळणाऱ्या ७/१२ च्या दुरुस्तीची निवड</span></a></li>
+                    <li title="कमी क्षेत्राची जमीन ज्या मध्ये शेती नाही किंवा होण्याची शक्यता नाही याची नोंदणी"><a href='arealessthan10gunthe.aspx'><span>कमी क्षेत्राची जमीन ज्या मध्ये शेती नाही किंवा होण्याची शक्यता नाही याची नोंदणी</span></a></li>
+        <li title="सरकार भूधारणा असणारे गट ई-पीक पाहणी साठी कायमस्वरूपी बंद करणे याची नोंदणी"><a href='govlandsurveykhata_block.aspx?download=1'><span>सरकार भूधारणा असणारे गट ई-पीक पाहणी साठी कायमस्वरूपी बंद करणे याची नोंदणी</span></a></li>
+                </ul>
+
+            </li>
+
+             <li title="समस्या नोंदवा"><a href='Grievance.aspx'><span>समस्या नोंदवा</span></a></li>
+             <li title="वनपट्टे धारकांच्या नावास मान्यता घेणे" ><a href='utility_vanapatte_varas_nondani.aspx'><span> वनपट्टे धारकांच्या नावास मान्यता घेणे </span></a>   </li>
+              <li title="वनपट्टे धारकाचे वारस नोंदविणे"  ><a href='utility_pgselectMutation.aspx?rid=1'><span>वनपट्टे धारकाचे वारस नोंदविणे</span></a></li>
+             
+              </li>
+
+            <%-- <li title="फेरफाराचा अंमल ७/१२ वर योग्यरीत्या न झाल्याची दुरुस्ती"><a href='#'><span>फेरफाराचा अंमल ७/१२ वर योग्यरीत्या न झाल्याची दुरुस्ती</span></a>
+                   <ul>
+                       <li title="फेरफाराची दुरुस्ती करणे"><a href='pgEh.aspx?rid=6'><span>फेरफाराची दुरुस्ती करणे</span></a></li>
+                       <%--<li title="फेरफाराची दुरुस्ती झाल्याची घोषणा  करणे"><a href='pgEh_Declaration.aspx?rid=7'><span>फेरफाराची दुरुस्ती झाल्याची सर्व्हेनिहाय घोषणा</span></a></li>
+                       <li title="फेरफाराची दुरुस्ती करण्यास फेरफार अयोग्य असल्याची घोषणा करणे"><a href='pgEh_Rejection.aspx?rid=7'><span>फेरफाराची दुरुस्ती करण्यास फेरफार अयोग्य असल्याची घोषणा करणे</span></a></li>--%>
+            <%--</ul>
+               </li>          --%>
+
+
+
+            <%--  <li title=""><a href='pgReverseAhwal5.aspx'><span>Reverse Ahwal 5</span></a>--%>
+
+
+
+            <%--  <li title="मैक आय.डी. नोंदणी"><a href='macReg.aspx'><span>मैक आय.डी. नोंदणी</span></a></li>--%>
+            <li title="समस्या निराकरण"><a href='utility_pgris.aspx'><span>समस्या निराकरण</span></a></li>
+            <%--<li title="नवीन काय ?"><a href='utility_pgWhatsNew.aspx'><span>नवीन काय ?</span></a></li>--%>
+            <li title="पासवर्ड बदला"><a href='utility_pgChangePassword'><span>पासवर्ड बदला</span></a>     </li>
+            <li title="बाहेर पडा"><a href='Logout.aspx'><span>बाहेर पडा</span></a></li>
+            </ul>
+        </div>
+
+        <div class="container">
+            <center>
+                <asp:Label ID="lblheading_pg" runat="server" CssClass="form_bl_color"></asp:Label>
+            </center>
+            <div class="logout">
+                <%--<asp:Image ID="Image3" Width="50px" Height="50px" ImageUrl="~/Image/logout.png" ToolTip="Logout" onClick="window.location = '~/pgLogout.aspx'" runat="server" />--%>
+                <a href="Logout.aspx">
+                    <img alt="" style="height: 50px; width: 50px;" src="Image/logout.png" /></a>
+            </div>
+            <div style="float: right; width: 10px; margin-right: 20px; margin-top: -30px;">
+                <asp:Panel ID="pnlContainer" runat="server">
+                    <cc1:CollapsiblePanelExtender ID="CollapsiblePanelExtender2" runat="server" TargetControlID="pnlmenu_sub"
+                        CollapseControlID="pnlContainer" ExpandControlID="pnlContainer" Collapsed="false" CollapsedSize="10" ExpandedSize="75" ExpandedText="(Collapse...)"
+                        CollapsedText="(Expand...)" TextLabelID="textLabel" ImageControlID="Image1" ExpandedImage="Image/collapse.png" CollapsedImage="Image/expand.png">
+                    </cc1:CollapsiblePanelExtender>
+
+                    <asp:Image ID="Image1" Width="35px" Height="35px" runat="server" />
+                </asp:Panel>
+            </div>
+
+            <div style="float: left; margin-left: -10px; margin-top: -30px;" class="zindex0">
+
+                <asp:Image ID="Image2" Width="50px" Height="50px" runat="server" ToolTip="मेनू" ImageUrl="Image/menu.png" />
+                <h2>मेनू</h2>
+            </div>
+            <asp:Panel ID="pnlChild" runat="Server" ScrollBars="Auto">
+
+                <cc1:HoverMenuExtender ID="HoverExtender1" runat="server" TargetControlID="Image2" PopupControlID="cssleftmenu">
+                </cc1:HoverMenuExtender>
+            </asp:Panel>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <cc1:CollapsiblePanelExtender ID="CollapsiblePanelExtender1" TargetControlID="pnlmenu" runat="server">
+        </cc1:CollapsiblePanelExtender>
+    </form>
+
+    <div id="footer">
+        <div class="bottomBG">
+            <div class="footerTop">
+                <div class="footerLeft">
+                    <center>
+                        <ul class="bottomLink">
+                            <li><a href="Help.aspx">मदत </a>|</li>
+                            <li><a href="Aboutus.aspx">आमच्या विषयी </a>|</li>
+                            <li><a href="websitepolicies.aspx">वेबसाईट वापराच्या अटी </a>|</li>
+                            <li><a href="ContactUs.aspx">संपर्क</a></li>
+                        </ul>
+                        <span id="Span1" class="copyRight">DISCLAIMER :Content on this website
+                                    is owned, published and managed by Revenue & Forest Department MAHARASHTRA State.
+                                   
+                                    <br />
+                            Best Viewed in 1600x900 Last modified on July 2019</span></center>
+                    <div class="clear">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+    
+</html>
+

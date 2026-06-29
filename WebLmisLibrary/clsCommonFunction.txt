@@ -1,0 +1,62 @@
+   public string funCheckAhwal1NTimes(string DBName, string TableName, DataTable dt_pins, string ccode)
+        {
+            string msg = "अहवाल १ ची तफावत (पटीने). संभाव्य कारण : खातेदारांची क्षेत्र हे गाव नमुना ७ वरील क्षेत्रापेक्षा पटीने जास्त असल्यामुळे कलम १५५ चा अहवाल १ दुरुस्तीचा फेरफार घेऊन खातेदारांची क्षेत्र गाव नमुना ७ वरील क्षेत्राचा मेळात घेऊन योग्य ती दुरुस्ती करून मगच ७/१२ वर फेरफार घ्यावा. \\n सर्वे क्रमांक पुढीलप्रमाणे -";
+            clscommonfunedit objclscommfunedit = new clscommonfunedit(objUser);
+            string str = "";
+            string imaginary_mut_no_flag = objclscommfunedit.funReturnSingleValue(DBName, TableName.Split('.')[0].ToString() + ".m_village_census_check","imaginary_mut_no_check", "ccode='" + ccode + "'", "");
+            string imaginary_mut_no = "100000";
+            if (Convert.ToBoolean(imaginary_mut_no_flag))
+            {
+                imaginary_mut_no = "100000";
+            }
+            else
+            {
+                imaginary_mut_no = "5000000";
+            }
+            foreach (DataRow dr in dt_pins.Rows)
+            {
+
+                DataSet ds2 = this.funReturnDataSet(objUser.district_code, "select (SELECT sum(jirayat_area_h+  bagayat_area_h+tari_area_h+varkas_area_h+itar_area_h+potkharaba_a_h+potkharaba_b_h+na_area_h)*2  FROM " + TableName.Split('.')[0].ToString() + ".form7_area where ccode='" + ccode + "' and pin='" + Convert.ToString(dr["pin"]) + "' and pin1='" + Convert.ToString(dr["pin1"]) + "' and pin2='" + Convert.ToString(dr["pin2"]) + "' and pin3='" + Convert.ToString(dr["pin3"]) + "' and pin4='" + Convert.ToString(dr["pin4"]) + "' and pin5='" + Convert.ToString(dr["pin5"]) + "' and pin6='" + Convert.ToString(dr["pin6"]) + "' and pin7='" + Convert.ToString(dr["pin7"]) + "' and pin8='" + Convert.ToString(dr["pin8"]) + "' )<=(SELECT sum(total_area_h+potkharaba)  FROM " + TableName.Split('.')[0].ToString() + ".form7_khata where  ccode='" + ccode + "' and marked<>'Y' and pin='" + Convert.ToString(dr["pin"]) + "' and pin1='" + Convert.ToString(dr["pin1"]) + "' and pin2='" + Convert.ToString(dr["pin2"]) + "' and pin3='" + Convert.ToString(dr["pin3"]) + "' and pin4='" + Convert.ToString(dr["pin4"]) + "' and pin5='" + Convert.ToString(dr["pin5"]) + "' and pin6='" + Convert.ToString(dr["pin6"]) + "' and pin7='" + Convert.ToString(dr["pin7"]) + "' and pin8='" + Convert.ToString(dr["pin8"]) + "' and mut_no <= "+imaginary_mut_no+") ");
+
+                if (ds2 != null && ds2.Tables.Count > 0 && ds2.Tables[0].Rows.Count > 0 && Convert.ToString(ds2.Tables[0].Rows[0][0]) != "" && Convert.ToInt32(ds2.Tables[0].Rows[0][0]) >= 1)
+                {
+                    for (int i = 0; i < 8; i++)
+                    {
+                        if (i == 0)
+                        {
+                            if (str != "")
+                            {
+                                str += ", " + Convert.ToString(dr["pin"]);
+                            }
+                            else
+                            {
+                                str = Convert.ToString(dr["pin"]);
+                            }
+                        }
+                        else
+                        {
+                            if (Convert.ToString(dr["pin" + i]) != "")
+                            {
+                                str += "/" + Convert.ToString(dr["pin" + i]);
+                            }
+                        }
+                    }
+
+                }
+
+            }
+
+            if (str != "")
+            {
+                msg += str;
+            }
+            else
+            {
+                msg = "";
+            }
+
+
+
+            return msg;
+        }
+

@@ -1,0 +1,607 @@
+﻿
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+
+//new
+using System.Net;
+using System.Net.Security;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Threading;
+using System.Web.Security;
+using System.Web.UI.HtmlControls;
+using System.Text.RegularExpressions;
+using Npgsql;
+
+using System.Data.Common;
+using System.IO.Compression;
+using NIC.WebLMISLibrary;
+using System.Drawing;
+using System.Text;
+using System.Web.Caching;
+
+
+
+public partial class pde_frm_PdeEntries_circle : System.Web.UI.Page
+{
+    clsCommonFunction cls;
+    clscommonfun con;
+    clsLoginChecking objFrom1A;
+    clsCommonFunctionBoja objCommFun;
+    DataSet dsapplns = new DataSet();
+    DataSet dsappl = new DataSet();
+    string dsViewappl;
+    int index;
+    ListViewItem item;
+    ListViewItem item1;
+    Int64 Id;
+    string muttype = "", mut_name = "";
+    string _connectionString;
+    int b;
+    int a;
+    DataSet files;
+
+    protected void page_Init(object sender, EventArgs e)
+    {
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+
+        cls = new clsCommonFunction((clsUser)Session["User"]);
+        objFrom1A = new clsLoginChecking((clsUser)Session["User"]);
+        objCommFun = new clsCommonFunctionBoja((clsUser)Session["User"]);
+        con = new clscommonfun((clsUser)Session["User"]);
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+            DataSet ds = null;
+            string str = System.Configuration.ConfigurationManager.AppSettings["ipcheck"];
+            if (Convert.ToBoolean(str))
+            {
+                ds = objFrom1A.getLoginDetails(Convert.ToString(Request.QueryString["page"]));
+            }
+            else
+            {
+                ds = objFrom1A.getLoginDetails(Context.Session.SessionID.ToString());
+            }
+            if (ds != null && ds.Tables.Count > 0)
+            {
+                Session["DistCode"] = ds.Tables[0].Rows[0]["distcode"].ToString().Trim();
+
+                Session["DataBaseName"] = ds.Tables[0].Rows[0]["distcode"].ToString().Trim();
+                Session["SchemaName"] = ds.Tables[0].Rows[0]["sch_name"].ToString();
+                Session["UserName"] = ds.Tables[0].Rows[0]["user_id"].ToString().Trim();
+                Session["newsession_id"] = ds.Tables[0].Rows[0]["session_id"].ToString().Trim();
+                Session["TalukaName"] = ds.Tables[0].Rows[0]["taluka_name"].ToString().Trim();
+                Session["DistrictName"] = ds.Tables[0].Rows[0]["district_name"].ToString().Trim();
+                Session["TalukaCode"] = ds.Tables[0].Rows[0]["talukacode"].ToString().Trim();
+                //Session["LoggedInTime"] = ds.Tables[0].Rows[0]["login_time"].ToString().Trim();//Dt.:29-09-2014
+                //  Session["LoginTime"] = System.DateTime.Now.ToString("dd/MM/yyyy hh:mm:ss");
+                //  //Session["token_pk"] = ds.Tables[0].Rows[0]["token_publickey"].ToString().Trim();
+
+                //  Session["pk"] = ds.Tables[0].Rows[0]["user_id"].ToString().Trim();
+                //  Session["Re-Entry"] = "";
+                // // usertype = ds.Tables[0].Rows[0]["usretype"].ToString().Trim().Split('#')[0];
+                ////  Session["user_type"] = usertype;
+                //  string fullname = ds.Tables[0].Rows[0]["usretype"].ToString().Trim().Split('#')[1];
+                //  Session["fullname"] = fullname;
+                //  string guid = Guid.NewGuid().ToString();
+                //  Session[Convert.ToString(Session["newsession_id"])] = guid;
+                //  Response.Cookies.Add(new HttpCookie(Convert.ToString(Session["newsession_id"]), guid));
+                //  ViewState["key"] = ds.Tables[0].Rows[0]["pageurl"].ToString();
+
+                //  #region [---04-09-2014---]
+                //  Session["pk"] = "";
+                //  Session["IsSigned"] = "";
+                //  Session["talathi_publickey"] = "";
+                //  #endregion
+            }
+
+            //     ddlDistrict.Items.Clear();
+            //     DataSet ds = new DataSet();
+            //     //cls.funSetDropDownList("", ref ddldist, "public.m_district_census", "district_code,district_name", "", "");
+
+
+
+            // DataTable dt = new DataTable();
+            // dt = cls.funReturnData("pdedb_lr", "rcis_uni.m_district_census", "district_code,district_name", "", "");
+            //// dt = cls.funReturnData("mhror_pde", "public.m_taluka_census", "taluka_code,taluka_name", "", "");
+            // ddlDistrict.DataSource = dt;
+            // ddlDistrict.DataBind();
+            // ddlDistrict.DataTextField = "district_name";
+            // ddlDistrict.DataValueField = "district_code";
+            // ddlDistrict.DataBind();
+            // ddlDistrict.Items.Insert(0, new ListItem("---Select---", "0"));
+            string s="";
+            btnImport_Click(s,e);
+        }
+        //lblfuuname.Text = Session["Fullname"].ToString();
+        //lblsr_no.Text = Session["user_reg_id"].ToString();
+
+    }
+
+    protected void btnLrpde_Click(object sender, EventArgs e)
+    {
+
+    }
+
+
+    protected void btnImport_Click(object sender, EventArgs e)
+    {
+        try
+        {
+
+
+            // DataSet dsnew;// = (DataSet)Session["dsNew"];
+            string dist_code = Session["DistCode"].ToString().Trim();
+            string tal_code = Session["TalukaCode"].ToString().Trim();
+            string vil_code = Session["ccode"].ToString().Trim();
+            try
+            {
+                PdeWebService.PdeEferfarWebserviceSoapClient pdeservice = new PdeWebService.PdeEferfarWebserviceSoapClient();
+                dsapplns = pdeservice.GetApplicationsByVillageCircle(dist_code, tal_code, vil_code, "", "", "", "");
+            }
+            catch (Exception x)
+            {
+                string popupscript = "alert('PDE Service Error: " + x.Message.Replace("'", " ") + "' )";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+                ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+                if (Session["UserName"] != null)
+                    error = excpt.Setex(x, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+                else
+                    error = excpt.Setex(x, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+                return;
+            }
+
+            if (dsapplns == null || dsapplns.Tables.Count == 0 || dsapplns.Tables[0].Rows.Count == 0)
+            {
+                string popupScript1 = "alert('PDE Service : माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                return;
+            }
+            else
+            {
+
+                lstViewApplns.DataSource = dsapplns;
+                lstViewApplns.DataBind();
+            }
+            btnImport.Visible = false;
+        }
+        catch (Exception x)
+        {
+            string popupscript = "alert('" + x.Message.Replace("'", " ") + "' )";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(x, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+            else
+                error = excpt.Setex(x, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+        }
+    }
+
+    protected void lstViewApplns_SelectedIndexChanged(object sender, ListViewSelectEventArgs e)
+    {
+
+
+
+
+    }
+
+    protected void lstViewApplns_SelectedIndexChanging(object sender, ListViewSelectEventArgs e)
+    {
+        //index = lstViewApplns.SelectedIndex;
+        string dist_code = Session["DistCode"].ToString().Trim();
+        string tal_code = Session["TalukaCode"].ToString().Trim();
+        string vil_code = Session["ccode"].ToString().Trim();
+
+        muttype = Convert.ToString(Session["muttype"]);
+        //index = lstViewApplns.SelectedIndex;
+        ViewState["SelectedKey"] = lstViewApplns.SelectedValue;
+        //string s = lstViewApplns.Items[index].DataItem.ToString();
+
+        // item = lstViewApplns.Items[lstViewApplns.SelectedIndex];
+        Id = Int64.Parse(lstViewApplns.DataKeys[e.NewSelectedIndex].Value.ToString());
+        string strid = Convert.ToString(Id);
+        Session["application_id"] = Id;
+        ListViewItem item = (ListViewItem)lstViewApplns.Items[e.NewSelectedIndex];
+        ListViewItem item1 = lstViewApplns.Items[index];
+        ViewState["SelectedKey"] = lstViewApplns.SelectedValue;
+        // Label lblname = (Label)item.FindControl("applicant_name");
+        // string name = lblname.Text;
+        PdeWebService.PdeEferfarWebserviceSoapClient pdeservice = new PdeWebService.PdeEferfarWebserviceSoapClient();
+        dsappl = pdeservice.GetMutationByTokenID(dist_code, tal_code, vil_code, strid, muttype, "", "", "", "");
+        if (dsappl == null || dsappl.Tables.Count == 0 || dsappl.Tables[0].Rows.Count == 0)
+        {
+            string popupScript1 = "alert('सदर अर्जाची माहिती उपलब्ध नाही.');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+            return;
+        }
+        Session["mutentry"] = dsappl;
+
+    }
+
+    protected void lstViewApplns_SelectedIndexChanged(object sender, EventArgs e)
+    {
+
+    }
+
+    private void createTable(ref DataTable TableName, string colName)
+    {
+        //[-- this function is to create table --]
+        string[] strSplitArr = colName.Split(',');
+        int count = strSplitArr.Length;
+        TableName.Columns.Clear();
+        for (int i = 0; i < count; i++)
+            TableName.Columns.Add(strSplitArr[i]);
+        TableName.AcceptChanges();
+    }
+
+    private void lstViewApplns_DrawItem(object sender, System.Windows.Forms.DrawItemEventArgs e)
+    {
+        e.DrawBackground();
+        Graphics g = e.Graphics;
+
+        g.FillRectangle(new SolidBrush(Color.Silver), e.Bounds);
+
+        // Print text
+
+        e.DrawFocusRectangle();
+    }
+
+    protected void lstViewApplns_ItemCommand(object sender, ListViewCommandEventArgs e)
+    {
+
+
+
+        foreach (ListViewItem item in lstViewApplns.Items)
+        {
+            string mut_name = ((Label)e.Item.FindControl("lbl_mutname")).Text;           
+
+            var ctrl = (HtmlContainerControl)item.FindControl("area");
+            //ctrl.Attributes["style"] = "background-color:transparent; ";
+            ctrl.Attributes["style"] = "";
+        }
+
+        var ctrl1 = (HtmlContainerControl)e.Item.FindControl("area");
+        ctrl1.Attributes["style"] = "background-color:  #f4d03f  ; ";
+
+
+
+        PdeWebService.PdeEferfarWebserviceSoapClient pdeservice = new PdeWebService.PdeEferfarWebserviceSoapClient();
+
+        if (e.CommandName == "ApproveEntry")
+        {
+            int i = Convert.ToInt32(e.CommandArgument);
+            string dist_code = Session["DistCode"].ToString().Trim();
+            string tal_code = Session["TalukaCode"].ToString().Trim();
+            string vil_code = Session["ccode"].ToString().Trim();
+
+            ListViewItem item = e.Item;
+            lstViewApplns.Focus();
+            item.Focus();
+            string app_id = lstViewApplns.DataKeys[item.DataItemIndex]["application_id"].ToString();
+            ViewState["appid"] = app_id;
+
+            pdeservice.SetAppStatusCircleApprove(dist_code, tal_code, vil_code, app_id, "");
+
+            string popupScript1 = "alert('PDE Service : अर्ज मंजूर करण्यासाठी तलाठयांकडे पाठवला आहे.');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+            string s = "";
+            btnImport_Click(s, e);
+
+        }
+        else if (e.CommandName == "RejectEntry")
+        {
+            int i = Convert.ToInt32(e.CommandArgument);
+            string dist_code = Session["DistCode"].ToString().Trim();
+            string tal_code = Session["TalukaCode"].ToString().Trim();
+            string vil_code = Session["ccode"].ToString().Trim();
+
+            ListViewItem item = e.Item;
+            lstViewApplns.Focus();
+            item.Focus();
+            string app_id = lstViewApplns.DataKeys[item.DataItemIndex]["application_id"].ToString();
+            ViewState["appid"] = app_id;
+
+            pdeservice.SetAppStatusCircleNamanjur(dist_code, tal_code, vil_code, app_id, "");
+
+            string popupScript1 = "alert('PDE Service : अर्ज नामंजूर झाला आहे.');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+            string s = "";
+            btnImport_Click(s, e);
+        }
+        else if (e.CommandName == "ViewApplication")
+        {
+            ListViewItem item = e.Item;
+            int i = Convert.ToInt32(e.CommandArgument);
+            string dist_code = Session["DistCode"].ToString().Trim();
+            string tal_code = Session["TalukaCode"].ToString().Trim();
+            string vil_code = Session["ccode"].ToString().Trim();
+            //   string id = lstViewApplns.SelectedValue.ToString();
+            Session["app_id"] = lstViewApplns.DataKeys[item.DataItemIndex]["application_id"].ToString();
+            DataSet dsAllEntries = pdeservice.GetApplicationsByVillageCircle(dist_code, tal_code, vil_code, "", "", "", "");
+            if (dsAllEntries == null || dsAllEntries.Tables.Count == 0 || dsAllEntries.Tables[0].Rows.Count == 0)
+            {
+                string popupScript1 = "alert('PDE Service : माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                return;
+            }
+
+            if (dsAllEntries.Tables[0].Select("application_id = '" + Convert.ToString(Session["app_id"]) + "'").Count() == 0)
+            {
+                string popupScript1 = "alert('सदर अर्जाची माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                return;
+            }
+
+            foreach (DataRow dr in dsAllEntries.Tables[0].Select("application_id = '" + Convert.ToString(Session["app_id"]) + "'"))
+            {
+                muttype = Convert.ToString(dr["mut_type"]);
+            }
+            Session["mut_type"] = muttype;
+            string dsViewappl = pdeservice.ViewEntryByTokenID(dist_code, tal_code, vil_code, Convert.ToString(Session["app_id"]), Convert.ToString(Session["mut_type"]), "", "", "", "");
+            // Response.Write(dsViewappl);
+
+            Session["Viewappl"] = dsViewappl;
+
+            if (dsViewappl == "")
+            {
+                string popupScript1 = "alert('र्माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                Button btnPush = (Button)item.FindControl("btnPushEntry");
+                btnPush.Enabled = false;
+
+                Button btnSave = (Button)item.FindControl("btnSaveMUtation");
+                btnSave.Enabled = false;
+
+                Button btnReject = (Button)item.FindControl("btnRejectEntry");
+                btnReject.Enabled = false;
+                return;
+            }
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "Javascript", "window.open('repo_rptApplication.aspx'); ", true);
+            // ClientScript.RegisterStartupScript(this.GetType(), "newWindow", String.Format("<script>window.open('rptApplication.aspx');"));
+        }
+        else if (e.CommandName == "ViewAttachments")
+        {
+            string mimeType = string.Empty;
+            ListViewItem item = e.Item;
+            int i = Convert.ToInt32(e.CommandArgument);
+            string dist_code = Session["DistCode"].ToString().Trim();
+            string tal_code = Session["TalukaCode"].ToString().Trim();
+            string vil_code = Session["ccode"].ToString().Trim();
+            //   string id = lstViewApplns.SelectedValue.ToString();
+            Session["app_id"] = lstViewApplns.DataKeys[item.DataItemIndex]["application_id"].ToString();
+            DataSet dsAllEntries = pdeservice.GetApplicationsByVillageCircle(dist_code, tal_code, vil_code, "", "", "", "");
+            if (dsAllEntries == null || dsAllEntries.Tables.Count == 0 || dsAllEntries.Tables[0].Rows.Count == 0)
+            {
+                string popupScript1 = "alert('PDE Service : माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                return;
+            }
+
+            if (dsAllEntries.Tables[0].Select("application_id = '" + Convert.ToString(Session["app_id"]) + "'").Count() == 0)
+            {
+                string popupScript1 = "alert('सदर अर्जाची माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                return;
+            }
+            foreach (DataRow dr in dsAllEntries.Tables[0].Select("application_id = '" + Convert.ToString(Session["app_id"]) + "'"))
+            {
+                muttype = Convert.ToString(dr["mut_type"]);
+            }
+            Session["mut_type"] = muttype;
+            files = pdeservice.GetAttachedFilesDS(dist_code, tal_code, vil_code, Convert.ToString(Session["app_id"]), Convert.ToString(Session["mut_type"]), "", "", "", "");
+
+            Session["files"] = files;
+
+            if (files == null)
+            {
+                string popupScript1 = "alert('र्माहिती उपलब्ध नाही.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                Button btnPush = (Button)item.FindControl("btnPushEntry");
+                btnPush.Enabled = false;
+
+                Button btnSave = (Button)item.FindControl("btnSaveMUtation");
+                btnSave.Enabled = false;
+
+                Button btnReject = (Button)item.FindControl("btnRejectEntry");
+                btnReject.Enabled = false;
+                return;
+            }
+             ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "Javascript", "window.open('utility_frm_attachments.aspx'); ", true);
+        }
+    }
+
+    public string CreateDirectory(string DistCode, string TalukaCode, string ccode, string mut_no)
+    {
+        string drive = System.Configuration.ConfigurationManager.AppSettings["drive"];
+        string startPath;
+
+        startPath = drive + @"\\MAHARASHTRA\\" + DistCode.Trim() + @"\\" + TalukaCode.Trim() + @"\\" + ccode.Trim() + @"\\Case Files\\" + mut_no + "\\";
+
+        if (!Directory.Exists(startPath.ToLower()))
+            Directory.CreateDirectory(startPath);
+        return startPath;
+    }
+
+    public string CreateDirectory_6C(string DistCode, string TalukaCode, string ccode, string mut_no)
+    {
+        string drive = System.Configuration.ConfigurationManager.AppSettings["drive"];
+        string startPath;
+
+        startPath = drive + @"\\MAHARASHTRA\\" + DistCode.Trim() + @"\\" + TalukaCode.Trim() + @"\\" + ccode.Trim() + @"\\6C Case Files\\" + mut_no + "\\";
+
+        if (!Directory.Exists(startPath.ToLower()))
+            Directory.CreateDirectory(startPath);
+        return startPath;
+    }
+
+
+
+
+
+
+
+    public void OpenNewWindow1(string url)
+    {
+        ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "newWindow", String.Format("window.open('{0}')", url), true);
+        // window.open("Sample.htm", null,"height=200,width=400,status=yes,toolbar=no,menubar=no,location=no");
+        //ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(),, "newWindow", String.Format(" window.open('{0}','height=200,width=400,status=yes,toolbar=no,menubar=no,location=no'):</>",url));
+
+    }
+
+    protected void lstViewApplns_LayoutCreated(object sender, EventArgs e)
+    {
+
+    }
+
+    //protected void lstViewApplns_ItemDataBound(object sender, ListViewItemEventArgs e)
+    //{
+    //    string mut_name = string.Empty;
+    //    if (e.Item.ItemType == ListViewItemType.DataItem)
+    //    {
+    //        // Display the email address in italics.
+    //        mut_name = ((Label)e.Item.FindControl("lbl_mutname")).Text;
+
+    //        if (mut_name == "हस्तलिखित व संगणीकृत सातबारा मध्ये तफावत दुरुस्तीसाठी करावयाचा अर्ज")
+    //        {
+    //            ((Button)e.Item.FindControl("btnPushEntry")).Text = "अर्ज पोच झाल्याचा शेरा";
+    //            ((Button)e.Item.FindControl("btnSaveMUtation")).Text = "कारवाई झाल्याचा शेरा";
+
+    //            ((Button)e.Item.FindControl("btnPushEntry")).Enabled = true;
+    //            ((Button)e.Item.FindControl("btnSaveMUtation")).Enabled = true;
+    //        }
+
+    //    }
+    //}
+
+    protected void lstViewApplns_Sorting(object sender, ListViewSortEventArgs e)
+    {
+
+    }
+
+    protected void lstViewApplns_Sorted(object sender, EventArgs e)
+    {
+
+    }
+
+
+    protected void btnsaveremark_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (txtremark.Text.Trim() != "" && ddl0.SelectedIndex > 0)
+            {
+                PdeWebService.PdeEferfarWebserviceSoapClient pdeservice = new PdeWebService.PdeEferfarWebserviceSoapClient();
+                pdeservice.SetApplicationStatusEntry(Convert.ToString(Session["DistCode"]), Convert.ToString(Session["TalukaCode"]), Convert.ToString(Session["ccode"]), Convert.ToString(ViewState["appid"]), "", "", "", ddl0.SelectedValue, ddl0.SelectedItem.Text, txtremark.Text, "", "", "");
+                ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup').style.display = 'none';", true);
+                string popupScript1 = "alert('अर्ज त्रुटी पूर्ततेसाठी पाठविला आहे.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+
+                string ccode = cls.funReturnsingleValue(Convert.ToString(Session["DataBaseName"]), "select string_agg('\'''||ccode||'\''',',') from " + Convert.ToString(Session["SchemaName"]) + ".m_officermast where username='" + Convert.ToString(Session["UserName"]) + "'");
+                DataSet ds_pde = pdeservice.GetPendancyByVillage(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["TalukaCode"]), ccode);
+                if (ds_pde != null && ds_pde.Tables[0].Rows.Count > 0)
+                {
+                    Cache.Remove(Convert.ToString(Session["UserName"]) + "PDEPendancy");
+                    Cache.Add(Convert.ToString(Session["UserName"]) + "PDEPendancy", ds_pde, null, DateTime.Now.AddHours(1), Cache.NoSlidingExpiration, CacheItemPriority.Normal, null);
+
+                }
+
+                txtremark.Text = "";
+                btnImport_Click("", e);
+            }
+            else
+            {
+                string popupScript1 = "alert('कृपया, नोंद नामंजूर करण्याबाबतचा शेरा भरा.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup').style.display = 'Block';", true);
+            }
+        }
+        catch (Exception ex)
+        {
+            string popupScript1 = "alert('" + Convert.ToString(ex.Message) + "');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+        }
+    }
+    protected void btnSave_Click(object sender, EventArgs e)
+    {
+        if (txtDeal.Text != "")
+        {
+            if (Convert.ToString(Session["mut_type"]) == "5")
+            {
+                string popupScript1 = "alert('कृपया, वारसनोंदवहीचा तपशील योग्य असेल तर वारस नोंदवहीची माहिती साठवा करण्यासाठी वारस नोंदवही पहा व साठवा या बटणावर क्लिक करा.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+            }
+            ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup2').style.display = 'none';", true);
+        }
+        else
+        {
+            ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup2').style.display = 'Block';", true);
+            string popupScript1 = "alert('कृपया, फेरफाराचा तपशील भरा.');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+        }
+    }
+    protected void btnCancel_Click(object sender, EventArgs e)
+    {
+        txtDeal.Text = "";
+        ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup2').style.display = 'none';", true);
+    }
+    protected void txtcancel_reject_Click(object sender, EventArgs e)
+    {
+        ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup').style.display = 'none';", true);
+    }
+    protected void btnCancel_initial_Click(object sender, EventArgs e)
+    {
+        txtRemark_Initial.Text = "";
+        ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup3').style.display = 'none';", true);
+        ViewState["isFinal"] = false;
+    }
+    protected void btnSaveRemark_Initial_Click(object sender, EventArgs e)
+    {
+        try
+        {
+            if (txtRemark_Initial.Text.Trim() != "")
+            {
+                PdeWebService.PdeEferfarWebserviceSoapClient pdeservice = new PdeWebService.PdeEferfarWebserviceSoapClient();
+                if (ViewState["isFinal"] != null && Convert.ToBoolean(ViewState["isFinal"]) == true)
+                {
+                    pdeservice.SetApplicationStatus7Corr(Convert.ToString(Session["DistCode"]), Convert.ToString(Session["TalukaCode"]), Convert.ToString(Session["ccode"]), Convert.ToString(ViewState["appid"]), "", "", "", "", "F", txtRemark_Initial.Text, "", "", "");
+                    ViewState["isFinal"] = false;
+                }
+                else
+                {
+                    pdeservice.SetApplicationStatus7Corr(Convert.ToString(Session["DistCode"]), Convert.ToString(Session["TalukaCode"]), Convert.ToString(Session["ccode"]), Convert.ToString(ViewState["appid"]), "", "", "", "", "I", txtRemark_Initial.Text, "", "", "");
+                }
+                ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup').style.display = 'none';", true);
+                string popupScript1 = "alert('शेरा साठवला गेला आहे.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                txtremark.Text = "";
+                btnImport_Click("", e);
+            }
+            else
+            {
+                string popupScript1 = "alert('कृपया, योग्य शेरा भरा.');";
+                ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+                ScriptManager.RegisterStartupScript(Page, GetType(), @"poppup", @"document.getElementById('divpopup').style.display = 'Block';", true);
+            }
+        }
+        catch (Exception ex)
+        {
+            string popupScript1 = "alert('" + Convert.ToString(ex.Message) + "');";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupScript1", popupScript1, true);
+        }
+    }
+}

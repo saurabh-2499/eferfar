@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="12.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>8.0.50727</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{A6379EEB-5178-43F7-B5E2-8C4ADCDA1FFE}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>NIC.WebLMISLibrary</RootNamespace>
+    <AssemblyName>NIC.WebLMISLibrary</AssemblyName>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <CodeAnalysisIgnoreGeneratedCode>false</CodeAnalysisIgnoreGeneratedCode>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x64' ">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x64\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x64' ">
+    <OutputPath>bin\x64\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x64</PlatformTarget>
+    <CodeAnalysisRuleAssemblies>C:\Program Files\Microsoft Visual Studio 8\Team Tools\Static Analysis Tools\FxCop\\rules</CodeAnalysisRuleAssemblies>
+    <CodeAnalysisUseTypeNameInSuppression>true</CodeAnalysisUseTypeNameInSuppression>
+    <CodeAnalysisModuleSuppressionsFile>GlobalSuppressions.cs</CodeAnalysisModuleSuppressionsFile>
+    <ErrorReport>prompt</ErrorReport>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EnCode, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\Users\Administrator\Desktop\Activex &amp; Sign pdf\Activex &amp; Sign pdf\Active X\pdf_code\bin\Debug\EnCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.VisualBasic" />
+    <Reference Include="Mono.Security, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL">
+      <HintPath>bin\Debug\Mono.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="npgsql, Version=2.2.7.0, Culture=neutral, PublicKeyToken=5d8b90d52f46fda7, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\Debug\npgsql.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing.Design" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="CheckDataPendingMutation.cs" />
+    <Compile Include="ClassStatusQuery.cs" />
+    <Compile Include="cls712ColseOpen.cs" />
+    <Compile Include="clsAadharSeeding.cs" />
+    <Compile Include="ClsAddNames.cs" />
+    <Compile Include="clsAgristack.cs" />
+    <Compile Include="clsAreaChangeForm7Khata.cs" />
+    <Compile Include="clsAreaChangeNonNA.cs" />
+    <Compile Include="clsAreaChange.cs" />
+    <Compile Include="clsAssessmentChange.cs" />
+    <Compile Include="clsBoja.cs" />
+    <Compile Include="clsBojaAadeshane.cs" />
+    <Compile Include="clsBojaKamiKarane.cs" />
+    <Compile Include="ClsBuyerDetail.cs" />
+    <Compile Include="clscommonfun1.cs" />
+    <Compile Include="clsCommonFunctions.cs" />
+    <Compile Include="clsConvertToInteger.cs" />
+    <Compile Include="clsForms.cs" />
+    <Compile Include="clsGenericOtherRight.cs" />
+    <Compile Include="clshakkasod.cs" />
+    <Compile Include="clsHakSod.cs" />
+    <Compile Include="clsHistory.cs" />
+    <Compile Include="clsIkrar.cs" />
+    <Compile Include="clsKharedi.cs" />
+    <Compile Include="clsKhataMapping.cs" />
+    <Compile Include="clsMrutyupatra.cs" />
+    <Compile Include="clsKharedi_undividedShares.cs" />
+    <Compile Include="clsKhataSeperation.cs" />
+    <Compile Include="clsLREntry.cs" />
+    <Compile Include="clsMutOtherRight.cs" />
+    <Compile Include="clsNA.cs" />
+    <Compile Include="clsNameChangeRajPatrane.cs" />
+    <Compile Include="clsNAOtheRightEntry.cs" />
+    <Compile Include="clsNewCommonsp.cs" />
+    <Compile Include="clsNoticeGen.cs" />
+    <Compile Include="clsOtherRightCodeChange.cs" />
+    <Compile Include="clsRandomNumber.cs" />
+    <Compile Include="clsReport.cs" />
+    <Compile Include="ClsSellerDetail.cs" />
+    <Compile Include="clsSurveyExchange.cs" />
+    <Compile Include="clsTaran.cs" />
+    <Compile Include="clsUser.cs" />
+    <Compile Include="clsVadiVibhajan.cs" />
+    <Compile Include="clsvanapattevaras.cs" />
+    <Compile Include="clsVapratBadal.cs" />
+    <Compile Include="clsVarasRegistration.cs" />
+    <Compile Include="clsWaras.cs" />
+    <Compile Include="clsLease.cs" />
+    <Compile Include="clsJapti.cs" />
+    <Compile Include="clsTenureChange.cs" />
+    <Compile Include="clsGahanKhat.cs" />
+    <Compile Include="clsWaras_old.cs" />
+    <Compile Include="Fileread.cs" />
+    <Compile Include="IncLang.cs" />
+    <Compile Include="objCertify.cs" />
+    <Compile Include="clscommonfun.cs" />
+    <Compile Include="clsCommonFunc.cs" />
+    <Compile Include="clsCommonFunction.cs" />
+    <Compile Include="clsCommonFunctionBoja.cs" />
+    <Compile Include="clscommonfunedit.cs" />
+    <Compile Include="clsInputEntry.cs" />
+    <Compile Include="clsLoginChecking.cs" />
+    <Compile Include="clsMutationLr.cs" />
+    <Compile Include="clsmutationprocess.cs" />
+    <Compile Include="clsNotice9.cs" />
+    <Compile Include="clsUserRegister.cs" />
+    <Compile Include="ClsVarsInformation.cs" />
+    <Compile Include="DBHandler.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SFix.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="ClassDiagram1.cd" />
+    <None Include="weblmisrary.suo" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

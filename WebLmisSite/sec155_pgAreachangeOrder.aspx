@@ -1,0 +1,65 @@
+﻿<%@ Page Language="C#" MasterPageFile="InnerMaster.master" AutoEventWireup="true" Async="true" MaintainScrollPositionOnPostback="true"
+     CodeFile="sec155_pgAreachangeOrder.aspx.cs" Inherits="pgAreachangeOrder" Title=".::डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP),महाराष्ट्र राज्य::."    %>
+
+<%@ Register assembly="Microsoft.ReportViewer.WebForms, Version=11.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" namespace="Microsoft.Reporting.WebForms" tagprefix="rsweb" %>
+
+<%@ OutputCache Location="None" VaryByParam="None" %>   
+    
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">        
+    <a id="MainContent" name="MainContent"></a>
+    <div id="page_header">
+        </div>
+    <asp:Panel ID="pnlTransaction" runat="server" ScrollBars="Both" CssClass="bs_pnl" Height="500px">
+        <asp:GridView ID="gvTransaction" runat="server" AutoGenerateColumns="False" PageSize="15"
+            ShowFooter="True" OnSelectedIndexChanging="gvTransaction_SelectedIndexChanging"
+            CssClass="grid_dark">
+            <PagerSettings LastPageText="Last" />
+            <Columns>
+                <asp:CommandField ShowSelectButton="True" SelectText="निवडा " />
+                <asp:TemplateField HeaderText="censuscode" Visible="False">
+                    <ItemTemplate>
+                        <asp:Label ID="lblvillagecode" runat="server" Text='<%# Bind("ccode") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>              
+              
+                <asp:TemplateField HeaderText="फ़ेरफ़ाराचे नाव">
+                    <ItemTemplate>
+                        <asp:Label ID="lblmutname" runat="server" Text='<%# Bind("mut_name") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+                <asp:TemplateField >
+                    <ItemTemplate>
+                        <asp:Label ID="lblmut_no" runat="server" Text='<%# Bind("mut_no") %>'></asp:Label>
+                    </ItemTemplate>
+                    <ItemStyle HorizontalAlign="Center" />
+                </asp:TemplateField>
+              
+            </Columns>
+            <FooterStyle CssClass="gridfooter" />
+            <PagerStyle CssClass="gridpager" />
+            <SelectedRowStyle CssClass="gridselectdrow" />
+            <HeaderStyle CssClass="gridheader" />
+            <RowStyle CssClass="gridrow" />
+        </asp:GridView>
+           <asp:TextBox ID="txtdeal" runat="server" Visible="False" CssClass="form_txt"></asp:TextBox>
+    </asp:Panel>  
+    <asp:HiddenField ID="hfVillageName" runat="server" />
+    <asp:HiddenField ID="hfCcode" runat="server" />
+    <asp:HiddenField ID="hdfDiscticCode" runat="server" />
+    <asp:HiddenField ID="hdfTalukacode" runat="server" />
+    <asp:HiddenField ID="hdfMuttype" runat="server" />
+    <asp:HiddenField ID="hfmutno" runat="server" />
+
+             <asp:HiddenField ID="hf" runat="server" />
+            <asp:HiddenField ID="hfyd" runat="server" />
+            <asp:HiddenField ID="hfdate" runat="server" />
+            <asp:HiddenField ID="hf_file" runat="server" />
+            <asp:HiddenField ID="hfname" runat="server" />
+            <asp:HiddenField ID="hfcrdnm" runat="server" />
+
+           
+
+    
+</asp:Content>

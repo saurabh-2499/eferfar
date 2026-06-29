@@ -1,0 +1,6 @@
+1. ddm disable f12+ctrl+enter
+2. bracketed khata comming on same survey
+3. dsd dashboard load problem
+4. mail id and mo number need to record in system for reg mutations
+5. bhadepattyane mut re-entry template
+6. ngdrs is_data_chnages() function testing

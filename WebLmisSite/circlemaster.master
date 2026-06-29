@@ -1,0 +1,350 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true"  CodeFile="master_circlemaster.master.cs" Inherits="circlemaster" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="mr-IN" xml:lang="mr-IN">
+<head id="Head1" runat="server">
+
+    <script type="text/javascript" language="javascript">
+        javascript: window.history.forward(1)
+    </script>
+
+    <!-- 1  16-12-2015 script for logout when user close the browser-->
+    <script language="JavaScript" type="text/javascript">
+        var x;
+        var y;
+        window.onclick = clicked;
+        window.onkeypress = keypress;
+
+        function clicked() {
+            x = window.event.clientX;
+            y = window.event.clientY;
+        }
+
+        function keypress() {
+            x = 1;
+            y = 1;
+        }
+
+        window.onbeforeunload = windowclose;
+        function windowclose() {
+
+            var newwindow;
+            if ((x < 0 || x == undefined) && (y < 0 || y == undefined)) {
+                //if ((window.event.clientX < 0 || window.event.clientX == undefined) && (window.event.clientY < 0 || window.event.clientY == undefined)) {
+                //    alert("कृपया, आपले काम पूर्ण झाल्यावर \"बाहेर पडा/ Log out\" या पर्यायाचा वापर करावा.");
+                //    newwindow = window.open("Logout.aspx", "myWindow", "width=1600, height=996, toolbar = yes, resizable = yes");
+                //    if (newwindow != null && !newwindow.closed && newwindow.closed != undefined) {
+
+                //        return;
+                //    }
+                //    else
+                //        windowclose();
+                //}
+            }
+        }
+
+        function CheckSign() {
+            try {
+
+                var certificte = new ActiveXObject("pdfSigner.Class1");
+
+                var c = certificte.certificate_token();
+                var pk = '<%# Session["pk"].ToString() %>';
+
+                if (c.split('#')[0] == pk) {
+                    // alert("You can continue.....");
+                }
+                else {
+                    alert('तुम्ही चुकीची डिजिटल सिग्नेचर वापरात आहात..');
+                    window.location = window.location.protocol + '//' + window.location.hostname + '/eferfar2beta/logout.aspx';
+                }
+            }
+            catch (ex) {
+                alert("An exception occurred !! Error name: " + ex.name + ". Error message: " + ex.message);
+                window.location = window.location.protocol + '//' + window.location.hostname + '/eferfar2beta/logout.aspx';
+            }
+        }
+    </script>
+    <meta name="keywords" content="डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP),बोजा फेरफार ,तहसिलदार,ग्राम महसूल अधिकारी,सर्कल ऑफिसर,तालुका ,जिल्हा,गाव,खाता,वारस,अंगठा तपासनी,७/१२ प्रमाणीत करणे,फ़ेरफ़ार रद्द करणे,
+  तलाठि शेरा,७/१२ पहा" />
+    <title>.::डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP),महाराष्ट्र राज्य::.</title>
+
+    <link href="CSS/dropdown.css" rel="stylesheet" type="text/css" charset="utf-8" />
+    <link rel="stylesheet" type="text/css" charset="utf-8" id="themestyle" runat="server" />
+    <link href="CSS/StyleSheet.css" rel="stylesheet" type="text/css" charset="utf-8" />
+   
+      <script src="stylescript/InputCheck.js" type="text/javascript"></script>
+    <meta http-equiv="Expires" content="0" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Cache-Control" content="no-cache" />
+    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
+    <link rel="stylesheet" href="CSS/MenuStyle.css" />
+
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server" EnablePageMethods="true" AsyncPostBackTimeout="360" LoadScriptsBeforeUI="true"  ScriptMode="Release">
+        </asp:ScriptManager>     
+         <div id="talathiFeader" class="headBG">
+            <div class="headMid">
+                <div class="depName" style="height: 75px; width: 75px;">
+                    <a href="" class="govLogo">
+                        <img id="HeaderMain1_ImgGovtLogo" style="width: 100px; height: 112px;" title="महाराष्ट्र शासनाचे बोधचिन्ह"
+                            alt="महाराष्ट्र शासनाचे बोधचिन्ह" runat="server" scr="" />
+                    </a>
+                </div>
+                <div class="depNameR">
+                    <a href="" target="_blank"><span>
+                        <img id="HeaderMain1_ImgEmblem" title="भारत सरकार (भारत सरकारच्या पोर्टलवर)" style="width: 100px; height: 112px;" alt="भारत सरकार (भारत सरकारच्या पोर्टलवर)"
+                            runat="server" src="" /></span> </a>
+                </div>
+                <center>
+
+                    <div style="background-color: rgba(0, 0, 0, 0.5); border-radius: 50px; width: 500px; margin-bottom: 5px;">
+
+                        <asp:Label ID="Label3" runat="server" CssClass="header_text1" Text="महाराष्ट्र शासन"></asp:Label>
+                        <br />
+                        <asp:Label ID="Label1" runat="server" Text="डिजिटल इंडिया भूमी अभिलेख आधुनिकीकरण कार्यक्रम (DILRMP)"
+                            CssClass="form_header_txt"></asp:Label>
+                        <br />
+                        <asp:Label ID="Label4" runat="server" Text="आवृत्ती २.४ रिलीज : डिसेंबर २०२४" CssClass="header_text12"></asp:Label>
+
+
+
+
+                    </div>
+                </center>
+            </div>
+             </div>
+          <div style="width:96%; height:1px;">
+                 <img alt='' src="Image/supp.png" style="width:90%; height:80px;" />
+            </div>
+            <asp:Panel ID="pnlmenu" runat="server">
+            </asp:Panel>
+
+      
+        <asp:Panel ID="pnlmenu_sub" CssClass="zindex0" runat="server">
+            <div style="clear: both">
+            </div>
+            <div class="stripe">
+            </div>
+            <div id="Navigation">
+                <div id="Content" class="container_upper">
+                    <asp:Label ID="lblusername" runat="server" CssClass="form_lbl"></asp:Label><div class="leftPanel">
+                        <asp:SiteMapDataSource ID="SiteMapDataSource2" runat="server" />
+                        <asp:Label ID="Label2" Text="तुम्ही आता येथे आहात:" runat="server" CssClass="form_lbl"></asp:Label>
+                        <asp:SiteMapPath ID="SiteMapPath1" runat="server" CssClass="sitemap">
+                        </asp:SiteMapPath>
+                    </div>
+
+                </div>
+                <div style="clear: both">
+                </div>
+            </div>
+        </asp:Panel>
+
+        <div id='cssleftmenu' style="position: absolute; display: none;">
+            <ul>
+                 <li title="DILRMP कामकाजाचे प्रगती अहवाल (Work Status)"><a href='repo_HourlyMIS.aspx' target="_blank"><span>DILRMP कामकाजाचे प्रगती अहवाल (Work Status)</span></a></li>
+
+                <li class='active'>
+                    <a href='dashboard_pgEntryVerify.aspx'><span>मुख्य डॅशबोर्ड</span></a>
+                    <ul>
+                         <li title="वाडीविभाजन डैशबोर्ड  "><a href='dashboard_pgEntryverify_wadi.aspx'><span>वाडीविभाजन डॅशबोर्ड</span></a></li>
+                <li title="फ़ेरफ़ार क्रमांकानिहाय डैशबोर्ड  "><a href='dashboard_pgEntryverify.aspx?rid=12'><span>फ़ेरफ़ार क्रमांकानिहाय डॅशबोर्ड</span></a></li>
+                <li title="एक फेरफार अनेक गट/सर्व्हे प्रमाणीकरण डैशबोर्ड  "><a href='dashboard_pgEntryverify.aspx?rid=M'><span>एक फेरफार अनेक गट/सर्व्हे प्रमाणीकरण डैशबोर्ड</span></a></li>
+                <li title="नामंजूर करावयाचे फेरफार  "><a href='dashboard_pgEntryverify_cancel.aspx'><span>नामंजूर करावयाचे फेरफार</span></a></li>
+                <li title="फेरफाराचा अंमल ७/१२ वर योग्यरीत्या न झालेल्या  फेरफाराचे प्रमाणीकरण डैशबोर्ड  "><a href='sec155_pgEntryverify_cdf.aspx'><span>फेरफाराचा अंमल ७/१२ वर योग्यरीत्या न झालेल्या  फेरफाराचे प्रमाणीकरण डैशबोर्ड</span></a></li>
+
+
+
+                <%-- <li title="चुक दुरुस्ती फेरफाराचे प्रमाणीकरण डैशबोर्ड  "><a href='sec155_pgEntryverify_cd.aspx'><span>चुक दुरुस्ती फेरफाराचे प्रमाणीकरण डैशबोर्ड</span></a></li>--%>
+
+                     <li title="चुक दुरुस्ती फेरफार"><a href='sec155_pgEntryverify_cd.aspx'><span>चुक दुरुस्ती फेरफार</span></a>
+                     <ul>
+                         <li title="चुक दुरुस्ती फेरफाराचे प्रमाणीकरण डॅशबोर्ड"><a href='sec155_pgEntryverify_cd.aspx'><span>चुक दुरुस्ती फेरफाराचे प्रमाणीकरण डॅशबोर्ड</span></a></li>
+                         <li title="फेरफार रेजीस्टर"><a href='repo_Report6_cd.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                     </ul>
+                     </li>
+
+
+
+
+                 <%--<li title="आदेशाने खात्यात दुरुस्ती फेरफाराचे प्रमाणीकरण डैशबोर्ड  "><a href='sec155_pgEntryverify_kdf.aspx'><span>आदेशाने खात्यात दुरुस्ती फेरफाराचे प्रमाणीकरण डैशबोर्ड</span></a></li>--%>
+                  <li title="आदेशाने खात्यात दुरुस्ती फेरफार"><a href='sec155_pgEntryverify_kdf.aspx'><span>आदेशाने खात्यात दुरुस्ती फेरफार</span></a>
+                  <ul>   
+                      <li title="आदेशाने खात्यात दुरुस्ती फेरफाराचे प्रमाणीकरण डॅशबोर्ड  "><a href='sec155_pgEntryverify_kdf.aspx'><span>आदेशाने खात्यात दुरुस्ती फेरफाराचे प्रमाणीकरण डैशबोर्ड</span></a></li>
+                      <li title="फेरफार रेजीस्टर"><a href='repo_Report6_kdf.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                  </ul> 
+                  </li>
+
+                <li title="नियंत्रित सत्ता प्रकार प्रमाणिकरण "><a href='pgform1c_certification.aspx'><span>नियंत्रित सत्ता प्रकाराच्या सर्वे क्रमांकाची मान्यता  </span></a></li>
+                 <li title="कलम १५५ नुसार फेरफार रजिस्टर दुरुस्तीचे प्रमाणिकरण"><a href='sec155_pgCertifyDealRemarkChange.aspx'><span>कलम १५५ नुसार फेरफार रजिस्टर दुरुस्तीचे प्रमाणिकरण</span></a></li>
+              
+
+                    </ul>
+
+                </li>
+            <%--    <li title="डॅशबोर्ड (PDE)"><a href='pde_frm_PdeEntries_circle.aspx'><span>डॅशबोर्ड (PDE)</span></a></li>--%>
+           <li title="वारस नोंद" class='has-sub'><a href='#'><span>वारस नोंद</span></a>
+                             <ul>
+                                  <li title="गाव नमुना ६ क - वारस नोंदवही संबंधी दस्तऐवज अपलोड करणे/पहाणे"><a href='utility_pg6CDocUpload.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही संबंधी दस्तऐवज अपलोड करणे/पहाणे</span></a></li>
+                                  <li title="गाव नमुना ६ क - वारस नोंदवहीची माहितीचे प्रमाणिकरण डॅशबोर्ड"><a href='dashboard_pgEntryverify_warasVFVI.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवहीची माहितीचे प्रमाणिकरण डॅशबोर्ड</span></a></li>
+                                   <li title="गाव नमुना ६ क - वारसदारांची माहिती दुरुस्त करणे"><a href='repo_waras_corrections.aspx?rid=5'><span>गाव नमुना ६ क - वारसदारांची माहिती दुरुस्त करणे</span></a></li>
+                                  <li title="गाव नमुना ६ क - वारस नोंदवही पहाणे"><a href='repo_waras_ferfar_register.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही पहाणे</span></a></li>
+                                 <li title="गाव नमुना ६ क - वारस नोंदवही  अपलोड केलेले दस्तऐवज पहाणे "><a href='utility_pg6CDocview.aspx?rid=5'><span>गाव नमुना ६ क - वारस नोंदवही  अपलोड केलेले दस्तऐवज पहाणे</span></a></li>
+                                 
+                             </ul>
+                             </li>
+
+                 <li title="कलम १५५ च्या आदेशाने फेरफार क्रमांकाची दुरुस्ती फेरफार प्रमाणित करण्यासाठी उपलब्ध करणे" class='has-sub'><a href='sec155_PgMutNoChangeAvaibleForCertification.aspx'><span>कलम १५५ च्या आदेशाने फेरफार क्रमांकाची दुरुस्ती फेरफार प्रमाणित करण्यासाठी उपलब्ध करणे</span></a>
+                             </li>
+                <li title="फेरफार दुरुस्ती"><a href='utility_pgselectRegisterMutationReentry.aspx'><span>फेरफार दुरुस्ती</span></a></li>
+                <li title="अहवाल" class='has-sub'><a href='#'><span>अहवाल</span></a>
+                    <ul>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल 1</span></a>
+                            <ul>
+                                <li title="गाव नमुना ७ पहा"><a href='repo_View712.aspx'><span>गाव नमुना ७ पहा</span></a></li>
+                                <li title="फेरफार रेजीस्टर" class='last'><a href='repo_Report6.aspx'><span>फेरफार रेजीस्टर</span></a></li>
+                                <li title="गाव नमुना ६-अ"><a href='repo_Report6A.aspx'><span>गाव नमुना ६-अ</span></a></li>
+                                <li title="नमुना-9 नोटीस"><a href='notice_pgNotice9.aspx'><span>नमुना-9 नोटीस</span></a></li>
+                                <li title="गाव नमुना ८अ" class='last'><a href='repo_namuna8a.aspx'><span>गाव नमुना ८अ</span></a></li>
+                                <li title="तहसीलदारांनी दुरुस्तीसाठी राखीव ठेवलेल्या ( मार्क केलेल्या ) सर्व्हे क्रमांकांची यादी"><a href='repo_surveyNoReservedByTah_CO.aspx'><span>तहसीलदारांनी दुरुस्तीसाठी राखीव ठेवलेल्या ( मार्क केलेल्या ) सर्व्हे क्रमांकांची यादी"</span></a></li>
+                                <li title=" गाव निहाय  सरकारी खाती असलेल्या सर्व्हे क्रमांकांची यादी" ><a href='repo_ownersNamesWithKeywords_co.aspx'><span>गाव निहाय सरकारी खाती असलेल्या सर्व्हे क्रमांकांची यादी</span></a></li>
+                                 <li title=" गाव निहाय  सरकारी खाती असलेल्या सर्व्हे क्रमांकांची क्षेत्राची माहिती" ><a href='repo_ownersNamesWithKeywordswithArea_co.aspx'><span>गाव निहाय सरकारी खाती असलेल्या सर्व्हे क्रमांकांची क्षेत्राची माहिती</span></a></li>
+
+                                 </ul>
+                        </li>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल 2</span></a>
+                            <ul>
+                                <li title="गावनिहाय साईन झालेल्या सर्वे क्रमांकाचा अहवाल " class='last'><a href='repo_PgRptBilkSign.aspx'><span>गावनिहाय साईन झालेल्या सर्वे क्रमांकाचा अहवाल </span></a></li>
+                                <li title="निरंक प्रमाणीकरण शेऱ्याची दुरुस्ती" class='last'><a href='utility_pgBlankCircleRemark.aspx'><span>निरंक प्रमाणीकरण शेऱ्याची दुरुस्ती </span></a></li>
+                                <li title="सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे "><a href='repo_pgViewRegDocuments.aspx'><span>सूची II (इंडेक्स II) व स्कॅन दस्त पाहणे </span></a></li>
+                            </ul>
+                        </li>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल 3</span></a>
+                            <ul>
+                                <li title="ओ.डी.यु मधुन घेतलेल्या नोंदींचा अहवाल"><a href='repo_pgMutDeal_VI_Detail.aspx'><span>ओ.डी.यु मधुन घेतलेल्या नोंदींचा अहवाल</span></a></li>
+                                <li title="ओ.डी.यु व इफेरफार मधुन घेतलेल्या नोंदींचा अहवाल"><a href='repo_survey_mut_report.aspx'><span>ओ.डी.यु व इफेरफार मधुन घेतलेल्या नोंदींचा अहवाल</span></a></li>
+                            </ul>
+                        </li>
+                        <li title="अहवाल" class='has-sub'><a href='#'><span>अतिरिक्त अहवाल 4</span></a>
+                            <ul>
+                                <li title="योग्य रित्या प्रमाणित न झालेल्या ७/१२ चा अहवाल "><a href='repo_PgRptCirclesheranamjur.aspx'><span>योग्य रित्या प्रमाणित न झालेल्या ७/१२ चा अहवाल  </span></a></li>
+                                <li title="क्षेत्र निहाय सर्व्हे क्रमांकाची यादी"><a href='repo_rpthectorarea.aspx'><span>क्षेत्र निहाय सर्व्हे क्रमांकाची यादी</span></a></li>
+                                 <li title="मं.अ.प्रमाणीकरण Pendancy नोंदणीकृत"><a href='repo_CircleCerPendancyreg.aspx' target="_blank"><span>मं.अ.प्रमाणीकरण Pendancy नोंदणीकृत</span></a></li>
+  <li title="मं.अ.प्रमाणीकरण Pendancy अनोंदणीकृत"><a href='repo_CircleCerPendancynonreg.aspx' target="_blank"><span>मं.अ.प्रमाणीकरण Pendancy अनोंदणीकृत</span></a></li>
+                                <%-- <li title="Mutation Track Report"><a href='rptAllAppMutations.aspx'><span>Mutation Track Report</span></a></li>--%>
+                                <%--<li title="योग्य रित्या प्रमाणित झाला नाही असा शेरा दिलेले फेरफार क्रमांक"><a href='PgRptSheranotcertify.aspx'><span>योग्य रित्या प्रमाणित झाला नाही असा शेरा दिलेले फेरफार क्रमांक</span></a></li>--%>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <%--<li title="आधार सिडींग प्रमाणिकरण"><a href='pgAadharSeedingCertification.aspx'><span>आधार सिडींग प्रमाणिकरण</span></a></li>--%>
+
+                  <li title="इतर" class='has-sub'><a href='#'><span>इतर</span></a>
+                      <ul>
+                            <li title="Upload" ><a href='utility_pgUpload.aspx'><span>फेरफारा संबंधी दस्तऐवज अपलोड करणे</span></a></li>
+                          <li title="Upload"><a href='utility_pgUploadedFiles.aspx'><span>फेरफारा संबंधी अपलोडेड दस्तऐवज पाहणे</span></a></li>
+                          <li title="Upload Objection Documents" ><a href='utility_pgUploadObjectionDocuments.aspx'><span>फेरफाराच्या हरकतीचा निकाल (आदेश) अपलोड करणे.</span></a></li>  
+                        
+                            <li title="भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे"><a href='sec155_pgGovLandOrderDashbord.aspx'><span>भूधारणा सरकार/सरकारी पट्टेदार असलेल्या सर्व्हे क्रमांकावर फेरफार घेण्याचा आदेश बघणे</span></a></li>
+                           <li title="Upload" ><a href='utility_pgSkipFIFOCircle.aspx'><span>फेरफार FIFO मधून वगळण्यासाठी विनंती करणे</span></a></li>
+
+                           <li title="सर्व्हे/गट क्रमांकाचे निर्बंध काढणे" ><a href='utility_pg712BlockRemoval.aspx'><span>सर्व्हे/गट क्रमांकाचे निर्बंध काढणे</span></a></li>
+
+                           <li title="कमी क्षेत्राची जमीन ज्या मध्ये शेती नाही किंवा होण्याची शक्यता नाही असे सर्व्हे/खाता क्रमांक मंडळ अधिकारी यांनी  पुन्हा खुले करणे "><a href='arealessthan10gunthe_unblock.aspx'><span>कमी क्षेत्राची जमीन ज्या मध्ये शेती नाही किंवा होण्याची शक्यता नाही असे सर्व्हे/खाता क्रमांक मंडळ अधिकारी यांनी  पुन्हा खुले करणे</span></a></li>
+                           <li title="सरकार भूधारणा असणारे गट/खाता क्रमांक ई-पीक पाहणी साठी कायमस्वरूपी बंद केलेले पुन्हा खुले करण्यासाठी मंडळ अधिकारी यांनी मंजूर नामंजूर करणे "><a href='govlandsurveykhata_CircleCretifyReject.aspx'><span>सरकार भूधारणा असणारे गट/खाता क्रमांक ई-पीक पाहणी साठी कायमस्वरूपी बंद केलेले पुन्हा खुले करण्यासाठी मंडळ अधिकारी यांनी मंजूर नामंजूर करणे </span></a></li>
+               
+                             <li title="डाटा सैनिंग" class='has-sub'><a href='#'><span>डाटा सैनिंग</span></a>
+                    <ul>                        
+                        <li title="सर्व्हे निहाय सैनिंग करणे"><a href='utility_View712Sign.aspx'><span>सर्व्हे निहाय सैनिंग करणे</span></a></li>
+                        <%--<li title="शिल्लक सर्व्हे साईन"><a href='pgCircleBulkSign.aspx'><span>शिल्लक सर्व्हे साईन</span></a></li>--%>
+                    </ul>
+                </li>
+                           <li title="फेरफार संवाद"><a href='utility_pgtcchat.aspx'><span>फेरफार संवाद</span></a></li>
+                          <li class='active'> <a href='utility_pgChangePassword_Circle.aspx'><span>पासवर्ड बदला</span></a> </li>
+
+
+
+                      </ul>
+                      </li>
+                 <li title="समस्या निराकरण"><a href='utility_pgris.aspx'><span>समस्या निराकरण</span></a></li>
+                 <li title="समस्या नोंदवा"><a href='Grievance.aspx'><span>समस्या नोंदवा</span></a></li>
+               
+                <%-- <li title="मैक आय.डी. नोंदणी"><a href='macReg.aspx'><span>मैक आय.डी. नोंदणी</span></a></li>--%>
+                 <%--<li title="नवीन काय ?"><a href='utility_pgWhatsNew.aspx'><span>नवीन काय ?</span></a></li>--%>
+                
+                 <li title="पासवर्ड बदला"  ><a href='utility_pgChangePassword'><span>पासवर्ड बदला</span></a>     </li> 
+                <li class='active'>
+                    <a href='Logout.aspx'><span>बाहेर पडा</span></a>
+                </li>
+            </ul>
+
+        </div>
+
+        <div class="container">
+            <br />
+            <center>
+                <asp:Label ID="lblheading_pg" runat="server" CssClass="form_bl_color"></asp:Label>
+            </center>
+            <div style="float: right; width: 60px; margin-right: -40px; margin-top: -90px;">
+                <a href="Logout.aspx">
+                    <img alt="" style="height: 50px; width: 50px;" src="Image/logout.png" /></a>
+            </div>
+            <div style="float: right; width: 10px; margin-right: 20px; margin-top: -30px;" class="zindex0">
+                <asp:Panel ID="pnlContainer" runat="server">
+
+                    <cc1:CollapsiblePanelExtender ID="CollapsiblePanelExtender1" runat="server" TargetControlID="pnlmenu_sub"
+                        CollapseControlID="pnlContainer" ExpandControlID="pnlContainer" Collapsed="false" CollapsedSize="10" ExpandedSize="75" ExpandedText="(Collapse...)"
+                        CollapsedText="(Expand...)" TextLabelID="textLabel" ImageControlID="Image1" ExpandedImage="Image/collapse.png" CollapsedImage="Image/expand.png">
+                    </cc1:CollapsiblePanelExtender>
+
+
+                    <asp:Image ID="Image1" Width="35px" Height="35px" runat="server" />
+                </asp:Panel>
+            </div>
+            <div style="float: left; margin-left: -10px; margin-top: -30px;" class="zindex0">
+
+                <asp:Image ID="Image2" Width="50px" Height="50px" runat="server" ToolTip="मेनू" ImageUrl="Image/menu.png" />
+                <h2>मेनू</h2>
+            </div>
+            <asp:Panel ID="pnlChild" runat="Server" ScrollBars="Auto">
+                <cc1:HoverMenuExtender ID="HoverMenuExtender1" runat="server" TargetControlID="Image2" PopupControlID="cssleftmenu"></cc1:HoverMenuExtender>
+
+            </asp:Panel>
+            <br />
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+        <div id="footer">
+            <div class="bottomBG">
+                <div class="footerTop">
+                    <div class="footerLeft">
+                        <center>
+                            <%-- <ul class="bottomLink">
+                                <%--<li><a href="../Help.aspx">मदत ।</a></li>--%>
+                            <%--<%--<li><a href="../AboutUs.aspx">आमच्या विषयी | </a></li>--%>
+                            <%--<li><a href="../pgImpInofmation.aspx">गुप्तता धोरण | </a></li>
+                                <li><a href="../pgImpInofmation.aspx">वेबसाईट वापराच्या अटी |</a></li>
+                                <li><a href="../sitmap.aspx">वेबसाईट मार्ग निर्देशक | </a></li>
+                                <li><a href="../Contactus.aspx">संपर्क</a></li>
+                            </ul>--%>
+                            <span id="FooterMenu1_lbl_copyright" class="copyRight">DISCLAIMER :Content on this website
+                                is owned, published and managed by Revenue & Forest Department MAHARASHTRA State.
+                               
+                                <br />
+                                Best Viewed in 1600x900 Last modified on May 2019</span></center>
+                        <div class="clear">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>
+</html>

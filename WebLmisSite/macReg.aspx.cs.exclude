@@ -1,0 +1,243 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using NIC.WebLMISLibrary;
+using System.Net.NetworkInformation;
+
+public partial class macReg : System.Web.UI.Page
+{
+    clscommonfun fun;
+    clsCommonFunction obj;
+
+
+    protected void Page_PreInit(object sender, EventArgs e)
+    {
+        if ((string)Session["user_type"] == "C")
+        {
+            if (this.Page.Master.ToString() != "ASP.circlemaster_master")
+                this.Page.MasterPageFile = "~/circlemaster.master";
+        }
+
+        if ((string)Session["user_type"] == "T")
+        {
+            if (this.Page.Master.ToString() != "ASP.innermaster_master")
+                this.Page.MasterPageFile = "~/InnerMaster.master";
+        }
+
+
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetCacheability(HttpCacheability.NoCache);
+        HttpContext.Current.Response.Cache.SetNoStore();
+    }
+
+    protected void page_Init(object sender, EventArgs e)
+    {      
+
+        base.OnPreInit(e);      
+
+         fun = new clscommonfun((clsUser)Session["User"]);
+         obj = new clsCommonFunction((clsUser)Session["User"]);
+    }
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            bindGrid(Convert.ToString(Session["user_type"]));
+        }
+         //NetworkInterface[] nics = NetworkInterface.GetAllNetworkInterfaces();
+         //   String sMacAddress = string.Empty;
+         //   foreach (NetworkInterface adapter in nics)
+         //   {
+         //       if (sMacAddress == String.Empty)// only return MAC Address from first card  
+         //       {
+         //           IPInterfaceProperties properties = adapter.GetIPProperties();
+         //           sMacAddress = adapter.GetPhysicalAddress().ToString();
+         //       }
+         //   }
+
+
+         //   txtMac.Text = sMacAddress;
+    }
+    public void bindGrid(string user_type)
+    {
+        if (user_type == "DBA")
+        {
+            obj.funSetDropDownList1("", ref  txtsevarth_id, "rcis_uni" + ".fpusers1", "servarthid, COALESCE(servarthid,'')||' '||COALESCE(marathiname,'')", " district_code='" + Session["DistCode"].ToString() + "' and taluka_code='" + Session["TalukaCode"].ToString() + "' and (user_type=1 or user_type=2 or user_type=6) and servarthid not in (select sevarth_id as servarthid from rcis_uni.mac_master group by servarthid having count(sevarth_id)>1)", "");
+
+            txtsevarth_id.Items.RemoveAt(0);
+            txtsevarth_id.Items.Insert(0, Convert.ToString(Session["TalukaName"]) + " तालुका");
+
+            grdRegisteredToken.DataSource = obj.funReturnDataTable("select a.sevarth_id ,a.mac_id from rcis_uni.mac_master as a where a.district_code='" + Session["DistCode"].ToString() + "' and a.taluka_code='" + Session["TalukaCode"].ToString() + "';");
+            grdRegisteredToken.DataBind();
+        }
+        else
+        {
+            obj.funSetDropDownList1("", ref  txtsevarth_id, "rcis_uni" + ".fpusers1", "servarthid, COALESCE(servarthid,'')||' '||COALESCE(marathiname,'')", " district_code='" + Session["DistCode"].ToString() + "' and taluka_code='" + Session["TalukaCode"].ToString() + "' and servarthid='" + Convert.ToString(Session["UserName"]) + "' and (user_type=1 or user_type=2 or user_type=6) and servarthid not in (select sevarth_id as servarthid from rcis_uni.mac_master group by servarthid having count(sevarth_id)>1)", "");
+
+            grdRegisteredToken.DataSource = obj.funReturnDataTable("select a.sevarth_id ,a.mac_id from rcis_uni.mac_master as a where a.district_code='" + Session["DistCode"].ToString() + "' and a.taluka_code='" + Session["TalukaCode"].ToString() + "'  and sevarth_id='" + Convert.ToString(Session["UserName"]) + "';");
+            grdRegisteredToken.DataBind();
+        }
+    }
+
+    protected void Button3_Click(object sender, EventArgs e)
+    {
+
+        //if (txtsevarth_id.SelectedIndex != 0)
+        //{
+
+
+
+
+            int i = 0;
+            try
+            {
+                string sevarth_id = fun.funReturnSingleValue("rcis_uni.mac_master", "sevarth_id", "mac_id='" + txtMac.Text + "'", "");
+
+
+                if (sevarth_id == "")
+                    {
+                        string cnt = "0";
+                        if (txtsevarth_id.SelectedValue == Convert.ToString(Session["TalukaName"]) + " तालुका")
+                        {
+
+                            cnt = fun.funReturnSingleValue("rcis_uni.mac_master", "count(*)", "sevarth_id='" + Convert.ToString(Session["TalukaName"]) + " तालुका" + "'", "");
+
+                            if (Convert.ToInt32(cnt) > 9)
+                            {
+                                string popupScript = "<script language='javascript'>alert('तालुक्यासाठी १० संगणक यापूर्वीच नोंदवले गेले आहेत त्यामुळे सदर संगणक नोंदवला जाणार नाही याची कृपया नोंद घ्यावी.');</script>";
+                                ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                                Button3.Enabled = false;
+                                return;
+                            }
+                        }
+
+                        if (txtsevarth_id.SelectedValue != Convert.ToString(Session["TalukaName"]) + " तालुका")
+                        {
+                            cnt = fun.funReturnSingleValue("rcis_uni.mac_master", "count(*)", "sevarth_id='" + txtsevarth_id.SelectedValue +"'", "");
+
+                            if (Convert.ToInt32(cnt) > 1)
+                            {
+                                string popupScript = "<script language='javascript'>alert('सदर सेवार्थ आयडी साठी २ संगणक यापूर्वीच नोंदवले गेले आहेत त्यामुळे सदर संगणक नोंदवला जाणार नाही याची कृपया नोंद घ्यावी.');</script>";
+                                ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                                Button3.Enabled = false;
+                                return;
+                            }
+                        }
+
+
+                        if (txtsevarth_id.SelectedValue == Convert.ToString(Session["TalukaName"]) + " तालुका")
+                        {
+
+                            i = fun.funInserSingleRecord("rcis_uni.mac_master", "sevarth_id,mac_id,district_code,taluka_code", "'" + txtsevarth_id.SelectedItem.Text + "','" + txtMac.Text + "','" + Convert.ToString(Session["DistCode"]) + "','" + Convert.ToString(Session["TalukaCode"]) + "'");
+                        }
+                        else
+                        {
+                            i = fun.funInserSingleRecord("rcis_uni.mac_master", "sevarth_id,mac_id,district_code,taluka_code", "'" + txtsevarth_id.SelectedItem.Text.Split(' ')[0] + "','" + txtMac.Text + "','" + Convert.ToString(Session["DistCode"]) + "','" + Convert.ToString(Session["TalukaCode"]) + "'");
+                     
+                        }
+                     }
+                    else
+                    {
+                        string popupScript = "<script language='javascript'>alert('सदर मैक आय.डी. यापूर्वी " + sevarth_id + " या आय.डी. सोबत नोंदवला आहे');</script>";
+                        ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                        Button3.Enabled = false;
+                    }
+               
+
+                lblinsertmsg.Visible = true;
+                if (i == -1)
+                {
+                                
+                    string popupScript = "<script language='javascript'>alert('मैक आय.डी. यशस्वीरित्या रेजीस्टर झाला आहे.');</script>";
+                    ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                    bindGrid(Convert.ToString(Session["user_type"]));
+                    Button3.Enabled = false;
+                }
+                else
+                {
+                    string popupScript = "<script language='javascript'>alert('मैक आय.डी. यशस्वीरित्या रेजीस्टर झाला नाही.');</script>";
+                    ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+                    
+                }
+
+              
+
+            }
+            catch (Exception ex)
+            {
+                lblinsertmsg.Visible = true;               
+                ExceptionHandling excpt = new ExceptionHandling();  string error="";
+                if (Session["UserName"] != null)
+                      error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]),  System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                else
+                      error = excpt.Setex(ex, Page.Request.FilePath, "Unknown",  System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                string popupScript = "<script language='javascript'>alert('" + error + "');</script>";
+                ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+            }
+        //}
+        //else
+        //{
+        //    string popupScript = "<script language='javascript'>alert('कृपया सेवार्थ आय. डी. निवडा');</script>";
+        //    ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+        //}
+    }
+    protected void Button1_Click(object sender, EventArgs e)
+    {
+
+    }
+    protected void grdRegisteredToken_SelectedIndexChanging(object sender, GridViewSelectEventArgs e)
+    {
+        int i = 0;
+        try
+        {
+            string sevarth_id = ((Label)grdRegisteredToken.Rows[e.NewSelectedIndex].FindControl("lblsevarth_id")).Text;
+            string mac_id = ((Label)grdRegisteredToken.Rows[e.NewSelectedIndex].FindControl("lbltoken_validity")).Text;
+
+            Session["Sevarth"] = sevarth_id;
+
+            i = fun.funInserSingleRecordInHistory_DSCTOCKENMASTER(sevarth_id);
+
+
+            i = fun.funDeleteRecord("rcis_uni.mac_master", "sevarth_id='" + sevarth_id + "' and mac_id='"+mac_id+"'");
+
+            bindGrid(Convert.ToString(Session["user_type"]));
+
+            string popupScript = "<script language='javascript'>alert('कृपया, मैक आय.डी. ची नोंदणी करा.');</script>";
+            ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+
+            Button3.Enabled = true;
+        }
+        catch (Exception ex)
+        {
+            lblinsertmsg.Visible = true;
+            lblinsertmsg.Text = "error3";
+            ExceptionHandling excpt = new ExceptionHandling();  string error="";
+            if (Session["UserName"] != null)
+                  error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]),  System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                  error = excpt.Setex(ex, Page.Request.FilePath, "Unknown",  System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupScript = "<script language='javascript'>alert('" + error + "');</script>";
+            ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+        }
+    }
+
+    protected void txtsevarth_id_SelectedIndexChanged(object sender, EventArgs e)
+    {
+        Button3.Enabled = true;
+    }
+    protected void Button4_Click(object sender, EventArgs e)
+    {
+        txtMac.Text = hdmac.Value;
+
+        if(txtMac.Text!="")
+        {
+            Button4.Enabled = false;
+        }
+    }
+}

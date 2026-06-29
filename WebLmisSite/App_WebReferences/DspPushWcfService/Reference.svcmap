@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="9f7a7386-7ce1-4c55-a0fe-46ea890da6b9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/PushDsp/PushNdcService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PushNdcService.wsdl" MetadataType="Wsdl" ID="6a67a730-e654-4d2c-9923-ae0157022020" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?wsdl" />
+    <MetadataFile FileName="PushNdcService.xsd" MetadataType="Schema" ID="baf15382-b95b-46bc-8732-e34c9587277f" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PushNdcService1.xsd" MetadataType="Schema" ID="9e5a557f-e037-48f7-9931-571561b42b49" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PushNdcService2.xsd" MetadataType="Schema" ID="0bc3ab3f-5ceb-4f75-8fef-b7ddb46102bc" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PushNdcService.disco" MetadataType="Disco" ID="c1f5dbc0-f5bd-41ad-a7d7-ee96150dbb24" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?disco" />
+    <MetadataFile FileName="PushNdcService3.xsd" MetadataType="Schema" ID="a0a0a1d1-9fa0-433d-abb5-d1a44880126a" SourceId="1" SourceUrl="http://localhost/PushDsp/PushNdcService.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

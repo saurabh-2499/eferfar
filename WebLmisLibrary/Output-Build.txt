@@ -1,0 +1,165 @@
+﻿1>------ Rebuild All started: Project: weblmisrary, Configuration: Debug x86 ------
+1>C:\Program Files (x86)\MSBuild\12.0\bin\Microsoft.Common.CurrentVersion.targets(1635,5): warning MSB3245: Could not resolve this reference. Could not locate the assembly "EnCode". Check to make sure the assembly exists on disk. If this reference is required by your code, you may get compilation errors.
+1>C:\Program Files (x86)\MSBuild\12.0\bin\Microsoft.Common.CurrentVersion.targets(1635,5): warning MSB3245: Could not resolve this reference. Could not locate the assembly "Mono.Security, Version=2.0.0.0, Culture=neutral, PublicKeyToken=0738eb9f132ed756, processorArchitecture=MSIL". Check to make sure the assembly exists on disk. If this reference is required by your code, you may get compilation errors.
+1>CSC : warning CS1685: The predefined type 'System.Func' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Func' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Func' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Func' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Func' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Action' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Action' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Action' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Action' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>CSC : warning CS1685: The predefined type 'System.Runtime.CompilerServices.ExtensionAttribute' is defined in multiple assemblies in the global alias; using definition from 'c:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\mscorlib.dll'
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(8,7,8,18): warning CS0105: The using directive for 'System.Data' appeared previously in this namespace
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsAreaChangeForm7Khata.cs(120,30,120,32): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsAreaChangeNonNA.cs(128,30,128,32): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsAreaChange.cs(111,29,111,31): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsAssessmentChange.cs(104,30,104,32): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfun1.cs(68,21,68,26): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsKhataSeperation.cs(391,50,391,52): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsKhataSeperation.cs(527,66,527,68): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsLREntry.cs(625,13,625,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(842,25,842,35): warning CS0219: The variable 'sqlCommand' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(850,25,850,35): warning CS0219: The variable 'table_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(851,25,851,33): warning CS0219: The variable 'col_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(851,40,851,49): warning CS0219: The variable 'col_value' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(986,33,986,44): warning CS0219: The variable 'table_name3' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(1030,33,1030,37): warning CS0219: The variable 'str5' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(1429,28,1429,37): warning CS0219: The variable 'mutations' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNoticeGen.cs(634,13,634,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNoticeGen.cs(867,13,867,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNoticeGen.cs(911,13,911,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNoticeGen.cs(933,13,933,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsOtherRightCodeChange.cs(108,29,108,31): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsOtherRightCodeChange.cs(129,30,129,32): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2371,24,2371,34): warning CS0219: The variable 'table_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2372,24,2372,32): warning CS0219: The variable 'col_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2372,39,2372,48): warning CS0219: The variable 'col_value' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2596,32,2596,43): warning CS0219: The variable 'table_name1' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2649,32,2649,43): warning CS0219: The variable 'table_name1' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2703,28,2703,39): warning CS0219: The variable 'table_name2' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2960,24,2960,34): warning CS0219: The variable 'table_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2961,24,2961,32): warning CS0219: The variable 'col_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(2961,39,2961,48): warning CS0219: The variable 'col_value' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(3185,32,3185,43): warning CS0219: The variable 'table_name1' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(3238,32,3238,43): warning CS0219: The variable 'table_name1' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(3292,28,3292,39): warning CS0219: The variable 'table_name2' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(3819,28,3819,32): warning CS0219: The variable 'str3' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(3823,28,3823,32): warning CS0219: The variable 'str5' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsWaras.cs(78,24,78,34): warning CS0219: The variable 'buyer_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsWaras.cs(461,24,461,34): warning CS0219: The variable 'buyer_name' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsWaras.cs(1608,53,1608,62): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfun.cs(262,21,262,26): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(2286,20,2286,29): warning CS0219: The variable 'mutations' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(2338,20,2338,29): warning CS0219: The variable 'mutations' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(2374,24,2374,33): warning CS0219: The variable 'mutations' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(2594,24,2594,33): warning CS0219: The variable 'mutations' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3460,81,3460,91): warning CS0219: The variable 'form7_area' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3461,18,3461,22): warning CS0219: The variable 'flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3462,17,3462,21): warning CS0219: The variable 'loop' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3462,40,3462,42): warning CS0219: The variable 'c1' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3462,48,3462,50): warning CS0219: The variable 'c2' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3462,56,3462,58): warning CS0219: The variable 'c3' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(3464,17,3464,29): warning CS0219: The variable 'mismatch_cnt' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(4426,20,4426,30): warning CS0219: The variable 'blank_area' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(5211,18,5211,33): warning CS0219: The variable 'flagemutkharedi' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(5212,20,5212,30): warning CS0219: The variable 'blank_area' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(7507,20,7507,30): warning CS0219: The variable 'blank_area' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8198,36,8198,45): warning CS0219: The variable 'condition' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8215,21,8215,35): warning CS0219: The variable 'dup100_flag_f7' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8215,58,8215,68): warning CS0219: The variable 'dupPK_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8215,103,8215,111): warning CS0219: The variable 'data_int' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8334,65,8334,80): warning CS0219: The variable 'count_f7_mut_no' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8334,86,8334,102): warning CS0219: The variable 'count_f7_orights' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(8728,36,8728,45): warning CS0219: The variable 'condition' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9374,42,9374,44): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9456,42,9456,44): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9503,42,9503,44): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9514,13,9514,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9559,50,9559,52): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsCommonFunction.cs(9575,48,9575,51): warning CS0168: The variable 'tae' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,37,1095,51): warning CS0219: The variable 'dup100_flag_f7' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,57,1095,68): warning CS0219: The variable 'total_count' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,74,1095,84): warning CS0219: The variable 'dupPK_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,90,1095,99): warning CS0219: The variable 'count_f8A' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,105,1095,113): warning CS0219: The variable 'count_HD' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1095,119,1095,127): warning CS0219: The variable 'data_int' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1145,37,1145,46): warning CS0219: The variable 'rpt2_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1183,37,1183,46): warning CS0219: The variable 'rpt6_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1191,37,1191,54): warning CS0219: The variable 'rptKhataType_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1245,37,1245,46): warning CS0219: The variable 'rpt9_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1254,37,1254,47): warning CS0219: The variable 'rpt10_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1294,37,1294,47): warning CS0219: The variable 'rpt14_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1321,37,1321,47): warning CS0219: The variable 'rpt16_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1330,37,1330,47): warning CS0219: The variable 'rpt17_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1416,37,1416,47): warning CS0219: The variable 'rpt23_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1481,40,1481,50): warning CS0219: The variable 'form7count' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1505,37,1505,47): warning CS0219: The variable 'rpt28_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1553,37,1553,47): warning CS0219: The variable 'rpt32_flag' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(1897,21,1897,26): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(3775,13,3775,20): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(3854,13,3854,20): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clscommonfunedit.cs(4055,46,4055,48): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(396,13,396,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(417,13,417,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(431,13,431,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(473,13,473,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(489,13,489,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(529,13,529,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(624,13,624,16): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(937,13,937,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsMutationLr.cs(955,13,955,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(96,13,96,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(155,13,155,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(186,13,186,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(216,13,216,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(244,13,244,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(311,13,311,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(352,13,352,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(420,13,420,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(475,13,475,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(572,13,572,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(650,13,650,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(827,13,827,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1011,13,1011,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1048,13,1048,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1079,13,1079,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1171,13,1171,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1258,13,1258,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1299,13,1299,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1340,13,1340,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1380,13,1380,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1421,13,1421,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1461,13,1461,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1560,13,1560,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1607,13,1607,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1704,13,1704,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1730,13,1730,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1768,13,1768,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1807,13,1807,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(1924,13,1924,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(2666,13,2666,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(2678,21,2678,25): warning CS0219: The variable 'code' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsmutationprocess.cs(2804,13,2804,19): warning CS0162: Unreachable code detected
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\ClsVarsInformation.cs(1020,24,1020,34): warning CS0219: The variable 'sqlCommand' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\ClsVarsInformation.cs(1174,24,1174,34): warning CS0219: The variable 'sqlCommand' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(178,36,178,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(224,36,224,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(261,36,261,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(319,36,319,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(353,36,353,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(404,36,404,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(439,36,439,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(504,36,504,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\DBHandler.cs(538,36,538,38): warning CS0168: The variable 'ex' is declared but never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsAadharSeeding.cs(25,16,25,22): warning CS0414: The field 'NIC.WebLMISLibrary.clsAadharSeeding.userid' is assigned but its value is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsNewCommonsp.cs(21,24,21,28): warning CS0169: The field 'NIC.WebLMISLibrary.clsNewCommonsp.func' is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(20,23,20,27): warning CS0169: The field 'NIC.WebLMISLibrary.clsVarasRegistration.func' is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(21,24,21,41): warning CS0169: The field 'NIC.WebLMISLibrary.clsVarasRegistration.objclsnewcommonsp' is never used
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsVarasRegistration.cs(23,14,23,23): warning CS0649: Field 'NIC.WebLMISLibrary.clsVarasRegistration.isReentry' is never assigned to, and will always have its default value false
+1>E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\clsLoginChecking.cs(12,23,12,27): warning CS0649: Field 'NIC.WebLMISLibrary.clsLoginChecking.func' is never assigned to, and will always have its default value null
+1>  weblmisrary -> E:\DILRMP\eferfar\Sept\21-09-2023\eferfar2beta\WebLmisLibrary\bin\x86\Debug\NIC.WebLMISLibrary.dll
+2>------ Skipped Rebuild All: Project: WebLmisSite, Configuration: Debug Any CPU ------
+2>Project not selected to build for this solution configuration 
+========== Rebuild All: 1 succeeded, 0 failed, 1 skipped ==========

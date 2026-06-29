@@ -1,0 +1,855 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetApplicationsByVillage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetApplicationsByVillageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetApplicationsByVillageResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCirclePendency">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="circlecode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCirclePendencyResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCirclePendencyResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPendancyByVillage">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPendancyByVillageResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPendancyByVillageResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getKhatedarDetails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getKhatedarDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getKhatedarDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMutationByTokenID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMutationByTokenIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMutationByTokenIDResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ViewEntryByTokenID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ViewEntryByTokenIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ViewEntryByTokenIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReturnFile">
+        <s:complexType />
+      </s:element>
+      <s:element name="ReturnFileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ReturnFileResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAttachedFiles">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAttachedFilesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAttachedFilesResult" type="tns:ArrayOfBase64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfBase64Binary">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="base64Binary" nillable="true" type="s:base64Binary" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetAttachedFilesDS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAttachedFilesDSResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAttachedFilesDSResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEferfarMasters">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEferfarMastersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEferfarMastersResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReturnStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="app_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="service_id" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applicantname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReturnStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ReturnStatusResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusEntry">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statuscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statusmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rejcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="rejreason" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datemdy" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applntype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusEntryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetApplicationStatusEntryResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatus7Corr">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statuscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statusmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkcode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkflag" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datemdy" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="applntype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatus7CorrResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetApplicationStatus7CorrResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusMutno">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statuscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statusmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datemdy" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="mut_no" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="applntype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusMutnoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetApplicationStatusMutnoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusWarasTharavNo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="district_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statuscode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="statusmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="remarkmsg" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="datemdy" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="waras_tharav_no" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="applntype" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="addres" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SetApplicationStatusWarasTharavNoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SetApplicationStatusWarasTharavNoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetStatusMaster">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetStatusMasterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetStatusMasterResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetApplicationsByVillageSoapIn">
+    <wsdl:part name="parameters" element="tns:GetApplicationsByVillage" />
+  </wsdl:message>
+  <wsdl:message name="GetApplicationsByVillageSoapOut">
+    <wsdl:part name="parameters" element="tns:GetApplicationsByVillageResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCirclePendencySoapIn">
+    <wsdl:part name="parameters" element="tns:GetCirclePendency" />
+  </wsdl:message>
+  <wsdl:message name="GetCirclePendencySoapOut">
+    <wsdl:part name="parameters" element="tns:GetCirclePendencyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPendancyByVillageSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPendancyByVillage" />
+  </wsdl:message>
+  <wsdl:message name="GetPendancyByVillageSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPendancyByVillageResponse" />
+  </wsdl:message>
+  <wsdl:message name="getKhatedarDetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:getKhatedarDetails" />
+  </wsdl:message>
+  <wsdl:message name="getKhatedarDetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:getKhatedarDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMutationByTokenIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMutationByTokenID" />
+  </wsdl:message>
+  <wsdl:message name="GetMutationByTokenIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMutationByTokenIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ViewEntryByTokenIDSoapIn">
+    <wsdl:part name="parameters" element="tns:ViewEntryByTokenID" />
+  </wsdl:message>
+  <wsdl:message name="ViewEntryByTokenIDSoapOut">
+    <wsdl:part name="parameters" element="tns:ViewEntryByTokenIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReturnFileSoapIn">
+    <wsdl:part name="parameters" element="tns:ReturnFile" />
+  </wsdl:message>
+  <wsdl:message name="ReturnFileSoapOut">
+    <wsdl:part name="parameters" element="tns:ReturnFileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAttachedFilesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAttachedFiles" />
+  </wsdl:message>
+  <wsdl:message name="GetAttachedFilesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAttachedFilesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAttachedFilesDSSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAttachedFilesDS" />
+  </wsdl:message>
+  <wsdl:message name="GetAttachedFilesDSSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAttachedFilesDSResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEferfarMastersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEferfarMasters" />
+  </wsdl:message>
+  <wsdl:message name="GetEferfarMastersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEferfarMastersResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReturnStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:ReturnStatus" />
+  </wsdl:message>
+  <wsdl:message name="ReturnStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:ReturnStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusEntrySoapIn">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusEntry" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusEntrySoapOut">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusEntryResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatus7CorrSoapIn">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatus7Corr" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatus7CorrSoapOut">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatus7CorrResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusMutnoSoapIn">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusMutno" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusMutnoSoapOut">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusMutnoResponse" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusWarasTharavNoSoapIn">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusWarasTharavNo" />
+  </wsdl:message>
+  <wsdl:message name="SetApplicationStatusWarasTharavNoSoapOut">
+    <wsdl:part name="parameters" element="tns:SetApplicationStatusWarasTharavNoResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetStatusMasterSoapIn">
+    <wsdl:part name="parameters" element="tns:GetStatusMaster" />
+  </wsdl:message>
+  <wsdl:message name="GetStatusMasterSoapOut">
+    <wsdl:part name="parameters" element="tns:GetStatusMasterResponse" />
+  </wsdl:message>
+  <wsdl:portType name="PdeEferfarWebserviceSoap">
+    <wsdl:operation name="GetApplicationsByVillage">
+      <wsdl:input message="tns:GetApplicationsByVillageSoapIn" />
+      <wsdl:output message="tns:GetApplicationsByVillageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCirclePendency">
+      <wsdl:input message="tns:GetCirclePendencySoapIn" />
+      <wsdl:output message="tns:GetCirclePendencySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPendancyByVillage">
+      <wsdl:input message="tns:GetPendancyByVillageSoapIn" />
+      <wsdl:output message="tns:GetPendancyByVillageSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getKhatedarDetails">
+      <wsdl:input message="tns:getKhatedarDetailsSoapIn" />
+      <wsdl:output message="tns:getKhatedarDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMutationByTokenID">
+      <wsdl:input message="tns:GetMutationByTokenIDSoapIn" />
+      <wsdl:output message="tns:GetMutationByTokenIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ViewEntryByTokenID">
+      <wsdl:input message="tns:ViewEntryByTokenIDSoapIn" />
+      <wsdl:output message="tns:ViewEntryByTokenIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReturnFile">
+      <wsdl:input message="tns:ReturnFileSoapIn" />
+      <wsdl:output message="tns:ReturnFileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFiles">
+      <wsdl:input message="tns:GetAttachedFilesSoapIn" />
+      <wsdl:output message="tns:GetAttachedFilesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFilesDS">
+      <wsdl:input message="tns:GetAttachedFilesDSSoapIn" />
+      <wsdl:output message="tns:GetAttachedFilesDSSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEferfarMasters">
+      <wsdl:input message="tns:GetEferfarMastersSoapIn" />
+      <wsdl:output message="tns:GetEferfarMastersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReturnStatus">
+      <wsdl:input message="tns:ReturnStatusSoapIn" />
+      <wsdl:output message="tns:ReturnStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusEntry">
+      <wsdl:input message="tns:SetApplicationStatusEntrySoapIn" />
+      <wsdl:output message="tns:SetApplicationStatusEntrySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatus7Corr">
+      <wsdl:input message="tns:SetApplicationStatus7CorrSoapIn" />
+      <wsdl:output message="tns:SetApplicationStatus7CorrSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusMutno">
+      <wsdl:input message="tns:SetApplicationStatusMutnoSoapIn" />
+      <wsdl:output message="tns:SetApplicationStatusMutnoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusWarasTharavNo">
+      <wsdl:input message="tns:SetApplicationStatusWarasTharavNoSoapIn" />
+      <wsdl:output message="tns:SetApplicationStatusWarasTharavNoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetStatusMaster">
+      <wsdl:input message="tns:GetStatusMasterSoapIn" />
+      <wsdl:output message="tns:GetStatusMasterSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PdeEferfarWebserviceSoap" type="tns:PdeEferfarWebserviceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetApplicationsByVillage">
+      <soap:operation soapAction="http://tempuri.org/GetApplicationsByVillage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCirclePendency">
+      <soap:operation soapAction="http://tempuri.org/GetCirclePendency" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPendancyByVillage">
+      <soap:operation soapAction="http://tempuri.org/GetPendancyByVillage" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKhatedarDetails">
+      <soap:operation soapAction="http://tempuri.org/getKhatedarDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMutationByTokenID">
+      <soap:operation soapAction="http://tempuri.org/GetMutationByTokenID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ViewEntryByTokenID">
+      <soap:operation soapAction="http://tempuri.org/ViewEntryByTokenID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnFile">
+      <soap:operation soapAction="http://tempuri.org/ReturnFile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFiles">
+      <soap:operation soapAction="http://tempuri.org/GetAttachedFiles" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFilesDS">
+      <soap:operation soapAction="http://tempuri.org/GetAttachedFilesDS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEferfarMasters">
+      <soap:operation soapAction="http://tempuri.org/GetEferfarMasters" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnStatus">
+      <soap:operation soapAction="http://tempuri.org/ReturnStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusEntry">
+      <soap:operation soapAction="http://tempuri.org/SetApplicationStatusEntry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatus7Corr">
+      <soap:operation soapAction="http://tempuri.org/SetApplicationStatus7Corr" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusMutno">
+      <soap:operation soapAction="http://tempuri.org/SetApplicationStatusMutno" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusWarasTharavNo">
+      <soap:operation soapAction="http://tempuri.org/SetApplicationStatusWarasTharavNo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStatusMaster">
+      <soap:operation soapAction="http://tempuri.org/GetStatusMaster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PdeEferfarWebserviceSoap12" type="tns:PdeEferfarWebserviceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetApplicationsByVillage">
+      <soap12:operation soapAction="http://tempuri.org/GetApplicationsByVillage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCirclePendency">
+      <soap12:operation soapAction="http://tempuri.org/GetCirclePendency" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPendancyByVillage">
+      <soap12:operation soapAction="http://tempuri.org/GetPendancyByVillage" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getKhatedarDetails">
+      <soap12:operation soapAction="http://tempuri.org/getKhatedarDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMutationByTokenID">
+      <soap12:operation soapAction="http://tempuri.org/GetMutationByTokenID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ViewEntryByTokenID">
+      <soap12:operation soapAction="http://tempuri.org/ViewEntryByTokenID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnFile">
+      <soap12:operation soapAction="http://tempuri.org/ReturnFile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFiles">
+      <soap12:operation soapAction="http://tempuri.org/GetAttachedFiles" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAttachedFilesDS">
+      <soap12:operation soapAction="http://tempuri.org/GetAttachedFilesDS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEferfarMasters">
+      <soap12:operation soapAction="http://tempuri.org/GetEferfarMasters" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReturnStatus">
+      <soap12:operation soapAction="http://tempuri.org/ReturnStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusEntry">
+      <soap12:operation soapAction="http://tempuri.org/SetApplicationStatusEntry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatus7Corr">
+      <soap12:operation soapAction="http://tempuri.org/SetApplicationStatus7Corr" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusMutno">
+      <soap12:operation soapAction="http://tempuri.org/SetApplicationStatusMutno" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetApplicationStatusWarasTharavNo">
+      <soap12:operation soapAction="http://tempuri.org/SetApplicationStatusWarasTharavNo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetStatusMaster">
+      <soap12:operation soapAction="http://tempuri.org/GetStatusMaster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PdeEferfarWebservice">
+    <wsdl:port name="PdeEferfarWebserviceSoap" binding="tns:PdeEferfarWebserviceSoap">
+      <soap:address location="http://127.0.0.1:8080/PdeEferfarWebService/PdeEferfarWebservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PdeEferfarWebserviceSoap12" binding="tns:PdeEferfarWebserviceSoap12">
+      <soap12:address location="http://127.0.0.1:8080/PdeEferfarWebService/PdeEferfarWebservice.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

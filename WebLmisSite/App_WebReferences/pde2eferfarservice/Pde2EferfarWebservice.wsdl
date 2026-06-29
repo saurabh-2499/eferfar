@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="PushEntryByTokenId">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="district_code" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="taluka_code" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="schemaname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="ccode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="tokenID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="muttype" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="mut_no" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="PushEntryByTokenIdResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="PushEntryByTokenIdResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="PushEntryByTokenIdSoapIn">
+    <wsdl:part name="parameters" element="tns:PushEntryByTokenId" />
+  </wsdl:message>
+  <wsdl:message name="PushEntryByTokenIdSoapOut">
+    <wsdl:part name="parameters" element="tns:PushEntryByTokenIdResponse" />
+  </wsdl:message>
+  <wsdl:portType name="PdeEferfarWebserviceSoap">
+    <wsdl:operation name="PushEntryByTokenId">
+      <wsdl:input message="tns:PushEntryByTokenIdSoapIn" />
+      <wsdl:output message="tns:PushEntryByTokenIdSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="PdeEferfarWebserviceSoap" type="tns:PdeEferfarWebserviceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PushEntryByTokenId">
+      <soap:operation soapAction="http://tempuri.org/PushEntryByTokenId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="PdeEferfarWebserviceSoap12" type="tns:PdeEferfarWebserviceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="PushEntryByTokenId">
+      <soap12:operation soapAction="http://tempuri.org/PushEntryByTokenId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PdeEferfarWebservice">
+    <wsdl:port name="PdeEferfarWebserviceSoap" binding="tns:PdeEferfarWebserviceSoap">
+      <soap:address location="http://10.153.8.176/pde2eferfarWS/pde2eferfarWebservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="PdeEferfarWebserviceSoap12" binding="tns:PdeEferfarWebserviceSoap12">
+      <soap12:address location="http://10.153.8.176/pde2eferfarWS/pde2eferfarWebservice.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

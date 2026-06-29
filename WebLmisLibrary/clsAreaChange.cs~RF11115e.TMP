@@ -1,0 +1,73 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace NIC.WebLMISLibrary
+{
+    public class clsAreaChange
+    {
+        clscommonfunedit objclscommonfunedit = new clscommonfunedit();
+        clsHistory objHistory = new clsHistory();
+        objCertify history = new objCertify();
+        public string certifyBoja(objCertify boja, DbCommand dbCmd4)
+        {
+            
+
+            history.Flag = "true";
+            DataBaseHandler dbHandler = new DataBaseHandler(boja.Database, "LRSRO Connection StringMutation");
+            userid = objclscommonfunedit.funReturnSingleValue(boja.Database, boja.Schema + ".m_officermast", "username", "ccode='" + boja.Ccode + "' and user_type='2'", "");
+            ds = objclscommonfunedit.funReturnDataSet(boja.Database, boja.Schema + ".mut_kharedi", "*", "mut_no=" + boja.Val + " and ccode = '" + boja.Ccode + "' and table_name='M' and  or_code3 =66", "");
+
+            if (ds.Tables[0].Rows.Count > 0)
+            {
+                for (int i = 0; i <= ds.Tables[0].Rows.Count - 1; i++)
+                {
+                    history.Ccode = boja.Ccode;
+                    history.Pin = ds.Tables[0].Rows[i]["pin"].ToString();
+                    history.Pin1 = ds.Tables[0].Rows[i]["pin1"].ToString();
+                    history.Pin2 = ds.Tables[0].Rows[i]["pin2"].ToString();
+                    history.Pin3 = ds.Tables[0].Rows[i]["pin3"].ToString();
+                    history.Pin4 = ds.Tables[0].Rows[i]["pin4"].ToString();
+                    history.Pin5 = ds.Tables[0].Rows[i]["pin5"].ToString();
+                    history.Pin6 = ds.Tables[0].Rows[i]["pin6"].ToString();
+                    history.Pin7 = ds.Tables[0].Rows[i]["pin7"].ToString();
+                    history.Pin8 = ds.Tables[0].Rows[i]["pin8"].ToString();
+                    history.Schema = boja.Schema;
+                    history.Database = boja.Database;
+                    history.Val = boja.Val;
+                    history.User = boja.User;
+                    objHistory.insertdata_history(history, dbCmd4);
+
+
+                    ds1 = objclscommonfunedit.funReturnDataSet(boja.Database, boja.Schema + ".mut_kharedi_buyer", "*", "mut_no=" + boja.Val + " and ccode = '" + boja.Ccode + "' and pin='" + history.Pin + "' and pin1='" + history.Pin1 + "' and pin2='" + history.Pin2 + "' and pin3='" + history.Pin3 + "' and pin4='" + history.Pin4 + "' and pin5='" + history.Pin5 + "' and pin6='" + history.Pin6 + "' and pin7='" + history.Pin7 + "' and pin8='" + history.Pin8 + "' and buyer_doc_type1=57", "");
+                    if (ds1.Tables[0].Rows.Count > 0)
+                    {
+                        for (int k = 0; k <= ds1.Tables[0].Rows.Count - 1; k++)
+                            //objclscommonfunedit.funInserSingleValue(boja.Database, boja.Schema + ".form7_orights", "ccode,numeric_pin,pin, pin1, pin2, pin3, pin4, pin5, pin6,pin7, pin8,other_rights_code,other_rights_sub_code,tenant_name,mut_no,usrno", "'" + boja.Ccode + "'," + ds1.Tables[0].Rows[k]["pin"].ToString() + ",'" + ds1.Tables[0].Rows[k]["pin"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin1"].ToString() + "', '" + ds1.Tables[0].Rows[k]["pin2"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin3"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin4"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin5"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin6"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin7"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin8"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_code"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_sub_code"] + "','" + ds1.Tables[0].Rows[k]["buyer_name"] + "','" + ds1.Tables[0].Rows[k]["mut_no"] + "','" + ds1.Tables[0].Rows[k]["usrno"] + "'", ref dbCmd4);
+                            //objclscommonfunedit.funInserSingleValue_audit(boja.Database, boja.Schema + ".form7_orights",userid, "ccode,numeric_pin,pin, pin1, pin2, pin3, pin4, pin5, pin6,pin7, pin8,other_rights_code,other_rights_sub_code,tenant_name,mut_no,usrno", "'" + boja.Ccode + "'," + ds1.Tables[0].Rows[k]["pin"].ToString() + ",'" + ds1.Tables[0].Rows[k]["pin"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin1"].ToString() + "', '" + ds1.Tables[0].Rows[k]["pin2"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin3"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin4"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin5"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin6"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin7"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin8"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_code"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_sub_code"] + "','" + ds1.Tables[0].Rows[k]["buyer_name"] + "','" + ds1.Tables[0].Rows[k]["mut_no"] + "','" + ds1.Tables[0].Rows[k]["usrno"] + "'", ref dbCmd4);
+                            objclscommonfunedit.funInserSingleValueSevarthID(boja.Database, boja.Schema + ".form7_orights", "ccode,numeric_pin,pin, pin1, pin2, pin3, pin4, pin5, pin6,pin7, pin8,other_rights_code,other_rights_sub_code,tenant_name,mut_no,usrno", "'" + boja.Ccode + "'," + ((Regex.Replace(ds1.Tables[0].Rows[k]["pin"].ToString(), "[^0-9]+", string.Empty) == String.Empty) ? "0" : Regex.Replace(ds1.Tables[0].Rows[k]["pin"].ToString(), "[^0-9]+", string.Empty)) + ",'" + ds1.Tables[0].Rows[k]["pin"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin1"].ToString() + "', '" + ds1.Tables[0].Rows[k]["pin2"].ToString() + "','" + ds1.Tables[0].Rows[k]["pin3"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin4"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin5"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin6"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin7"].ToString() + "' ,'" + ds1.Tables[0].Rows[k]["pin8"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_code"].ToString() + "','" + ds1.Tables[0].Rows[k]["tenure_sub_code"] + "','" + ds1.Tables[0].Rows[k]["buyer_name"] + "','" + ds1.Tables[0].Rows[k]["mut_no"] + "','" + ds1.Tables[0].Rows[k]["usrno"] + "'", userid.ToString(), ref dbCmd4);
+                    }
+
+                    if (history.Flag == "true")
+                    {
+
+                        objclscommonfunedit.funUpdateValueSevarthID(boja.Database, boja.Schema + ".mut_kharedi", "or_code4=2,table_name=''", "ccode = '" + boja.Ccode + "'and  mut_no=" + Convert.ToInt32(boja.Val) + "and pin='" + history.Pin + "' and pin1='" + history.Pin1 + "' and pin2='" + history.Pin2 + "' and pin3='" + history.Pin3 + "' and pin4='" + history.Pin4 + "' and pin5='" + history.Pin5 + "' and pin6='" + history.Pin6 + "' and pin7='" + history.Pin7 + "' and pin8='" + history.Pin8 + "'", userid, ref dbCmd4);
+                        objclscommonfunedit.funUpdateValueSevarthID(boja.Database, boja.Schema + ".tblrordetails", "pending_mut_flag='F'", "ccode='" + boja.Ccode + "' AND mutationno=" + boja.Val + " and pin='" + history.Pin + "' and pin1='" + history.Pin1 + "' and pin2='" + history.Pin2 + "' and pin3='" + history.Pin3 + "' and pin4='" + history.Pin4 + "' and pin5='" + history.Pin5 + "' and pin6='" + history.Pin6 + "' and pin7='" + history.Pin7 + "' and pin8='" + history.Pin8 + "'", userid, ref dbCmd4);
+
+                    }
+
+                }
+
+            }
+
+
+
+
+            return "true";
+
+
+        }
+    }
+}

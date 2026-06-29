@@ -1,0 +1,146 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/InnerMaster.master" AutoEventWireup="true"  CodeFile="HakkaSod.aspx.cs" Inherits="HakkaSod" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+  
+     <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+        <ContentTemplate>
+            <asp:GridView ID="grd" runat="server" AutoGenerateColumns="False" CellPadding="4"                          
+                                    BorderWidth="1px" TabIndex="3" CssClass="grid">
+                                    <Columns>
+                                        <asp:TemplateField Visible="True"  HeaderText="फेरफार क्रमांक" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="Label5" runat="server" Text='<%# Eval("mut_no") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                         <asp:TemplateField Visible="True" HeaderText="पिन" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn" runat="server" Text='<%# Eval("pin") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                                                           
+                                        <asp:TemplateField Visible="True" HeaderText="पिन1" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn1" runat="server" Text='<%# Eval("pin1") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन2">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn2" runat="server" Text='<%# Eval("pin2") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn2Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन3">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn3" runat="server" Text='<%# Eval("pin3") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn3Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन4">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn4" runat="server" Text='<%# Eval("pin4") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn4Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन5">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn5" runat="server" Text='<%# Eval("pin5") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn5Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन6">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn6" runat="server" Text='<%# Eval("pin6") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn6Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन7" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn7" runat="server" Text='<%# Eval("pin7") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn7Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="पिन8">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn8" runat="server" Text='<%# Eval("pin8") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn8Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="खाता क्रमांक" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblKhata_no" runat="server" Text='<%# Eval("khata_no") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="True" HeaderText="हक्क देणारा" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblSellerName" runat="server" Text='<%# Eval("seller_name") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                         <asp:TemplateField Visible="True" HeaderText="हक्क घेणारा">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblBuyerName" runat="server" Text='<%# Eval("buyer_name") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                          <asp:TemplateField Visible="False" >
+                                            <ItemTemplate>
+                                                <asp:Label ID="pins" runat="server" Text='<%# Eval("pins") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                         <asp:TemplateField HeaderText="निवडा" meta:resourcekey="TemplateFieldResource1">
+                                            <ItemTemplate>
+                                                <asp:CheckBox ID="CheckBox1" runat="server" 
+                                                     />
+                                            </ItemTemplate>
+                                        </asp:TemplateField> 
+                                       </Columns>
+                                    <FooterStyle CssClass="gridfooter" />
+                                    <PagerStyle CssClass="gridpager" />
+                                    <SelectedRowStyle CssClass="gridselectdrow" BackColor="#FF80FF" BorderColor="#400000" />
+                                    <HeaderStyle CssClass="gridheader1" />
+                                    <RowStyle CssClass="gridrow" />
+                                </asp:GridView>
+    <div class="row">
+        <div style="text-align:center">
+             <br />
+             <asp:Button ID="btn_deal" runat="server"  Text="तपशील पहा " CssClass="form_lbl" OnClick="btn_deal_Click" />
+             <br />
+             <br />
+        </div>
+
+    </div>
+    <div class="row">
+        <div style="text-align:center">
+            <asp:label runat="server" text="फेरफाराचा तपशील :"></asp:label> <asp:textbox runat="server" id="Deal" enabled="false" Height="223px" TextMode="MultiLine" Width="820px"></asp:textbox>
+            <br />
+            <br />
+             <asp:Button ID="btnSave" runat="server"  Text="तपशील साठवा" CssClass="form_lbl" OnClick="btnSave_Click" />
+            <br />
+        </div>
+
+    </div>
+            </ContentTemplate>
+         </asp:UpdatePanel>
+      <asp:UpdateProgress ID="UpdateProgress1" AssociatedUpdatePanelID="UpdatePanel1" runat="server">
+        <ProgressTemplate>
+            <div id="blur">
+
+                <asp:Panel ID="PanelProgress" runat="server" CssClass="PanelPopUp" Style="left: 42%; position: absolute; top: 35%" Width="300" Height="100">
+                    <br />
+                    <img src="Image/process.gif"  width="200px" height="300px" />
+                    <br />
+                    <br />
+                    <br />
+
+                </asp:Panel>
+            </div>
+        </ProgressTemplate>
+    </asp:UpdateProgress>
+  
+</asp:Content>
+

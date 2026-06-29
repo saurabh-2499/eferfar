@@ -1,0 +1,190 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/InnerMaster.master" AutoEventWireup="true"  CodeFile="PgAadharSeeding.aspx.cs" Inherits="PgAadharSeeding" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <script type="text/javascript">
+        
+    </script>
+    <div id="printPanel">
+        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+            <ContentTemplate>
+                <asp:Panel ID="Panel1" runat="server" >
+                    <div class="clear_br">
+                    </div>
+                    <div class="row">
+                        <div class="column_s_wid10">
+                            <asp:Label ID="lblvillage" runat="server"  CssClass="form_lbl"></asp:Label>
+                        </div>
+                        <div class="column_womargin">
+                            <asp:Label ID="lblmutationdate" runat="server" CssClass="form_lbl_B"></asp:Label>
+                        </div>
+                        <div class="column_s_wid10">
+                            <asp:Label ID="lbltaluka" runat="server" CssClass="form_lbl" Text="फेरफार क्रमांक :"></asp:Label>
+                        </div>
+                        <div class="column_womargin">
+                            <asp:Label ID="lblMutationNo" runat="server" CssClass="form_lbl_B"></asp:Label>
+                        </div>
+                        <div class="column">
+                            <asp:Label ID="lbldistrict" runat="server" CssClass="form_lbl" Text="फेरफार प्रकार :"></asp:Label>
+                        </div>
+                        <div class="column_womargin">
+                            <asp:Label ID="lblMutationName" runat="server" CssClass="form_lbl_B" Text="आधार सीडींग"></asp:Label>
+                        </div>
+                    </div>
+                    <div class="clear_br" >
+                          </div>
+                    <div class="clear_br">
+                    </div>
+                    <div style="text-align:center">
+                         <panel Visible="true" Height="400px" ScrollBars="Auto">
+                <div class="row">
+                     
+                    <asp:GridView ID="grd" runat="server"  CssClass="grid" AutoGenerateColumns="False">
+                          <Columns>
+                          <asp:TemplateField HeaderText="बॅच क्रमांक">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblBatchNumber" runat="server" Text='<%# Bind("batch_no") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                          <asp:TemplateField HeaderText="बॅच दिनांक">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblBachDate" runat="server" Text='<%# Bind("batch_date") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                                <asp:TemplateField Visible="false">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblseeding_id" runat="server" Text='<%# Bind("seeding_id") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+
+                          <asp:TemplateField HeaderText="खाता क्रमांक">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblkhata_no" runat="server" Text='<%# Bind("khata_no") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                         <asp:TemplateField HeaderText="आधार क्रमांक">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblAdhar" runat="server" Text='<%# Bind("uid") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                        <asp:TemplateField HeaderText="खातेदाराचे नाव">
+                                <ItemTemplate>
+                                    <asp:Label ID="lblname" runat="server" Text='<%# Bind("khata_holders_name") %>' CssClass="form_lbl"></asp:Label>
+                                </ItemTemplate>
+                                <ItemStyle HorizontalAlign="Center" />
+                            </asp:TemplateField>
+                          <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource18">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn" runat="server" Text='<%# Eval("pin") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumnResource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>                                      
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource19">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn1" runat="server" Text='<%# Eval("pin1") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn1Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource20">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn2" runat="server" Text='<%# Eval("pin2") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn2Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource21">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn3" runat="server" Text='<%# Eval("pin3") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn3Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource22">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn4" runat="server" Text='<%# Eval("pin4") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn4Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource23">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn5" runat="server" Text='<%# Eval("pin5") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn5Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource24">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn6" runat="server" Text='<%# Eval("pin6") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn6Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource25">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn7" runat="server" Text='<%# Eval("pin7") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn7Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField Visible="False" meta:resourcekey="TemplateFieldResource26">
+                                            <ItemTemplate>
+                                                <asp:Label ID="lblColumn8" runat="server" Text='<%# Eval("pin8") %>' CssClass="form_lbl"
+                                                    meta:resourcekey="lblColumn8Resource1"></asp:Label>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                              </Columns>
+                    </asp:GridView>
+                    </div>
+           </panel>
+                    </div>
+                    <div class="clear_br">
+                    </div>
+                    <div class="clear_br">
+                    </div>
+                    <div class="row">
+                        <div class="column_s_wid10">
+                            <asp:Label ID="Label1" runat="server" Text="फेरफाराची तपशील :" CssClass="form_lbl"></asp:Label>
+                        </div>
+                        <div class="column_womargin">
+                            <asp:TextBox ID="txtDeal" runat="server" Height="142px" TextMode="MultiLine" Width="950px" Enabled="False"></asp:TextBox>
+                        </div>
+
+                    </div>
+
+                    <div class="clear_br">
+                    </div>
+
+                  
+                     <div class="clear_br">
+                    </div>
+                    <div class="row" style="text-align:center">
+                     
+                            <asp:Button ID="btnsave" runat="server" CssClass="form_lbl" OnClick="btnsave_Click" OnClientClick="return CheckSign();" TabIndex="5" Text="माहिती साठवा" ValidationGroup="check" />
+                       
+
+                    </div>
+                </asp:Panel>
+
+               
+            </ContentTemplate>
+        </asp:UpdatePanel>
+
+        
+    <asp:UpdateProgress ID="UpdateProgress1" AssociatedUpdatePanelID="UpdatePanel1" runat="server">
+        <ProgressTemplate>
+            <div id="blur">
+
+                <asp:Panel ID="PanelProgress" runat="server" CssClass="PanelPopUp" Style="left: 42%; position: absolute; top: 35%" Width="300" Height="100">
+                    <br />
+                    <img src="Image/process.gif"  width="200px" height="300px" />
+                    <br />
+                    <br />
+                    <br />
+
+                </asp:Panel>
+            </div>
+        </ProgressTemplate>
+    </asp:UpdateProgress>
+    </div>
+</asp:Content>
+

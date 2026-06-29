@@ -1,0 +1,139 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/InnerMaster.master" AutoEventWireup="true"  MaintainScrollPositionOnPostback="true" CodeFile="Grievance.aspx.cs" Inherits="utility_doc_retrieval_system" %>
+
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="ajaxToolkit" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.0.0/css/bootstrap.min.css.map" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="js/tab.js"></script>
+    <script type="text/javascript" src="https://code.jquery.com/jquery-1.12.0.min.js"></script>
+    <script type="text/javascript" src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="https://kit.fontawesome.com/47a94d57cd.js"></script>
+    
+    <style type="text/css">
+        #tabs li {
+            min-width: 150px;
+            margin-bottom: 10px;
+        }
+
+        .para {
+            color: black;
+        }
+
+        .tabs ul li {
+            display: inline-block !important;
+            margin-right: 10px;
+            align-content: center;
+            align-items: center;
+        }
+
+        #tabs li .nav-link.active {
+            background: #c1d29f;
+            font-size: 14px;
+            font-weight: 500;
+            color: #000;
+            border: 2px solid #092140;
+            border-bottom-right-radius: 20px;
+            border-top-left-radius: 20px;
+        }
+
+        #tabs li .nav-link, .tabs li .nav-link:hover {
+            background-color: transparent;
+            border: 1px solid #000;
+            font-size: 14px;
+        }
+
+        .mt-4 {
+            margin-top: 100px;
+        }
+    </style>
+    <style type="text/css">
+
+        .pnl-1 {
+            display: flex;
+            gap: 10px;  /* Optional: adds space between each child */
+        }
+
+        /* Child div styling */
+        .pnl1-child {
+            padding: 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+
+        /* Label and Dropdown Group inside a flex container */
+        .pnl1-child div {
+            display: flex;
+            align-items: center;  /* Vertically aligns the label and dropdown */
+            gap: 10px;  /* Adds space between label and dropdown */
+        }
+
+    </style>
+   
+    
+    <script type="text/javascript">
+          // Function to open Chrome with a URL and parameters
+          function openInChrome() {
+              try {
+                  var shell = new ActiveXObject("WScript.Shell");
+                  var chromePath = '"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"';
+
+                  // Define base URL
+                   
+                      var baseUrl = 'https://revenueitquerysupport.mahabhumi.gov.in/';
+
+                  // param1 and param2 are retrieved from the session and passed from the server-side
+                  var param1 = encodeURIComponent(param1FromSession);  // Username
+                 // var param2 = encodeURIComponent(param2FromSession);  // Password
+
+                  // Construct URL with parameters
+                  var url = baseUrl + '?token=' + param1;
+
+                  // Possible browser paths
+                  var browsers = [
+                      '"C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"',
+                      '"C:\\Program Files\\Mozilla Firefox\\firefox.exe"',
+                      '"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"'
+                  ];
+                  var browserFound = false;
+
+                  for (var i = 0; i < browsers.length; i++) {
+                      try {
+                          shell.Run(browsers[i] + ' ' + url);
+                          browserFound = true;
+                          break;
+                      } catch (err) {
+                          // Try next browser
+                      }
+                  }
+                  // Debug alerts (for testing purposes)
+                  //alert("Username: " + param1);
+                 // alert("Password: " + param2);
+
+                  // Open URL in Chrome
+                 // shell.Run(chromePath + ' ' + url);
+              } catch (e) {
+                  alert('ActiveX is not supported or disabled.');
+              }
+          }
+
+          // Call openInChrome when the page loads
+          window.onload = function () {
+              openInChrome();
+          }
+    </script>
+    <center>
+        </br>
+     <asp:Label runat="server" Text="Revenue IT Query Support Module" CssClass="form_lblhead" ForeColor="Red"  Visible="true"></asp:Label>
+        </center>
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+    <br />
+        <br />
+        <asp:TextBox  ID="txt" runat="server" Text="" BorderColor="White" BorderStyle="None" Width="1px" Height="1px"></asp:TextBox>&nbsp;
+</asp:Content>
+

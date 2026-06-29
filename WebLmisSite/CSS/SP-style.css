@@ -1,0 +1,461 @@
+﻿/*////////////////////////////Style//////////////////////*/
+
+
+body
+{
+    background: #f6f7fb;
+    min-height: 100vh;
+      margin: 0;
+      transition: background 0.2s linear;
+}
+
+.mainbox {
+  background: #fff !important;
+  padding: 1em;
+  padding-bottom: 1.1em;
+  border-radius: 15px;
+  margin: 1em;
+  min-height: 500px;
+}
+
+.loader {
+  display: flex;
+  flex-direction: row;
+  height: 45px;
+  padding-left: 1em;
+  padding-right: 1em;
+  transform: rotate(180deg);
+  justify-content: right;
+  border-radius: 10px;
+  transition: .4s ease-in-out;
+  margin-bottom: 5px;
+}
+
+.loader:hover {
+  cursor: pointer;
+  background-color: lightgray;
+}
+
+.currentplaying {
+  display: flex;
+  margin: 1em;
+}
+
+.spotify {
+  width: 50px;
+  height: 50px;
+  margin-right: 0.6em;
+}
+.currentplaying
+{
+    background: #07303c;
+    box-shadow: rgba(0, 0, 0, 0.1) 0px 20px 25px -5px, rgba(0, 0, 0, 0.04) 0px 10px 10px -5px;
+    padding: 10px 20px;
+    border-radius: 20px;
+}
+.heading {
+    margin-top: 10px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: bold;
+  align-self: center;
+  
+}
+
+.loading {
+  display: flex;
+  margin-top: 1em;
+  margin-left: 0.3em;
+}
+
+.load {
+  width: 2px;
+  height: 33px;
+  background-color: limegreen;
+  animation: 1s move6 infinite;
+  border-radius: 5px;
+  margin: 0.1em;
+}
+
+.load:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.load:nth-child(2) {
+  animation-delay: 0.4s;
+}
+
+.load:nth-child(3) {
+  animation-delay: 0.6s;
+}
+
+
+.albumcover {
+  position: relative;
+  margin-right: 1em;
+  height: 40px;
+  width: 40px;
+  background-color: rgb(233, 232, 232);
+  align-self: center;
+  border-radius: 5px;
+}
+
+.song {
+    display: flex;
+  position: relative;
+  transform: rotate(180deg);
+  margin-right: 1em;
+  color: black;
+  align-self: center;
+}
+
+.artist {
+  font-size: 0.6em;
+}
+
+.linktag
+{
+    font-size: 16px;
+    font-weight: 600;
+    color: #01270a;
+    font-family: Sakal Marathi;
+}
+
+
+.nav-bar {
+    background-color: #07303c;
+    /* background-image: linear-gradient(to right, #0da45b 0%, #0c7475 85%); */
+    padding: 10px;
+}
+
+.hed-logo
+{
+    width: 650px;
+    height: 120px;
+}
+.para-5 {
+    font-family:initial;
+    text-align: right;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+.user-box
+{
+    background: #0f4450;
+    color: #fff;
+    padding: 25px;
+}
+.form_head
+{
+    color: #0f4450;
+    font-family: initial;
+    font-size: 26px;
+    font-weight: 800;
+    text-align:center;
+}
+.btn-shine
+{
+    background: #07303c;
+    color: #fff;
+    font-weight: 700;
+}
+.btn-shine-1
+            {
+            background-image: linear-gradient(to right, #0f4450 0%, #07303c  51%, #0f4450  100%);
+            margin: 10px;
+            padding: 10px 25px;
+            min-width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;            
+            box-shadow: 0 0 20px #eee;
+            border-radius: 10px;
+            display: block;
+            height:45px !important;
+          }
+
+          .btn-shine-1:hover {
+            background-position: right center; /* change the direction of the change here */
+            color: #fff;
+            text-decoration: none;
+          }
+      
+.right_lnk_big
+{
+    margin-top: -30px;
+}
+.float-left
+{
+    float: left !important;
+}
+.whoareyou
+{
+    background: #0f4450;
+    color: #fff;
+    padding: 25px;
+}
+
+.sidenav {
+  margin-top: 140px;
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px;
+  text-decoration: none;
+  font-size: 20px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+#main {
+  transition: margin-left .5s;
+      background: #F3F3F3;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+.back_yellow
+{
+    color: #fae235;
+    font-size: 16px;
+    font-weight: 600;
+    margin-right: 30px;
+}
+.disleft
+{
+    float: left;
+}
+.disright
+{
+    float: right;
+    margin-top: -30px;
+}
+.foot
+{
+     background-color: #07303c;
+    padding: 10px;
+}
+.parafoot
+{
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+}
+.lbl1
+{
+    color: #07303c;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 50px;
+}
+.hedline
+{
+    text-align: center;
+    font-size: 30px;
+    font-weight: 700;
+    color: #07303c;
+}
+
+
+
+body.dark {background-color: #292c35;} /* #9b59b6 */
+
+body.dark h2, body.dark .support a, body.dark .lbl1 {color: #fff;}
+
+body.dark .btn-shine-1
+{
+    padding: 5px 15px;
+    background: #07303c;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+}
+         
+         /*body.dark .btn-shine-1 {
+            background-image: linear-gradient(to right, #37b0b2 0%, #CFDEF3  51%, #37b0b2  100%);
+            margin: 10px;
+            padding: 10px 25px;
+            min-width: 100%;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: #000;            
+            box-shadow: 0 0 20px #eee;
+            border-radius: 10px;
+            display: block;
+          }
+
+          body.dark .btn-shine-1:hover {
+           
+            color: #000;
+            text-decoration: none;
+          }*/
+         body.dark #main {
+  transition: margin-left .5s;
+      background: #292c35;
+}
+       body.dark  .workarea
+{
+    min-height: 100vh;
+    background: #292c35;
+}
+body.dark .grdtbl
+{
+    width: 100%; 
+    color: #fff;
+    border: 1px solid #fff;
+}
+body.dark .grdhead
+{
+    text-align: center;
+    background: #fff;
+    color: #07303c;
+    font-weight: 600;
+    padding: 10px;
+}
+body.dark .subtitle {
+  margin: 20px 0 2em 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #F3F3F3;
+}
+body.dark .fancy {
+  line-height: 0.5;
+  text-align: center;
+}
+.body.dark fancy span {
+  display: inline-block;
+  position: relative;  
+}
+body.dark .fancy span:before,
+body.dark .fancy span:after {
+  content: "";
+  position: absolute;
+  height: 5px;
+  border-bottom: 1px solid #F3F3F3;
+  border-top: 1px solid #F3F3F3;
+  top: 0;
+  width: 300px;
+}
+.checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+.checkbox-label {
+  background-color: #111;
+  width: 50px;
+  height: 26px;
+  border-radius: 50px;
+  position: relative;
+  padding: 5px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fa-moon {color: #f1c40f;}
+
+.fa-sun {color: #f39c12;}
+
+.checkbox-label .ball {
+  background-color: #fff;
+  width: 22px;
+  height: 22px;
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  transition: transform 0.2s linear;
+}
+
+.checkbox:checked + .checkbox-label .ball {
+  transform: translateX(24px);
+}
+
+.workarea
+{
+    min-height: 100vh;
+    background: #F3F3F3;
+}
+
+.grdtbl
+{
+    margin-top: 30px;
+    width: 100%; 
+    color: #000;
+    border: 1px solid #000;
+}
+.grdhead
+{
+    text-align: center;
+    font-weight: 600;
+    background: #07303c;
+    color: #fff;
+    padding: 15px;
+}
+
+.subtitle {
+  margin: 20px 0 2em 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #07303c;
+}
+.fancy {
+  line-height: 0.5;
+  text-align: center;
+}
+.fancy span {
+  display: inline-block;
+  position: relative;  
+}
+.fancy span:before,
+.fancy span:after {
+  content: "";
+  position: absolute;
+  height: 5px;
+  border-bottom: 1px solid #07303c;
+  border-top: 1px solid #07303c;
+  top: 0;
+  width: 300px;
+}
+.fancy span:before {
+  right: 100%;
+  margin-right: 15px;
+}
+.fancy span:after {
+  left: 100%;
+  margin-left: 15px;
+}

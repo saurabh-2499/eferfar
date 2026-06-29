@@ -1,0 +1,235 @@
+﻿using System;
+using System.Data;
+using System.Data.Common;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using NIC.WebLMISLibrary;
+using Npgsql;
+using System.ComponentModel;
+using System.Reflection;
+using System.IO;
+using NReco.PdfGenerator;
+using System.Threading.Tasks;
+using iTextSharp.text;
+using iTextSharp.text.pdf;
+using iTextSharp.text.pdf.parser;
+using System.Text;
+using DisplayClassLibrary;
+using ClassLibrary1;
+using System.Text.RegularExpressions;
+using System.Linq;
+using System.Security.Cryptography;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
+using System.Net;
+
+
+public class TokenResponse
+{
+    public bool flag { get; set; }
+    public int status_code { get; set; }
+    public string message { get; set; }
+    public string response { get; set; }
+}
+public partial class utility_doc_retrieval_system : System.Web.UI.Page
+{
+    #region [-- Global Variables --]
+
+    NIC.WebLMISLibrary.clsCommonFunction obj;
+    NIC.WebLMISLibrary.clsCommonFunction objCommFun;
+    NIC.WebLMISLibrary.ClsVarsInformation objMutdetail;
+    NIC.WebLMISLibrary.ClsSellerDetail objSellerDetail;
+    NIC.WebLMISLibrary.clscommonfunedit objclscommfunedit;
+    Class1 obj712 = new Class1();
+    clsFastDisplay712 clsNew712 = new clsFastDisplay712();
+
+    clsDateTime objdatetime = new clsDateTime();
+    DataSet ds;
+    string Mut_number;
+    string mut_type = "";
+    NIC.WebLMISLibrary.DataBaseHandler dbHandler;
+    DbCommand dbCmd;
+
+    #endregion
+    protected void Page_PreInit(object sender, EventArgs e)
+    {
+        if ((string)Session["user_type"] == "C")
+        {
+            if (this.Page.Master.ToString() != "ASP.circlemaster_master")
+                this.Page.MasterPageFile = "~/circlemaster.master";
+        }
+    }
+    protected void page_Init(object sender, EventArgs e)
+    {
+
+      
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+
+      
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+
+            string user = Convert.ToString(Session["UserName"]);
+            string key = generatekey();
+            string encryptedstring =Encrypt(user, key);
+
+        string userstatus=  GetToken(encryptedstring);
+
+
+        JObject respObject12 = JObject.Parse(userstatus);
+        var derjsonobj = Newtonsoft.Json.JsonConvert.DeserializeObject<dynamic>(respObject12["response"].ToString());
+        var derresponsecode = Newtonsoft.Json.JsonConvert.DeserializeObject<string>(respObject12["status_code"].ToString());
+       string enc_OTP= Encrypt( DateTime.Now.DayOfWeek.ToString()+":"+derjsonobj, key);
+       string safeToken = HttpUtility.UrlEncode(enc_OTP); // Very important
+       //string url = "http://localhost:3000?token=" + safeToken;
+        if (derresponsecode == "200")
+        {
+                string script = "var param1FromSession = '" + enc_OTP + "';";
+
+                // Register the session values in JavaScript
+                ClientScript.RegisterStartupScript(this.GetType(), "sessionScript", script, true);
+            }
+
+       // return derjsonobj;
+        string d = "";
+        }
+        catch (Exception ex)
+        {
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupScript = "<script language='javascript'>alert('" + error + "');</script>";
+            ClientScript.RegisterStartupScript(GetType(), "PopupScript", popupScript);
+        }
+    }
+
+    public  string GetToken( string user_id)
+    {
+        System.Net.ServicePointManager.Expect100Continue = false;
+        System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
+
+        string apiUrl = "https://prod-efer-griv-api-ms-hkfna6bxdgf0evde.centralindia-01.azurewebsites.net/api/userservice/generate_ferfaruserlogin_otp";
+
+
+        // string jsonBody = " { \"system_flag\": \"7_12_SURVEY_NUMBER\",\"implementVillageCodeVM\": [{\"villageCode\": \"272000130260620000\"}]}";
+
+       // string jsonBody = " { \"system_flag\": \"7_12_SURVEY_NUMBER\",\"implementVillageCodeVM\": " + villages + "}";
+        //string jsonBody = " { \"userid\": " + user_id + "}";
+        string jsonBody = "{ \"userid\": \"" + user_id + "\" }";
+
+
+        //HttpWebRequest request = (HttpWebRequest)WebRequest.Create(apiUrl);
+        // request.Method = "POST";
+        // request.ContentType = "application/json";
+        // request.Headers.Add("Authorization", "Bearer " + Authentiationtoken);
+
+
+        HttpWebRequest request = (HttpWebRequest)WebRequest.Create(apiUrl);
+        request.Method = "POST";
+        request.ContentType = "application/json";
+
+        // Add Bearer Token to Authorization header
+       // request.Headers.Add("Authorization", "Bearer " + Authentiationtoken);
+
+        try
+        {
+            using (StreamWriter writer = new StreamWriter(request.GetRequestStream()))
+            {
+                writer.Write(jsonBody);
+                writer.Flush();
+                writer.Close();
+            }
+            using (HttpWebResponse response = (HttpWebResponse)request.GetResponse())
+            {
+                if (response.StatusCode == HttpStatusCode.OK)
+                {
+                    using (StreamReader reader = new StreamReader(response.GetResponseStream()))
+                    {
+                        return reader.ReadToEnd();
+                        
+                    }
+                }
+                else
+                {
+
+                    return "Error";
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            return ex.Message.ToString();
+        }
+    }
+    internal string generatekey()
+    {
+        string a = "";
+        a = DateTime.Now.Year.ToString() + "@" + DateTime.Now.DayOfWeek.ToString();
+        return a;
+    }
+    public string Encrypt(string plainText, string password)
+    {
+        byte[] saltBytes = GenerateRandomBytes(16);
+        byte[] ivBytes = GenerateRandomBytes(16);
+
+        // Use SHA256 here for consistency
+        using (var keyGenerator = new Rfc2898DeriveBytes(password, saltBytes, 1000, HashAlgorithmName.SHA256))
+        {
+            byte[] keyBytes = keyGenerator.GetBytes(32);
+
+            using (var aes = Aes.Create())
+            {
+                aes.KeySize = 256;
+                aes.BlockSize = 128;
+                aes.Mode = CipherMode.CBC;
+                aes.Padding = PaddingMode.PKCS7;
+
+                aes.Key = keyBytes;
+                aes.IV = ivBytes;
+
+                using (var encryptor = aes.CreateEncryptor())
+                using (var ms = new MemoryStream())
+                {
+                    using (var cryptoStream = new CryptoStream(ms, encryptor, CryptoStreamMode.Write))
+                    using (var writer = new StreamWriter(cryptoStream))
+                    {
+                        writer.Write(plainText);
+                    }
+
+                    byte[] encryptedBytes = ms.ToArray();
+                    return string.Format("{0}:{1}:{2}",
+                        Convert.ToBase64String(encryptedBytes),
+                        Convert.ToBase64String(ivBytes),
+                        Convert.ToBase64String(saltBytes));
+                }
+            }
+        }
+    }
+
+
+    private  byte[] GenerateRandomBytes(int length)
+    {
+        var bytes = new byte[length];
+        using (var rng = new RNGCryptoServiceProvider())
+        {
+            rng.GetBytes(bytes);
+        }
+        return bytes;
+    }
+}

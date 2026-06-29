@@ -1,0 +1,123 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Copy of InnerMaster.master" AutoEventWireup="true" Async="true"  CodeFile="macReg.aspx.cs" Inherits="macReg" %>
+
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" Runat="Server">
+      <script language="javascript" type="text/javascript">
+
+          function RegisterMac() {
+              try {
+                  var aa = new ActiveXObject("pdfSigner.Class1");
+                  var c = aa.getMac();
+                  document.getElementById("<%=hdmac.ClientID %>").value = c;
+
+            }
+            catch (ex) {
+                alert("An exception occurred !! Error name: " + ex.name + ". Error message: " + ex.message);
+            }
+          }
+          </script>
+     <%-- <asp:HyperLink ID="HyperLink1" runat="server" CssClass="form_lbl" NavigateUrl="~/Downloads/Signature_ESDC.msi">Download and install new "ActiveX" componenet before register your mac id</asp:HyperLink>
+  --%>  <table id="TABLE1"  style="width: 773px; height: 128px">
+        <tr>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td align="center" colspan="2" style="height: 15px" valign="middle">
+               
+            </td>
+            <td style="width: 100px; height: 15px">&nbsp;</td>
+            <td style="height: 15px" colspan="3">
+              
+            </td>
+        </tr>
+        <tr>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px">
+                <asp:Label ID="Label4" runat="server" Text="सेवार्थ आयडी:-" CssClass="form_lbl" Font-Bold="True" Font-Size="Medium" Height="25px" Width="110px"></asp:Label>
+            </td>
+            <td style="width: 100px; height: 15px">
+                <asp:DropDownList ID="txtsevarth_id" runat="server" Width="127px" AutoPostBack="True" OnSelectedIndexChanged="txtsevarth_id_SelectedIndexChanged" >
+                </asp:DropDownList>
+            </td>
+            <td style="width: 100px; height: 15px">
+                <asp:TextBox ID="txtMac" runat="server" ReadOnly="True" Enabled="False"></asp:TextBox>
+            </td>
+            <td align="center" style="width: 100px; height: 15px">
+                <asp:Button ID="Button4" runat="server" Text="Get MacID" OnClientClick="RegisterMac()" OnClick="Button4_Click" />
+            </td>
+            <td align="center" style="width: 100px; height: 15px">
+                <asp:Button ID="Button3" runat="server" OnClick="Button3_Click" Text="साठवा" />
+            </td>
+            <td style="width: 100px; height: 15px">
+                <asp:Button ID="Button1" runat="server" OnClick="Button1_Click" Text="मागे" Width="74px" Visible="False" />
+            </td>
+            <td style="width: 100px; height: 15px"></td>
+        </tr>
+        <tr>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px">&nbsp;</td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+        </tr>
+        <tr>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px">&nbsp;</td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+            <td style="width: 100px; height: 15px"></td>
+        </tr>
+        <tr>
+            <td align="center" colspan="9" style="height: 15px">
+                <asp:GridView ID="grdRegisteredToken" runat="server" CssClass="grid" AutoGenerateColumns="False" OnSelectedIndexChanging="grdRegisteredToken_SelectedIndexChanging" >
+                    <Columns>
+                        <asp:CommandField ShowSelectButton="True" HeaderText="पुन्हा नोंदणी" SelectText="पुन्हा नोंदणी" />
+                        <asp:TemplateField HeaderText="सेवार्थ क्रमांक">
+                            <ItemTemplate>
+                                <asp:Label ID="lblsevarth_id" runat="server" Text='<%# Bind("sevarth_id") %>' CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                       <%-- <asp:TemplateField HeaderText="नाव">
+                            <ItemTemplate>
+                                <asp:Label ID="lblmarathiname" runat="server" Text='<%# Bind("marathiname") %>' CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>--%>
+                        <asp:TemplateField HeaderText="मैक आय.डी.">
+                            <ItemTemplate>
+                                <asp:Label ID="lbltoken_validity" runat="server" Text='<%# Bind("mac_id") %>' CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                    <FooterStyle CssClass="gridfooter" />
+                    <PagerStyle CssClass="gridpager" />
+                    <SelectedRowStyle CssClass="gridselectdrow" />
+                    <HeaderStyle CssClass="gridheader" />
+                    <RowStyle CssClass="gridrow" />
+                </asp:GridView>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="9" align="center" style="height: 22px"></td>
+        </tr>
+        <tr>
+            <td style="width: 100px; height: 16px;"></td>
+            <td style="width: 100px; height: 16px;"></td>
+            <td style="height: 16px;" colspan="7">&nbsp;
+                                            <%--<input name="min2" id="min2" type="hidden" />--%>&nbsp;&nbsp;&nbsp;
+                                            <asp:Label ID="lblinsertmsg" runat="server" ForeColor="Red" Visible="False"></asp:Label>
+                <asp:Label ID="lblMessage" runat="server"></asp:Label>
+            </td>
+        </tr>
+    </table>
+
+    <asp:hiddenfield  id="hdmac" runat="server"></asp:hiddenfield>
+</asp:Content>
+

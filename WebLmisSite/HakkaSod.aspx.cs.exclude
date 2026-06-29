@@ -1,0 +1,243 @@
+﻿using System;
+using System.Data;
+using System.Data.Common;
+using System.Configuration;
+using System.Collections;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.WebControls.WebParts;
+using System.Web.UI.HtmlControls;
+using NIC.WebLMISLibrary;
+using Npgsql;
+
+
+public partial class HakkaSod : System.Web.UI.Page
+{
+    clsCommonFunction objCommFun ;
+
+    protected void page_Init(object sender, EventArgs e)
+    {
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+
+        objCommFun = new clsCommonFunction((clsUser)Session["User"]);
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        try
+        {
+            //DataSet dsmutreg = objCommFun.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_kharedi_buyer_khata as mutbl  join " + Convert.ToString(Session["SchemaName"]) + ".tblinputentry as tblinput  on mutbl.ccode=tblinput.censuscode and mutbl.mut_no=tblinput.mutationno and mutbl.mut_no not in (select mr.mut_no from " + Convert.ToString(Session["SchemaName"]) + ".mutregister as mr join " + Convert.ToString(Session["SchemaName"]) + ".mut_kharedi as mk on mr.ccode=mk.ccode and mr.mut_no=mk.mut_no  where mr.ccode='" + Convert.ToString(Session["ccode"]) + "' and mr.table_name='SRO' and mk.or_code4<>2 and mr.mut_type<>100 and mr.mut_type<>101  and mr.notice_inti_date is null)", "mutbl.mut_no,mutbl.ccode,tblinput.documentnumber", "mutbl.ccode='" + Convert.ToString(Session["ccode"]) + "' union select  mutationno,censuscode,documentnumber from  " + Convert.ToString(Session["SchemaName"]) + ".tblinputentry where  mutationno<>0 and  censuscode='" + Convert.ToString(Session["ccode"]) + "' and  (censuscode, mutationno) not  in (select ccode,  mut_no  from " + Convert.ToString(Session["SchemaName"]) + ".mut_deal where ccode='" + Convert.ToString(Session["ccode"]) + "' )", "mut_no");
+            if (!IsPostBack)
+            {
+                string pincase1 = "rtrim(((CASE WHEN a.pin<>'' THEN cast(a.pin as text)|| '/' WHEN a.pin='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin1<>'' THEN cast  ( a.pin1 as text)|| '/' WHEN a.pin1='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin2<>'' THEN cast  ( a.pin2 as text)|| '/' WHEN a.pin2='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin3<>'' THEN cast ( a.pin3 as text)|| '/' WHEN a.pin3='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin4<>'' THEN cast ( a.pin4 as text)|| '/' WHEN a.pin4='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin5<>'' THEN cast ( a.pin5 as text)|| '/' WHEN a.pin5='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin6<>'' THEN cast ( a.pin6 as text)|| '/' WHEN a.pin6='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin7<>'' THEN cast ( a.pin7 as text)|| '/' WHEN a.pin7='' THEN '' END)  ||";
+                pincase1 += "(CASE WHEN a.pin8<>'' THEN cast ( a.pin8 as text)|| '/' WHEN a.pin8='' THEN '' END)),'/') as pins";
+                DataSet dsmutkharediSellerKhata = objCommFun.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_kharedi_seller_khata as a join " + Convert.ToString(Session["SchemaName"]) + ".form7_khata as b on a.ccode=b.ccode and a.khata_no=b.khata_no and a.pin=b.pin and a.pin1=b.pin1 and a.pin2=b.pin2 and a.pin3=b.pin3 and a.pin4=b.pin4 and a.pin5=b.pin5 and a.pin6=b.pin6 and a.pin7=b.pin7 and a.pin8=b.pin8 ", "distinct a.mut_no, a.pin, a.pin1, a.pin2, a.pin3, a.pin4, a.pin5, a.pin6, a.pin7, a.pin8, a.khata_no,   a.fname||' '|| a.mname||' '|| a.lname||' '|| a.topan_name as seller_name, b.fname||' '||b.mname||' '||b.lname||' '||b.topan_name as buyer_name," + pincase1, " a.ccode='" + Convert.ToString(Session["ccode"]) + "' and  a.mut_no=" + Convert.ToString(Session["mut_no"]) + " and (b.fname||' '||b.mname||' '||b.lname||' '||b.topan_name)<> (a.fname||' '|| a.mname||' '|| a.lname||' '|| a.topan_name) and b.marked<>'Y'", "seller_name,buyer_name");
+                grd.DataSource = dsmutkharediSellerKhata;
+                grd.DataBind();
+            }
+        }
+        catch (Exception ex)
+        {
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupscript = "alert('" + error + "')"; //Response.Redirect("Logout.aspx", false);
+
+             ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+        }
+
+    }
+    protected void btn_deal_Click(object sender, EventArgs e)
+    {
+        try { 
+        string pincase1 = "rtrim(((CASE WHEN pin<>'' THEN cast(pin as text)|| '/' WHEN pin='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin1<>'' THEN cast  ( pin1 as text)|| '/' WHEN pin1='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin2<>'' THEN cast  ( pin2 as text)|| '/' WHEN pin2='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin3<>'' THEN cast ( pin3 as text)|| '/' WHEN pin3='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin4<>'' THEN cast ( pin4 as text)|| '/' WHEN pin4='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin5<>'' THEN cast ( pin5 as text)|| '/' WHEN pin5='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin6<>'' THEN cast ( pin6 as text)|| '/' WHEN pin6='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin7<>'' THEN cast ( pin7 as text)|| '/' WHEN pin7='' THEN '' END)  ||";
+        pincase1 += "(CASE WHEN pin8<>'' THEN cast ( pin8 as text)|| '/' WHEN pin8='' THEN '' END)),'/') as pins";
+
+        DataSet dsmutreg = objCommFun.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mutregister", "*,to_char(ref_date2,'YYYY') as docyear,to_char(ref_date2,'dd/MM/YYYY') as doc_date,to_char(mut_date,'dd/MM/YYYY') as mutation_date", " ccode='" + Convert.ToString(Session["ccode"]) + "' and  mut_no=" + Convert.ToString(Session["mut_no"]) + " and notice_inti_date is null and notice_issue_date is null", "");
+       if(dsmutreg==null || dsmutreg.Tables.Count==0 || dsmutreg.Tables[0].Rows.Count==0)
+       {
+           string popupscript = "alert('सदर फेरफाराची नोटीस तयार केली असल्यामुळे फेरफाराचा तपशील बदलता येणार नाही.')"; 
+
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+           return;
+       }
+            
+            DataTable tbl = new DataTable();
+        this.createTable(ref tbl, "pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8,seller_name,buyer_name,khata_no,pins");
+        foreach (GridViewRow row in grd.Rows)
+        {
+            Label pin = (Label)row.FindControl("lblColumn");
+            Label pin1 = (Label)row.FindControl("lblColumn1");
+            Label pin2 = (Label)row.FindControl("lblColumn2");
+            Label pin3 = (Label)row.FindControl("lblColumn3");
+            Label pin4 = (Label)row.FindControl("lblColumn4");
+            Label pin5 = (Label)row.FindControl("lblColumn5");
+            Label pin6 = (Label)row.FindControl("lblColumn6");
+            Label pin7 = (Label)row.FindControl("lblColumn7");
+            Label pin8 = (Label)row.FindControl("lblColumn8");
+
+            Label lbl_seller_name = (Label)row.FindControl("lblSellerName");
+            Label lbl_buyer_name = (Label)row.FindControl("lblBuyerName");
+            Label khata_no = (Label)row.FindControl("lblKhata_no");
+            Label pins = (Label)row.FindControl("pins");
+            CheckBox chk_box = (CheckBox)row.FindControl("CheckBox1");
+            if (chk_box.Checked == true)
+            {
+                DataRow dr = tbl.NewRow();
+                dr["pin"] = pin.Text;
+                dr["pin1"] = pin1.Text;
+                dr["pin2"] = pin2.Text;
+                dr["pin3"] = pin3.Text;
+                dr["pin4"] = pin4.Text;
+                dr["pin5"] = pin5.Text;
+                dr["pin6"] = pin6.Text;
+                dr["pin7"] = pin7.Text;
+                dr["pin8"] = pin8.Text;
+                dr["seller_name"] = lbl_seller_name.Text;
+                dr["buyer_name"] = lbl_buyer_name.Text;
+                dr["khata_no"] = khata_no.Text;
+                dr["pins"] = pins.Text;
+
+                tbl.Rows.Add(dr);
+            }
+        }
+
+        tbl.AcceptChanges();
+
+
+        string txtdeal = "";
+        txtdeal = "नोदीचा प्रकार:- नोंदणीकृत हक्कसोड/परिमोचनपञ \n#माहिती मिळालेचा दिनांक:- " + Convert.ToString(dsmutreg.Tables[0].Rows[0]["doc_date"]) + "\n#फेरफाराचा दिनांक:- " + Convert.ToString(dsmutreg.Tables[0].Rows[0]["mutation_date"]) + ",";
+
+        string temp_seller = "",temp_pins="";
+
+        DataView dv = tbl.DefaultView;
+        dv.Sort = "pins DESC";
+
+        foreach (DataRowView  dr in dv)
+        {
+            if (!temp_seller.Contains(Convert.ToString(dr["seller_name"])) || temp_pins != (Convert.ToString(dr["pins"])))
+            {          
+                if(temp_pins!=(Convert.ToString(dr["pins"])))
+                {
+                    if (temp_pins != "")
+                    {
+                        temp_seller = "";
+                        temp_seller += Convert.ToString(dr["seller_name"]);
+                    }
+                    else
+                    {
+                        temp_seller += Convert.ToString(dr["seller_name"]);
+                    }
+                    temp_pins = Convert.ToString(dr["pins"]);
+                }
+                else
+                {
+                    temp_seller += Convert.ToString(dr["seller_name"]);
+                }
+
+                txtdeal += "\n#लिहुन देणार:- " + Convert.ToString(dr["seller_name"]) + " (खाता क्रमांक :- " + Convert.ToString(dr["khata_no"]) + " )";
+                txtdeal += " यांचे गट क्रमांक/सर्व्हे क्रमांक " + Convert.ToString(dr["pins"]);
+
+
+                DataSet dssurveypin = objCommFun.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_kharedi", " distinct pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8," + pincase1 + ",other_rights", "ccode='" + Convert.ToString(Session["ccode"]) + "' and mut_no='" + Convert.ToString(Session["mut_no"]) + "' and pin='" + Convert.ToString(dr["pin"]) + "' and  pin1='" + Convert.ToString(dr["pin1"]) + "'  and  pin2='" + Convert.ToString(dr["pin2"]) + "'  and  pin3='" + Convert.ToString(dr["pin3"]) + "'  and  pin4='" + Convert.ToString(dr["pin4"]) + "'  and  pin5='" + Convert.ToString(dr["pin5"]) + "'  and  pin6='" + Convert.ToString(dr["pin6"]) + "'  and  pin7='" + Convert.ToString(dr["pin7"]) + "'  and  pin8='" + Convert.ToString(dr["pin8"]) + "' ", "");
+
+                if (Convert.ToString(dssurveypin.Tables[0].Rows[0]["other_rights"]).Trim() != "" && Convert.ToString(dssurveypin.Tables[0].Rows[0]["other_rights"]).Trim() != "-")
+                {
+                    txtdeal += "\n - "+ Convert.ToString(dssurveypin.Tables[0].Rows[0]["other_rights"]) + " हक्का सह ";
+                }
+
+                txtdeal += "\n#हक्कसोड लिहुन घेणार:- ";
+                foreach (DataRow dr1 in tbl.Select("seller_name='" + Convert.ToString(dr["seller_name"]) + "' and pins='" + Convert.ToString(dr["pins"]) + "'"))
+                    txtdeal += Convert.ToString(dr1["buyer_name"]) + ", ";
+                txtdeal = txtdeal.TrimEnd(' ');
+                txtdeal = txtdeal.TrimEnd(',');
+            }
+        }
+
+
+
+        txtdeal += "\n# यांना दुय्यम निबंधक जिल्हा " + Convert.ToString(Session["DistrictName"]) + " यांचेकडील दस्त क्रमांक " + dsmutreg.Tables[0].Rows[0]["ref_no2"] + "-" + dsmutreg.Tables[0].Rows[0]["docyear"] + " दिनांक  " + dsmutreg.Tables[0].Rows[0]["doc_date"] + " प्रमाणे विनामोबदला हक्कसोड पत्र करून दिले.";
+        Deal.Text = txtdeal;
+        }
+        catch (Exception ex)
+        {
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupscript = "alert('" + error + "')"; //Response.Redirect("Logout.aspx", false);
+
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+        }
+    }
+
+    private void createTable(ref DataTable TableName, string colName)
+    {
+        //[-- this function is to create table --]
+        string[] strSplitArr = colName.Split(',');
+        int count = strSplitArr.Length;
+        TableName.Columns.Clear();
+        for (int i = 0; i < count; i++)
+            TableName.Columns.Add(strSplitArr[i]);
+        TableName.AcceptChanges();
+    }
+
+    protected void btnSave_Click(object sender, EventArgs e)
+    {
+        try { 
+        if (Deal.Text != "")
+        {
+            objCommFun.funUpdateValueSevarthID(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_deal", "deal_text=Replace('" + Deal.Text + "','\n','')", "ccode='" + Convert.ToString(Session["ccode"]) + "' and mut_no=" + Convert.ToString(Session["mut_no"]), Convert.ToString(Session["UserName"]));
+            string popupscript = "alert('माहिती साठवली.');";
+             ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+            grd.DataSource = null;
+            grd.DataBind();
+            btn_deal.Enabled = false;
+            btnSave.Enabled = false;            
+        }
+        else
+        {
+            string popupscript = "alert('कृपया, योग्य तपशील भरा.');";
+             ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+        }
+        }
+        catch (Exception ex)
+        {
+            ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+            if (Session["UserName"] != null)
+                error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            else
+                error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+            string popupscript = "alert('" + error + "')"; //Response.Redirect("Logout.aspx", false);
+
+             ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+        }
+
+    }
+}

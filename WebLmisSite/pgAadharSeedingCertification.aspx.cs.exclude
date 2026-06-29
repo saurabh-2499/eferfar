@@ -1,0 +1,172 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using NIC.WebLMISLibrary;
+using Npgsql;
+using System.Data.Common;
+
+public partial class pgAadharSeedingCertification : System.Web.UI.Page
+{
+
+    clsCommonFunction objCommonFunction ;
+
+    protected void page_Init(object sender, EventArgs e)
+    {
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+
+        objCommonFunction = new clsCommonFunction((clsUser)Session["User"]);
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            DataSet ds1 = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), "SELECT mr.mut_no FROM " + Convert.ToString(Session["SchemaName"]).ToString() + ".mutregister as mr join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi as mk on mr.ccode=mk.ccode and mr.mut_no=mk.mut_no join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi_seller as mks on mr.ccode=mks.ccode and mr.mut_no=mks.mut_no and mk.pin=mks.pin and mk.pin1=mks.pin1 and mk.pin2=mks.pin2 and mk.pin3=mks.pin3 and mk.pin4=mks.pin4 and mk.pin5=mks.pin5 and mk.pin6=mks.pin6 and mk.pin7=mks.pin7 and mk.pin8=mks.pin8 where mr.ccode='" + Convert.ToString(Session["ccode"]) + "' and mr.mut_type=59 and mr.mut_status_code=1 and mk.or_code4 in (0,1) order by mr.mut_no limit 1");
+
+            if (ds1 != null && ds1.Tables.Count > 0 && ds1.Tables[0].Rows.Count > 0)
+            {
+                Session["mut_no"] = Convert.ToString(ds1.Tables[0].Rows[0][0]);
+                lblmutationno.Text = Convert.ToString(Session["mut_no"]);
+
+                DataSet ds = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), "SELECT distinct mr.mut_no,mk.or_code2 as batch_no,to_char(mk.ref_date1,'dd/MM/yyyy') as batch_date,mks.seller_khata_no as khata_no,mks.remark as uid,mks.seller_name as khata_holders_name FROM " + Convert.ToString(Session["SchemaName"]).ToString() + ".mutregister as mr join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi as mk on mr.ccode=mk.ccode and mr.mut_no=mk.mut_no join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi_seller as mks on mr.ccode=mks.ccode and mr.mut_no=mks.mut_no and  mk.pin=mks.pin and mk.pin1=mks.pin1 and mk.pin2=mks.pin2 and mk.pin3=mks.pin3 and mk.pin4=mks.pin4 and mk.pin5=mks.pin5 and mk.pin6=mks.pin6 and mk.pin7=mks.pin7 and mk.pin8=mks.pin8 where mr.ccode='" + Convert.ToString(Session["ccode"]) + "' and mr.mut_no=" + Convert.ToString(ds1.Tables[0].Rows[0][0]) + " and mr.mut_type=59 and mr.mut_status_code=1 and mk.or_code4 in (0,1)");
+
+                if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+                {
+                    grd.DataSource = ds;
+                    grd.DataBind();
+                }
+            }
+            else
+            {
+                btnSave.Enabled = false;
+            }
+        }
+    }
+
+    protected void grd_SelectedIndexChanging(object sender, GridViewSelectEventArgs e)
+    {
+        string batch_no = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblBatchNumber")).Text;
+        string batch_date = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblBachDate")).Text;
+        string khata_no = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblkhata_no")).Text;
+        string uid = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblAdhar")).Text;
+        string khata_holders_name = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblname")).Text;
+        string mut_no = ((Label)grd.Rows[e.NewSelectedIndex].FindControl("lblmutno")).Text;
+
+        
+
+        string _connectionString = (string)System.Configuration.ConfigurationManager.ConnectionStrings["District" + Convert.ToString(Session["DataBaseName"])].ConnectionString.ToString().Replace("xyz", ((clsUser)Session["User"]).userName).Replace("0000", ((clsUser)Session["User"]).val);;
+        using (DbConnection connection = new NpgsqlConnection(_connectionString))
+        {
+            connection.Open();
+            DbTransaction dbTransaction;
+            using (dbTransaction = connection.BeginTransaction())
+            {
+                DbCommand dbCommand;
+                using (dbCommand = connection.CreateCommand())
+                {
+                    dbCommand.Transaction = dbTransaction;
+                    //-----
+                    try
+                    {
+                        DataSet ds = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_kharedi_seller", "distinct pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8", "ccode='" + Convert.ToString(Session["ccode"]) + "' and mut_no=" + mut_no + " and seller_khata_no='" + khata_no + "' and seller_name='" + khata_holders_name + "'", "");
+                        foreach (DataRow dr in ds.Tables[0].Rows)
+                        {
+                            objCommonFunction.funUpdateValueSevarthID(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".mut_kharedi", "or_code1=4,or_code4=2", "ccode='" + Convert.ToString(Session["ccode"]) + "' and mut_no=" + mut_no + " and pin='" + Convert.ToString(dr["pin"]) + "' and pin1='" + Convert.ToString(dr["pin1"]) + "' and pin2='" + Convert.ToString(dr["pin2"]) + "' and pin3='" + Convert.ToString(dr["pin3"]) + "' and pin4='" + Convert.ToString(dr["pin4"]) + "' and pin5='" + Convert.ToString(dr["pin5"]) + "' and pin6='" + Convert.ToString(dr["pin6"]) + "' and pin7='" + Convert.ToString(dr["pin7"]) + "' and pin8='" + Convert.ToString(dr["pin8"]) + "'", Convert.ToString(Session["UserName"]), ref dbCommand);
+                            objCommonFunction.funUpdateValue(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".khata_aadhaar_seeding", "seeding_status=true,is_rejected=true ", "ccode='" + Convert.ToString(Session["ccode"]) + "' and khata_holders_name='" + khata_holders_name + "' and khata_no='" + khata_no + "' and batch_no=" + batch_no  , ref dbCommand);
+                    
+                        }
+                        dbTransaction.Commit();
+                    }
+                    catch (Exception ex)
+                    {
+                        dbTransaction.Rollback();
+                        ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+                        if (Session["UserName"] != null)
+                            error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                        else
+                            error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+
+                        string popupscript = "alert(' " + error + "' )";
+                        ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+                    }
+                }
+            }
+            connection.Close();
+
+            //--By Ar on 17/11/2014
+        }
+
+        DataSet ds1 = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), "SELECT distinct mr.mut_no,mk.or_code2 as batch_no,to_char(mk.ref_date1,'dd/MM/yyyy')  as batch_date,mks.seller_khata_no as khata_no,mks.remark as uid,mks.seller_name as khata_holders_name FROM " + Convert.ToString(Session["SchemaName"]).ToString() + ".mutregister as mr join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi as mk on mr.ccode=mk.ccode and mr.mut_no=mk.mut_no join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi_seller as mks on mr.ccode=mks.ccode and mr.mut_no=mks.mut_no and mk.pin=mks.pin and mk.pin1=mks.pin1 and mk.pin2=mks.pin2 and mk.pin3=mks.pin3 and mk.pin4=mks.pin4 and mk.pin5=mks.pin5 and mk.pin6=mks.pin6 and mk.pin7=mks.pin7 and mk.pin8=mks.pin8 where mr.ccode='" + Convert.ToString(Session["ccode"]) + "' and mr.mut_no=" + mut_no + " and mr.mut_type=59 and mr.mut_status_code=1 and mk.or_code4 in (0,1)");
+
+        
+            grd.DataSource = ds1;
+            grd.DataBind();
+        
+    }
+    protected void btnSave_Click(object sender, EventArgs e)
+    {
+        clsAadharSeeding objAadhar = new clsAadharSeeding((clsUser)Session["User"]);
+        objCertify obj = new objCertify();
+        obj.Database = Convert.ToString(Session["DataBaseName"]);
+        obj.Schema = Convert.ToString(Session["SchemaName"]);
+        obj.Val = Convert.ToString(Session["mut_no"]);
+        obj.User = Convert.ToString(Session["UserName"]);
+        obj.Ccode = Convert.ToString(Session["ccode"]);
+        string _connectionString = (string)System.Configuration.ConfigurationManager.ConnectionStrings["District" + Convert.ToString(Session["DataBaseName"])].ConnectionString.ToString().Replace("xyz", ((clsUser)Session["User"]).userName).Replace("0000", ((clsUser)Session["User"]).val);;
+        using (DbConnection connection = new NpgsqlConnection(_connectionString))
+        {
+            connection.Open();
+            DbTransaction dbTransaction;
+            using (dbTransaction = connection.BeginTransaction())
+            {
+                DbCommand dbCommand;
+                using (dbCommand = connection.CreateCommand())
+                {
+                    dbCommand.Transaction = dbTransaction;
+                    //-----
+                    try
+                    {
+                        objAadhar.certifyAadharSeeding(obj, dbCommand);
+                        dbTransaction.Commit();
+                        string popupscript = "alert(' फेरफार प्रमाणीकरण पूर्ण झाले.' )";
+                        ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+                    }
+
+                    catch (Exception ex)
+                    {
+                        dbTransaction.Rollback();
+                        ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+                        if (Session["UserName"] != null)
+                            error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                        else
+                            error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+
+                        string popupscript = "alert(' "+error+"' )";
+                        ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+                       
+                    }
+                }
+            }
+            connection.Close();
+
+            //--By Ar on 17/11/2014
+        }
+
+        DataSet ds1 = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), "SELECT distinct mr.mut_no,mk.or_code2 as batch_no,to_char(mk.ref_date1,'dd/MM/yyyy')  as batch_date,mks.seller_khata_no as khata_no,mks.remark as uid,mks.seller_name as khata_holders_name FROM " + Convert.ToString(Session["SchemaName"]).ToString() + ".mutregister as mr join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi as mk on mr.ccode=mk.ccode and mr.mut_no=mk.mut_no join " + Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi_seller as mks on mr.ccode=mks.ccode and mr.mut_no=mks.mut_no and mk.pin=mks.pin and mk.pin1=mks.pin1 and mk.pin2=mks.pin2 and mk.pin3=mks.pin3 and mk.pin4=mks.pin4 and mk.pin5=mks.pin5 and mk.pin6=mks.pin6 and mk.pin7=mks.pin7 and mk.pin8=mks.pin8 where mr.ccode='" + Convert.ToString(Session["ccode"]) + "' and mr.mut_no=" + Convert.ToString(Session["mut_no"]) + " and mr.mut_type=59 and mr.mut_status_code=1 and mk.or_code4 in (0,1)");
+
+       
+            grd.DataSource = ds1;
+            grd.DataBind();
+       
+
+        Session["mut_no"] = "";
+    }
+}

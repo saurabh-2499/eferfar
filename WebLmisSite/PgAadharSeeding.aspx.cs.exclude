@@ -1,0 +1,219 @@
+﻿using System;
+using System.Data;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using NIC.WebLMISLibrary;
+using Npgsql;
+using System.Data.Common;
+using Microsoft.ReportingServices.DataProcessing;
+using System.ComponentModel;
+using System.Reflection;
+
+public partial class PgAadharSeeding : System.Web.UI.Page
+{
+    clsCommonFunction objCommonFunction;
+    clsCommonFunc func;
+
+    protected void page_Init(object sender, EventArgs e)
+    {
+        base.OnPreInit(e);
+        HttpContext.Current.Response.Cache.SetExpires(DateTime.UtcNow.AddDays(-1));
+        HttpContext.Current.Response.Cache.SetValidUntilExpires(false);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetRevalidation(HttpCacheRevalidation.AllCaches);
+        HttpContext.Current.Response.Cache.SetNoStore();
+
+         objCommonFunction = new clsCommonFunction((clsUser)Session["User"]);
+         func = new clsCommonFunc((clsUser)Session["User"]);
+    }
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!IsPostBack)
+        {
+            Session["pageid"] = Guid.NewGuid(); ViewState[Convert.ToString(Session["pageid"])] = Convert.ToString(Session["pageid"]);
+        }
+        else
+        {
+            if (Convert.ToString(Session["pageid"]) != Convert.ToString(ViewState[Convert.ToString(Session["pageid"])]))
+            {
+                try
+                {
+                    Session["ccode"] = "";
+                    Response.Redirect("utility_pgVillageSelection.aspx", true);
+                }
+                catch (Exception ex) { }
+                return;
+            }
+        }
+        if (!Page.IsPostBack)
+        {
+            lblMutationName.Text = Convert.ToString(Session["MutationDetail"]).Split('#')[2];
+            lblMutationNo.Text = Convert.ToString(Session["MutationDetail"]).Split('#')[0];
+            lblmutationdate.Text = Convert.ToString(Session["MutationDetail"]).Split('#')[3];
+
+            DataSet ds = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".khata_aadhaar_seeding", "seeding_id, dist_code, tal_code, village_name, ccode, khata_no,uid, numeric_pin, pin, pin1, pin2, pin3, pin4, pin5, pin6, pin7,pin8, survey_no, khata_holders_name, percentage_matched, aadhaar_name,gender, date_of_birth, address, doc_verified, doc_scanned_image,remark_talathi, sevarth_id, talathi_name, batch_no, batch_date::date,confirm_batch, seeding_status, mut_no, is_rejected", "ccode='" + Convert.ToString(Session["ccode"]) + "' and confirm_batch = true and seeding_status=false and mut_no=0", "batch_no limit 1");
+
+            if (ds != null && ds.Tables.Count > 0 && ds.Tables[0].Rows.Count > 0)
+            {
+                DataSet ds1 = objCommonFunction.funReturnDataSet(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".khata_aadhaar_seeding", "seeding_id, dist_code, tal_code, village_name, ccode, khata_no,uid, numeric_pin, pin, pin1, pin2, pin3, pin4, pin5, pin6, pin7,pin8, survey_no, khata_holders_name, percentage_matched, aadhaar_name,gender, date_of_birth, address, doc_verified, doc_scanned_image,remark_talathi, sevarth_id, talathi_name, batch_no, to_char(batch_date,'dd/MM/yyyy') as batch_date,confirm_batch, seeding_status, mut_no, is_rejected", "ccode='" + Convert.ToString(Session["ccode"]) + "' and confirm_batch = true and seeding_status=false and mut_no=0 and batch_no='" + Convert.ToString(ds.Tables[0].Rows[0]["batch_no"]) + "'", "batch_date,batch_no");
+
+                grd.DataSource = ds1;
+                grd.DataBind();
+
+                if (ds1 != null && ds1.Tables.Count > 0 && ds1.Tables[0].Rows.Count > 0)
+                { 
+                    string circle_sevarth = objCommonFunction.funReturnSingleValue(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".m_officermast", "username", "ccode='" + Convert.ToString(Session["ccode"]) + "' and user_type='2' limit 1", "");
+
+                    string circle_name = objCommonFunction.funReturnSingleValue("rcis_uni.fpusers1", "marathiname", "servarthid='" + circle_sevarth + "' limit 1", "");
+
+                    string deal = "";
+                    deal = "फेरफाराचा प्रकार :- आधार सीडींग \n माहिती मिळाल्याचा दिनांक :- " + Convert.ToString(Session["MutationDetail"]).Split('#')[4] + " \n" +
+                     "फेरफार घेतल्याचा दिनांक :- " + Convert.ToString(Session["MutationDetail"]).Split('#')[3] + " \n" +
+                     "खालील खातेदारांनी अर्ज करून आपला आधार क्रमांक अधिकार अभिलेखाशी संलग्न करण्याची विनंती  \n" +
+                     "केल्यावरून व खाली नमूद केलेल्या व्यक्ती ह्याच खातेदार असल्याची खात्री ग्राम महसूल अधिकारी " + Convert.ToString(Session["fullname"]) + " व मंडळ \n" +
+                    "अधिकारी " + circle_name + " यांनी केली आहे आणि खातेदाराची eKYC  UAIDA शी केली असल्याने \n" +
+                    "खालील प्रमाणे आधार क्रमांक बाजूस दाखल केल्यास स.न./ग.न. मधील खातेदाराशी संलग्न करण्यात \n" +
+                    "आले आहेत.\n ";
+                    foreach (DataRow dr in ds1.Tables[0].Rows)
+                    {
+                        deal += "खातेदाराचे नाव : " + Convert.ToString(dr["khata_holders_name"]) + " खाते क्रमांक : " + Convert.ToString(dr["khata_no"]) + " आधार क्रमांक :" + Convert.ToString(dr["uid"])+"\n";
+                    }
+                    deal += "हितसंबंधित व्यक्तींनी स्वतः अर्ज करून फेरफार घेतला असलेने नोटीस बजावण्यात आली आहे.";
+
+                    txtDeal.Text = deal;
+                }
+            }
+        }
+    }
+    protected void btnsave_Click(object sender, EventArgs e)
+    {
+        //if (txtAdeshDate.Text == "")
+        //{
+        //    string popupScript = "alert('कृपया, आदेश दिनांक भरा.')";
+        //    ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupScript, true);
+        //    return;
+        //}
+        //if (txtAdeshNo.Text == "")
+        //{
+        //    string popupScript = "alert('कृपया, आदेश क्रमांक भरा.')";
+        //    ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupScript, true);
+        //    return;
+        //}
+        //if (txtAdikariName.Text == "")
+        //{
+        //    string popupScript = "alert('कृपया, अधिकाऱ्या संबंधी माहिती भरा.')";
+        //    ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupScript, true);
+        //    return;
+        //}
+        if (txtDeal.Text == "")
+        {
+            string popupScript = "alert('कृपया, तपशील भरा.')";
+            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupScript, true);
+            return;
+        }
+
+        string _connectionString = (string)System.Configuration.ConfigurationManager.ConnectionStrings["District" + Convert.ToString(Session["DataBaseName"])].ConnectionString.ToString().Replace("xyz", ((clsUser)Session["User"]).userName).Replace("0000", ((clsUser)Session["User"]).val);;
+        using (DbConnection connection = new NpgsqlConnection(_connectionString))
+        {
+            connection.Open();
+            DbTransaction dbTransaction;
+            using (dbTransaction = connection.BeginTransaction())
+            {
+                DbCommand dbCommand;
+                using (dbCommand = connection.CreateCommand())
+                {
+                    dbCommand.Transaction = dbTransaction;
+                    //-----
+                    try
+                    {
+                        clsCommonFunction objCommonFunction = new clsCommonFunction((clsUser)Session["User"]);
+                        clsCommonFunc func = new clsCommonFunc((clsUser)Session["User"]);
+                        //Set lock
+                        objCommonFunction.funReturnstring_forUpdate(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]) + ".m_village_census_check", Convert.ToString(Session["ccode"]), ref dbCommand);
+
+                        string mutation_no = Convert.ToString(Session["MutationDetail"]).Split('#')[0];
+
+                        objCommonFunction.funInserSingleValueSevarthID(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".mutregister", "ccode, mut_no, mut_date, mut_type, mut_name, mut_info_date,talathi_id,mut_status_code", "'" + Convert.ToString(Session["ccode"]) + "'," + mutation_no + ",'" + func.ConvertDateToMMddyyyyFormat(lblmutationdate.Text) + "',59,'" + lblMutationName.Text + "','" + func.ConvertDateToMMddyyyyFormat(Convert.ToString(Session["MutationDetail"]).Split('#')[4]) + "','" + Convert.ToString(Session["username"]) + "',1", Convert.ToString(Session["username"]), ref dbCommand);
+                        foreach (GridViewRow row in grd.Rows)
+                        {
+                            string pin = ((Label)row.FindControl("lblColumn")).Text;
+                            string pin1 = ((Label)row.FindControl("lblColumn1")).Text;
+                            string pin2 = ((Label)row.FindControl("lblColumn2")).Text;
+                            string pin3 = ((Label)row.FindControl("lblColumn3")).Text;
+                            string pin4 = ((Label)row.FindControl("lblColumn4")).Text;
+                            string pin5 = ((Label)row.FindControl("lblColumn5")).Text;
+                            string pin6 = ((Label)row.FindControl("lblColumn6")).Text;
+                            string pin7 = ((Label)row.FindControl("lblColumn7")).Text;
+                            string pin8 = ((Label)row.FindControl("lblColumn8")).Text;
+                            string name = ((Label)row.FindControl("lblname")).Text;
+                            string khata_no = ((Label)row.FindControl("lblkhata_no")).Text;
+                            string uid = ((Label)row.FindControl("lblAdhar")).Text;
+                            string batch_id = ((Label)row.FindControl("lblBatchNumber")).Text;
+                            string batch_date = ((Label)row.FindControl("lblBachDate")).Text;
+                            string seeding_id = ((Label)row.FindControl("lblseeding_id")).Text;
+
+                            objCommonFunction.funInserSingleValueSevarthID(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi", "ccode, mut_no, pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8,ref_date1,or_code2,remark", "'" + Convert.ToString(Session["ccode"]) + "'," + mutation_no + ",'" + pin + "','" + pin1 + "','" + pin2 + "','" + pin3 + "','" + pin4 + "','" + pin5 + "','" + pin6 + "','" + pin7 + "','" + pin8 + "','" + func.ConvertDateToMMddyyyyFormat(batch_date) + "','" + batch_id + "','" + seeding_id + "'", Convert.ToString(Session["username"]), ref dbCommand);
+                            objCommonFunction.funInserSingleValueSevarthID(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".mut_kharedi_seller", "ccode, mut_no, pin,pin1,pin2,pin3,pin4,pin5,pin6,pin7,pin8,seller_name,seller_khata_no,remark", "'" + Convert.ToString(Session["ccode"]) + "'," + mutation_no + ",'" + pin + "','" + pin1 + "','" + pin2 + "','" + pin3 + "','" + pin4 + "','" + pin5 + "','" + pin6 + "','" + pin7 + "','" + pin8 + "','" + name + "','" + khata_no + "','" + uid + "'", Convert.ToString(Session["username"]), ref dbCommand);
+                            objCommonFunction.funUpdateValue(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".khata_aadhaar_seeding", "mut_no=" + mutation_no, "ccode='" + Convert.ToString(Session["ccode"]) + "' and batch_no=" + batch_id + "  and pin='" + pin + "' and pin1='" + pin1 + "' and pin2='" + pin2 + "' and pin3='" + pin3 + "' and pin4='" + pin4 + "' and pin5='" + pin5 + "' and pin6='" + pin6 + "' and pin7='" + pin7 + "' and pin8='" + pin8 + "' ", ref dbCommand);
+
+                        }
+                       
+                        objCommonFunction.funInserSingleValueSevarthID(Convert.ToString(Session["DataBaseName"]).ToString(), Convert.ToString(Session["SchemaName"]).ToString() + ".mut_deal", "ccode, mut_no, deal_text", "'" + Convert.ToString(Session["ccode"]) + "'," + mutation_no + ",'" + txtDeal.Text + "'", Convert.ToString(Session["username"]), ref dbCommand);
+
+                        objCommonFunction.updateMutationNO(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]), Convert.ToString(Session["ccode"]), Convert.ToInt32(mutation_no), Convert.ToString(Session["UserName"]), ref dbCommand);
+                        objCommonFunction.setMutationFlag(Convert.ToString(Session["DataBaseName"]), Convert.ToString(Session["SchemaName"]), Convert.ToString(Session["ccode"]), "T", ref dbCommand);
+                        dbTransaction.Commit();
+                        string popupscript = "alert('माहिती साठवली.' )";
+                        ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+                        grd.DataSource = null;
+                        grd.DataBind();
+                        btnsave.Enabled = false;
+                    }
+                    catch (NpgsqlException x)
+                    {
+                        if (x.Code == "55P03")
+                        {
+                            string popupscript = "alert('* सदर गावामध्ये अन्य वापरकर्त्याकडून काम सुरू आहे.' )";
+                            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+
+                        }
+                        else
+                        {
+                            string popupscript = "alert('" + x.Message.Replace("'", " ") + "' )";
+                            ScriptManager.RegisterStartupScript(UpdatePanel1, UpdatePanel1.GetType(), "popupscript", popupscript, true);
+                        }
+
+                        dbTransaction.Rollback();
+                        ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+                        if (Session["UserName"] != null)
+                            error = excpt.Setex(x, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+                        else
+                            error = excpt.Setex(x, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + x.TargetSite.Name + "#" + x.StackTrace.Substring(x.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["MutationDetail"]).Split('#')[0]);
+
+                       
+                    }
+                    catch (Exception ex)
+                    {
+                        dbTransaction.Rollback();
+                        ExceptionHandling excpt = new ExceptionHandling(); string error = "";
+                        if (Session["UserName"] != null)
+                            error = excpt.Setex(ex, Page.Request.FilePath, Convert.ToString(Session["UserName"]), System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                        else
+                            error = excpt.Setex(ex, Page.Request.FilePath, "Unknown", System.Reflection.MethodBase.GetCurrentMethod().Name + "#" + ex.TargetSite.Name + "#" + ex.StackTrace.Substring(ex.StackTrace.LastIndexOf(' ')), "", Request.Url.Authority, Convert.ToString(Session["ccode"]), Convert.ToString(Session["mut_no"]));
+                        dbTransaction.Rollback();
+                        return;
+                    }
+                }
+            }
+            connection.Close();
+
+            //--By Ar on 17/11/2014
+        }
+
+    }
+  
+   
+}

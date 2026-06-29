@@ -1,0 +1,1148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tns//tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s1="http://www.ns1.com" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tns//tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tns//tempuri.org/">
+      <s:element name="HelloWorld">
+        <s:complexType />
+      </s:element>
+      <s:element name="HelloWorldResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HelloWorldResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIndex2Details">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIndex2DetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIndex2DetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdf">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdfResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPdfResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIndex2DetailsinJSON">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetIndex2DetailsinJSONResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetIndex2DetailsinJSONResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHtml">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHtmlResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHtmlResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MobileFormRegistration">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Occupation" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="MobileNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="address" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="pincode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraimino" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimserialno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasubscriberid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraoperatorname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasdk" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paranetworkcountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimcountry" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MobileFormRegistrationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MobileFormRegistrationResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHtmlForMobile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraimino" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimserialno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasubscriberid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraoperatorname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasdk" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paranetworkcountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimcountry" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetHtmlForMobileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetHtmlForMobileResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdfForMobile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraimino" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimserialno" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasubscriberid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paraoperatorname" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasdk" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="paranetworkcountry" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="parasimcountry" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdfForMobileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetPdfForMobileResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdfByTokenKey">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="usercode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetPdfByTokenKeyResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetSinglePanIndex2Details">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PanArrayCommaSepareted" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSinglePanIndex2DetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSinglePanIndex2DetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDocumentStatus">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="uniquedocnumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetDocumentStatusResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetDocumentStatusResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLinkageSummary">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="lr_month" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="lr_year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLinkageSummaryResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLinkageSummaryResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRegistrationSummaryforpr">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="pr_fromday" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pr_frommonth" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pr_fromyear" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pr_today" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pr_tomonth" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="pr_toyear" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetRegistrationSummaryforprResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetRegistrationSummaryforprResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadScanDoc">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="usercode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DownloadScanDocResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DownloadScanDocResult" type="s:base64Binary" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="string" nillable="true" type="s:string" />
+      <s:element name="DataSet" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:element ref="s:schema" />
+            <s:any />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="base64Binary" nillable="true" type="s:base64Binary" />
+    </s:schema>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://www.ns1.com">
+      <s:element name="ns1">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="para_srocode" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Doc" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="para_Year" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Username" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserIpAddress" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="getDetailssendDetailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="getDetailssendDetailsResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="HelloWorldSoapIn">
+    <wsdl:part name="parameters" element="tns:HelloWorld" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldSoapOut">
+    <wsdl:part name="parameters" element="tns:HelloWorldResponse" />
+  </wsdl:message>
+  <wsdl:message name="getDetailssendDetailsSoapIn">
+    <wsdl:part name="parameters" element="s1:ns1" />
+  </wsdl:message>
+  <wsdl:message name="getDetailssendDetailsSoapOut">
+    <wsdl:part name="parameters" element="s1:getDetailssendDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIndex2Details" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIndex2DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPdf" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPdfResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsinJSONSoapIn">
+    <wsdl:part name="parameters" element="tns:GetIndex2DetailsinJSON" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsinJSONSoapOut">
+    <wsdl:part name="parameters" element="tns:GetIndex2DetailsinJSONResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHtml" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHtmlResponse" />
+  </wsdl:message>
+  <wsdl:message name="MobileFormRegistrationSoapIn">
+    <wsdl:part name="parameters" element="tns:MobileFormRegistration" />
+  </wsdl:message>
+  <wsdl:message name="MobileFormRegistrationSoapOut">
+    <wsdl:part name="parameters" element="tns:MobileFormRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlForMobileSoapIn">
+    <wsdl:part name="parameters" element="tns:GetHtmlForMobile" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlForMobileSoapOut">
+    <wsdl:part name="parameters" element="tns:GetHtmlForMobileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfForMobileSoapIn">
+    <wsdl:part name="parameters" element="tns:GetPdfForMobile" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfForMobileSoapOut">
+    <wsdl:part name="parameters" element="tns:GetPdfForMobileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfByTokenKeySoapIn">
+    <wsdl:part name="parameters" element="tns:GetPdfByTokenKey" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfByTokenKeySoapOut">
+    <wsdl:part name="parameters" element="tns:GetPdfByTokenKeyResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSinglePanIndex2DetailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSinglePanIndex2Details" />
+  </wsdl:message>
+  <wsdl:message name="GetSinglePanIndex2DetailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSinglePanIndex2DetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentStatusSoapIn">
+    <wsdl:part name="parameters" element="tns:GetDocumentStatus" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentStatusSoapOut">
+    <wsdl:part name="parameters" element="tns:GetDocumentStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLinkageSummarySoapIn">
+    <wsdl:part name="parameters" element="tns:GetLinkageSummary" />
+  </wsdl:message>
+  <wsdl:message name="GetLinkageSummarySoapOut">
+    <wsdl:part name="parameters" element="tns:GetLinkageSummaryResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetRegistrationSummaryforprSoapIn">
+    <wsdl:part name="parameters" element="tns:GetRegistrationSummaryforpr" />
+  </wsdl:message>
+  <wsdl:message name="GetRegistrationSummaryforprSoapOut">
+    <wsdl:part name="parameters" element="tns:GetRegistrationSummaryforprResponse" />
+  </wsdl:message>
+  <wsdl:message name="DownloadScanDocSoapIn">
+    <wsdl:part name="parameters" element="tns:DownloadScanDoc" />
+  </wsdl:message>
+  <wsdl:message name="DownloadScanDocSoapOut">
+    <wsdl:part name="parameters" element="tns:DownloadScanDocResponse" />
+  </wsdl:message>
+  <wsdl:message name="HelloWorldHttpGetIn" />
+  <wsdl:message name="HelloWorldHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="getDetailssendDetailsHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="UserIpAddress" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="getDetailssendDetailsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfHttpGetOut">
+    <wsdl:part name="Body" element="tns:base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsinJSONHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetIndex2DetailsinJSONHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="MobileFormRegistrationHttpGetIn">
+    <wsdl:part name="Name" type="s:string" />
+    <wsdl:part name="Occupation" type="s:string" />
+    <wsdl:part name="MobileNo" type="s:string" />
+    <wsdl:part name="email" type="s:string" />
+    <wsdl:part name="address" type="s:string" />
+    <wsdl:part name="pincode" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="paraimino" type="s:string" />
+    <wsdl:part name="parasimserialno" type="s:string" />
+    <wsdl:part name="parasubscriberid" type="s:string" />
+    <wsdl:part name="paraoperatorname" type="s:string" />
+    <wsdl:part name="parasdk" type="s:string" />
+    <wsdl:part name="paranetworkcountry" type="s:string" />
+    <wsdl:part name="parasimcountry" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="MobileFormRegistrationHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlForMobileHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="paraimino" type="s:string" />
+    <wsdl:part name="parasimserialno" type="s:string" />
+    <wsdl:part name="parasubscriberid" type="s:string" />
+    <wsdl:part name="paraoperatorname" type="s:string" />
+    <wsdl:part name="parasdk" type="s:string" />
+    <wsdl:part name="paranetworkcountry" type="s:string" />
+    <wsdl:part name="parasimcountry" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetHtmlForMobileHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfForMobileHttpGetIn">
+    <wsdl:part name="para_srocode" type="s:string" />
+    <wsdl:part name="para_Doc" type="s:string" />
+    <wsdl:part name="para_Year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+    <wsdl:part name="paraimino" type="s:string" />
+    <wsdl:part name="parasimserialno" type="s:string" />
+    <wsdl:part name="parasubscriberid" type="s:string" />
+    <wsdl:part name="paraoperatorname" type="s:string" />
+    <wsdl:part name="parasdk" type="s:string" />
+    <wsdl:part name="paranetworkcountry" type="s:string" />
+    <wsdl:part name="parasimcountry" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfForMobileHttpGetOut">
+    <wsdl:part name="Body" element="tns:base64Binary" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfByTokenKeyHttpGetIn">
+    <wsdl:part name="usercode" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetPdfByTokenKeyHttpGetOut" />
+  <wsdl:message name="GetSinglePanIndex2DetailsHttpGetIn">
+    <wsdl:part name="PanArrayCommaSepareted" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetSinglePanIndex2DetailsHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentStatusHttpGetIn">
+    <wsdl:part name="uniquedocnumber" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetDocumentStatusHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetLinkageSummaryHttpGetIn">
+    <wsdl:part name="lr_month" type="s:string" />
+    <wsdl:part name="lr_year" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetLinkageSummaryHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="GetRegistrationSummaryforprHttpGetIn">
+    <wsdl:part name="pr_fromday" type="s:string" />
+    <wsdl:part name="pr_frommonth" type="s:string" />
+    <wsdl:part name="pr_fromyear" type="s:string" />
+    <wsdl:part name="pr_today" type="s:string" />
+    <wsdl:part name="pr_tomonth" type="s:string" />
+    <wsdl:part name="pr_toyear" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetRegistrationSummaryforprHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataSet" />
+  </wsdl:message>
+  <wsdl:message name="DownloadScanDocHttpGetIn">
+    <wsdl:part name="usercode" type="s:string" />
+    <wsdl:part name="Username" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="DownloadScanDocHttpGetOut">
+    <wsdl:part name="Body" element="tns:base64Binary" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldSoapIn" />
+      <wsdl:output message="tns:HelloWorldSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getDetailssendDetails">
+      <wsdl:input message="tns:getDetailssendDetailsSoapIn" />
+      <wsdl:output message="tns:getDetailssendDetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2Details">
+      <wsdl:input message="tns:GetIndex2DetailsSoapIn" />
+      <wsdl:output message="tns:GetIndex2DetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdf">
+      <wsdl:input message="tns:GetPdfSoapIn" />
+      <wsdl:output message="tns:GetPdfSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2DetailsinJSON">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in JSON Formate.</wsdl:documentation>
+      <wsdl:input message="tns:GetIndex2DetailsinJSONSoapIn" />
+      <wsdl:output message="tns:GetIndex2DetailsinJSONSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHtml">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in html.</wsdl:documentation>
+      <wsdl:input message="tns:GetHtmlSoapIn" />
+      <wsdl:output message="tns:GetHtmlSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MobileFormRegistration">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Insert Mobile Form Registration.</wsdl:documentation>
+      <wsdl:input message="tns:MobileFormRegistrationSoapIn" />
+      <wsdl:output message="tns:MobileFormRegistrationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHtmlForMobile">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in html For Mobile Users Only.</wsdl:documentation>
+      <wsdl:input message="tns:GetHtmlForMobileSoapIn" />
+      <wsdl:output message="tns:GetHtmlForMobileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfForMobile">
+      <wsdl:input message="tns:GetPdfForMobileSoapIn" />
+      <wsdl:output message="tns:GetPdfForMobileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfByTokenKey">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in pdf.</wsdl:documentation>
+      <wsdl:input message="tns:GetPdfByTokenKeySoapIn" />
+      <wsdl:output message="tns:GetPdfByTokenKeySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSinglePanIndex2Details">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details of single PAN</wsdl:documentation>
+      <wsdl:input message="tns:GetSinglePanIndex2DetailsSoapIn" />
+      <wsdl:output message="tns:GetSinglePanIndex2DetailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document LR</wsdl:documentation>
+      <wsdl:input message="tns:GetDocumentStatusSoapIn" />
+      <wsdl:output message="tns:GetDocumentStatusSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLinkageSummary">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document LR</wsdl:documentation>
+      <wsdl:input message="tns:GetLinkageSummarySoapIn" />
+      <wsdl:output message="tns:GetLinkageSummarySoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationSummaryforpr">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document PRCARD formate Date MM/DD/YYYY</wsdl:documentation>
+      <wsdl:input message="tns:GetRegistrationSummaryforprSoapIn" />
+      <wsdl:output message="tns:GetRegistrationSummaryforprSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadScanDoc">
+      <wsdl:input message="tns:DownloadScanDocSoapIn" />
+      <wsdl:output message="tns:DownloadScanDocSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="ServiceHttpGet">
+    <wsdl:operation name="HelloWorld">
+      <wsdl:input message="tns:HelloWorldHttpGetIn" />
+      <wsdl:output message="tns:HelloWorldHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="getDetailssendDetails">
+      <wsdl:input message="tns:getDetailssendDetailsHttpGetIn" />
+      <wsdl:output message="tns:getDetailssendDetailsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2Details">
+      <wsdl:input message="tns:GetIndex2DetailsHttpGetIn" />
+      <wsdl:output message="tns:GetIndex2DetailsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdf">
+      <wsdl:input message="tns:GetPdfHttpGetIn" />
+      <wsdl:output message="tns:GetPdfHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2DetailsinJSON">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in JSON Formate.</wsdl:documentation>
+      <wsdl:input message="tns:GetIndex2DetailsinJSONHttpGetIn" />
+      <wsdl:output message="tns:GetIndex2DetailsinJSONHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHtml">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in html.</wsdl:documentation>
+      <wsdl:input message="tns:GetHtmlHttpGetIn" />
+      <wsdl:output message="tns:GetHtmlHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MobileFormRegistration">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Insert Mobile Form Registration.</wsdl:documentation>
+      <wsdl:input message="tns:MobileFormRegistrationHttpGetIn" />
+      <wsdl:output message="tns:MobileFormRegistrationHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetHtmlForMobile">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in html For Mobile Users Only.</wsdl:documentation>
+      <wsdl:input message="tns:GetHtmlForMobileHttpGetIn" />
+      <wsdl:output message="tns:GetHtmlForMobileHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfForMobile">
+      <wsdl:input message="tns:GetPdfForMobileHttpGetIn" />
+      <wsdl:output message="tns:GetPdfForMobileHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfByTokenKey">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details in pdf.</wsdl:documentation>
+      <wsdl:input message="tns:GetPdfByTokenKeyHttpGetIn" />
+      <wsdl:output message="tns:GetPdfByTokenKeyHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSinglePanIndex2Details">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Gets Index2 Details of single PAN</wsdl:documentation>
+      <wsdl:input message="tns:GetSinglePanIndex2DetailsHttpGetIn" />
+      <wsdl:output message="tns:GetSinglePanIndex2DetailsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentStatus">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document LR</wsdl:documentation>
+      <wsdl:input message="tns:GetDocumentStatusHttpGetIn" />
+      <wsdl:output message="tns:GetDocumentStatusHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLinkageSummary">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document LR</wsdl:documentation>
+      <wsdl:input message="tns:GetLinkageSummaryHttpGetIn" />
+      <wsdl:output message="tns:GetLinkageSummaryHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationSummaryforpr">
+      <wsdl:documentation xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">Status Of Document PRCARD formate Date MM/DD/YYYY</wsdl:documentation>
+      <wsdl:input message="tns:GetRegistrationSummaryforprHttpGetIn" />
+      <wsdl:output message="tns:GetRegistrationSummaryforprHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadScanDoc">
+      <wsdl:input message="tns:DownloadScanDocHttpGetIn" />
+      <wsdl:output message="tns:DownloadScanDocHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap:operation soapAction="http://tns//tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getDetailssendDetails">
+      <soap:operation soapAction="http://www.ns1.com/DocumentLiteral" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2Details">
+      <soap:operation soapAction="http://tns//tempuri.org/GetIndex2Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdf">
+      <soap:operation soapAction="http://tns//tempuri.org/GetPdf" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2DetailsinJSON">
+      <soap:operation soapAction="http://tns//tempuri.org/GetIndex2DetailsinJSON" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtml">
+      <soap:operation soapAction="http://tns//tempuri.org/GetHtml" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MobileFormRegistration">
+      <soap:operation soapAction="http://tns//tempuri.org/MobileFormRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtmlForMobile">
+      <soap:operation soapAction="http://tns//tempuri.org/GetHtmlForMobile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfForMobile">
+      <soap:operation soapAction="http://tns//tempuri.org/GetPdfForMobile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfByTokenKey">
+      <soap:operation soapAction="http://tns//tempuri.org/GetPdfByTokenKey" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSinglePanIndex2Details">
+      <soap:operation soapAction="http://tns//tempuri.org/GetSinglePanIndex2Details" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentStatus">
+      <soap:operation soapAction="http://tns//tempuri.org/GetDocumentStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLinkageSummary">
+      <soap:operation soapAction="http://tns//tempuri.org/GetLinkageSummary" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationSummaryforpr">
+      <soap:operation soapAction="http://tns//tempuri.org/GetRegistrationSummaryforpr" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadScanDoc">
+      <soap:operation soapAction="http://tns//tempuri.org/DownloadScanDoc" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="HelloWorld">
+      <soap12:operation soapAction="http://tns//tempuri.org/HelloWorld" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getDetailssendDetails">
+      <soap12:operation soapAction="http://www.ns1.com/DocumentLiteral" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2Details">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetIndex2Details" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdf">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetPdf" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2DetailsinJSON">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetIndex2DetailsinJSON" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtml">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetHtml" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MobileFormRegistration">
+      <soap12:operation soapAction="http://tns//tempuri.org/MobileFormRegistration" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtmlForMobile">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetHtmlForMobile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfForMobile">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetPdfForMobile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfByTokenKey">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetPdfByTokenKey" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSinglePanIndex2Details">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetSinglePanIndex2Details" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentStatus">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetDocumentStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLinkageSummary">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetLinkageSummary" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationSummaryforpr">
+      <soap12:operation soapAction="http://tns//tempuri.org/GetRegistrationSummaryforpr" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadScanDoc">
+      <soap12:operation soapAction="http://tns//tempuri.org/DownloadScanDoc" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceHttpGet" type="tns:ServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="HelloWorld">
+      <http:operation location="/HelloWorld" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getDetailssendDetails">
+      <http:operation location="/getDetailssendDetails" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2Details">
+      <http:operation location="/GetIndex2Details" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdf">
+      <http:operation location="/GetPdf" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetIndex2DetailsinJSON">
+      <http:operation location="/GetIndex2DetailsinJSON" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtml">
+      <http:operation location="/GetHtml" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MobileFormRegistration">
+      <http:operation location="/MobileFormRegistration" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetHtmlForMobile">
+      <http:operation location="/GetHtmlForMobile" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfForMobile">
+      <http:operation location="/GetPdfForMobile" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPdfByTokenKey">
+      <http:operation location="/GetPdfByTokenKey" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output />
+    </wsdl:operation>
+    <wsdl:operation name="GetSinglePanIndex2Details">
+      <http:operation location="/GetSinglePanIndex2Details" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDocumentStatus">
+      <http:operation location="/GetDocumentStatus" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLinkageSummary">
+      <http:operation location="/GetLinkageSummary" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationSummaryforpr">
+      <http:operation location="/GetRegistrationSummaryforpr" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadScanDoc">
+      <http:operation location="/DownloadScanDoc" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="https://pdeigr.maharashtra.gov.in/IgrData/Service.asmx" />
+    </wsdl:port>
+   
+    <wsdl:port name="ServiceHttpGet" binding="tns:ServiceHttpGet">
+      <http:address location="https://pdeigr.maharashtra.gov.in/IgrData/Service.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

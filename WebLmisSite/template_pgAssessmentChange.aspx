@@ -1,0 +1,383 @@
+﻿<%@ Page Title="नियंत्रित सत्ता प्रकाराची नोंद" Language="C#" MasterPageFile="~/InnerMaster.master" AutoEventWireup="true" Async="true" CodeFile="template_pgAssessmentChange.aspx.cs" Inherits="template_pgAssessmentChange" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    
+    <style type="text/css" charset="utf-8">
+       
+          tr:hover { 
+   background-color: #FF5733;
+}
+</style>
+     <script type="text/javascript" language="javascript">
+
+         var myNamespace = {};
+
+         myNamespace.round = function (number, precision) {
+             var factor = Math.pow(10, precision);
+             var tempNumber = number * factor;
+             var roundedTempNumber = Math.round(tempNumber);
+             return roundedTempNumber / factor;
+         };
+
+
+         function CheckAllEmp(Checkbox) {
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+             for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+                 try {                     
+                         GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = Checkbox.checked;                    
+                 }
+                 catch (Ex)
+                 { }
+
+             }
+         }
+         
+         //this javascript function is called on on onclick event of cbH1 checkbox 
+         //this function is used to convert all survey area from hector to aar
+
+         function CheckAllEmp1(Checkbox) {            
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+             GridVwHeaderChckbox.rows[0].cells[12].getElementsByTagName("INPUT")[0].checked = false;
+             for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+
+                 if (Checkbox.checked) {
+                     GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0].checked = true;
+                     GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = myNamespace.round((Number(GridVwHeaderChckbox.rows[i].cells[10].getElementsByTagName("SPAN")[0].innerHTML) * 100),4) + ' आर.चौ.मी';
+                     GridVwHeaderChckbox.rows[i].style.backgroundColor = '#6BA225';
+                     GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0].checked = false;
+                     GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = true;
+                 }
+                 else {
+                     GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0].checked = false;
+                     GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = '';
+                     GridVwHeaderChckbox.rows[i].style.backgroundColor = '';
+                     GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                 }
+            }
+         }
+
+         //this javascript function is called on on onclick event of cbH2 checkbox 
+         //this function is used to convert all survey area from sqm to aar
+
+         function CheckAllEmp2(Checkbox) {
+            
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+             GridVwHeaderChckbox.rows[0].cells[11].getElementsByTagName("INPUT")[0].checked = false;
+              for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+                  if (Checkbox.checked) {
+                      GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0].checked = true;
+                      GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = myNamespace.round((Number(GridVwHeaderChckbox.rows[i].cells[10].getElementsByTagName("SPAN")[0].innerHTML) / 100),4) + ' आर.चौ.मी';
+                      GridVwHeaderChckbox.rows[i].style.backgroundColor = '#6BA225';
+                      GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0].checked = false;
+                      GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = true;
+                  }
+                  else {
+                      GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0].checked = false;
+                      GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = '';
+                      GridVwHeaderChckbox.rows[i].style.backgroundColor = '';
+                      GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                  }
+              }
+         }
+
+         //this javascript function is called on on onclick event of cb1 checkbox 
+         //this function is used to convert selected survey area from hector to aar
+         function CheckOneH(Checkbox) {
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+            
+              for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+
+                  if (Checkbox == GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0]) {
+                      if (Checkbox.checked) {
+                          GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = true;
+                          GridVwHeaderChckbox.rows[i].style.backgroundColor = '#6BA225';
+                          GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0].checked = false;
+                          GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = myNamespace.round((Number(GridVwHeaderChckbox.rows[i].cells[10].getElementsByTagName("SPAN")[0].innerHTML) * 100), 4) + ' आर.चौ.मी';
+                      }
+                      else
+                      {
+                          GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = '';
+                          GridVwHeaderChckbox.rows[i].style.backgroundColor = '';
+                          GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                      }
+                  }                 
+              }
+         }
+
+         //this javascript function is called on on onclick event of cb2 checkbox 
+         //this function is used to convert selected survey area from sqm to hector
+         function CheckOneSQM(Checkbox) {
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+
+             for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+
+                 if (Checkbox == GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0]) {
+                     if (Checkbox.checked) {
+                         GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = true;
+                         GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0].checked = false;
+                         GridVwHeaderChckbox.rows[i].style.backgroundColor = '#6BA225';
+                         GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = myNamespace.round((Number(GridVwHeaderChckbox.rows[i].cells[10].getElementsByTagName("SPAN")[0].innerHTML) / 100), 4) + ' आर.चौ.मी';
+                     }
+                     else {
+                         GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = '';
+                         GridVwHeaderChckbox.rows[i].style.backgroundColor = '';
+                         GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                     }
+                 }
+             }
+         }
+
+         // this javascript function is called on onclick event of chkselect checkbox 
+         function CheckOne(Checkbox) {
+             var GridVwHeaderChckbox = document.getElementById("<%=gdvSurveySearch.ClientID %>");
+
+              for (i = 1; i < GridVwHeaderChckbox.rows.length; i++) {
+
+                  if (Checkbox == GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0]) {
+                      //if  chkselect's checkbox is checked then set it to uncheck
+                      if (Checkbox.checked) {
+                          GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                             }
+                      else {
+                          //if  chkselect's checkbox is unchecked then reset all other checkboxes and lables of the row
+                          GridVwHeaderChckbox.rows[i].cells[13].getElementsByTagName("SPAN")[0].innerHTML = '';
+                          GridVwHeaderChckbox.rows[i].style.backgroundColor = '';
+                          GridVwHeaderChckbox.rows[i].cells[0].getElementsByTagName("INPUT")[0].checked = false;
+                          GridVwHeaderChckbox.rows[i].cells[11].getElementsByTagName("INPUT")[0].checked = false;
+                          GridVwHeaderChckbox.rows[i].cells[12].getElementsByTagName("INPUT")[0].checked = false;
+                      }
+                  }
+              }
+         }
+
+
+         // Get the instance of PageRequestManager.
+         var prm = Sys.WebForms.PageRequestManager.getInstance();
+         // Add initializeRequest and endRequest
+         prm.add_initializeRequest(prm_InitializeRequest);
+         prm.add_endRequest(prm_EndRequest);
+
+         // Called when async postback begins
+         function prm_InitializeRequest(sender, args) {
+             // get the divImage and set it to visible
+             var panelProg = $get('divImage');
+             panelProg.style.display = '';
+             // reset label text
+             var lbl = $get('<%= this.lblText.ClientID %>');
+       lbl.innerHTML = 'Loading......';
+   }
+
+   // Called when async postback ends
+   function prm_EndRequest(sender, args) {
+       // get the divImage and hide it again
+       var panelProg = $get('divImage');
+       panelProg.style.display = 'none';
+   }
+
+
+    </script>
+       
+    <div class="row" align="center">
+        &nbsp;&nbsp;
+        </div>
+     <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+        <ContentTemplate>
+    <asp:Panel ID="pnlnew" runat="server" Visible="false">
+
+       <%-- <br />
+        <div class="row">
+             <div align="center">
+
+                 <asp:Label ID="Label5" runat="server" Text="पासून" CssClass="form_lbl"></asp:Label>
+                 &nbsp;&nbsp;&nbsp;<asp:TextBox ID="txtFrom" runat="server" CssClass="form_txt"></asp:TextBox>
+                 &nbsp; &nbsp;<asp:Label ID="Label6" runat="server" Text="पर्यंत" CssClass="form_lbl"></asp:Label>
+                 &nbsp; &nbsp;<asp:TextBox ID="txtTo" runat="server" CssClass="form_txt"></asp:TextBox>
+                 &nbsp; &nbsp;<asp:Button ID="btnFromTO" runat="server" Text="शोधा" CssClass="form_lbl" OnClick="btnFromTO_Click" Width="132px"/>
+
+                 </div>
+            </div>
+         <br />--%>
+        
+        <br />
+        <div class="row">
+            <div align="center">
+                <asp:Label ID="lblGridTitle" runat="server" CssClass="form_lblhead"></asp:Label>
+            </div>
+            <br />
+            
+            <asp:Panel ID="Panel1" runat="server" ScrollBars="Vertical" Height="350px">
+                <asp:GridView ID="gdvSurveySearch" runat="server" AutoGenerateColumns="False" CellPadding="1" TabIndex="1"  BorderWidth="1px" CssClass="grid">
+                    <EmptyDataTemplate>
+                    </EmptyDataTemplate>
+                    <EmptyDataRowStyle HorizontalAlign="center" ForeColor="Red" />
+                    <Columns>
+                        <asp:TemplateField HeaderText="निवडा">
+                             <HeaderTemplate>
+            <asp:CheckBox ID="chkboxheader" onclick="CheckAllEmp(this);"  runat="server" Checked="True" AutoPostBack="True" />
+            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:CheckBox ID="chkselect"  Checked="true" runat="server" />
+                            </ItemTemplate>
+                            <HeaderStyle Width="30px" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="सर्व्हे क्रमांक">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn" runat="server" Text='<%# Eval("pin") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                            <HeaderStyle Width="60px" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन१ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn1" runat="server" Text='<%# Eval("pin1") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन२ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn2" runat="server" Enabled="true" Text='<%# Eval("pin2") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन३ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn3" runat="server" Enabled="true" Text='<%# Eval("pin3") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन४ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn4" runat="server" Enabled="true" Text='<%# Eval("pin4") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन५ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn5" runat="server" Enabled="true" Text='<%# Eval("pin5") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन६ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn6" runat="server" Enabled="true" Text='<%# Eval("pin6") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन७ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn7" runat="server" Enabled="true" Text='<%# Eval("pin7") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="पिन८ ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblColumn8" runat="server" Enabled="true" Text='<%# Eval("pin8") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                         <asp:TemplateField HeaderText="सध्य स्थितीतील क्षेत्र ">
+                            <ItemTemplate>
+                                <asp:Label ID="lblTotalAreaH" runat="server" Enabled="true" Text='<%# Eval("na_area_h") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                                 <asp:Label ID="lblAAR2" runat="server" Enabled="true" Text='आर.चौ.मी'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                         <asp:TemplateField HeaderText="आकारणी दर">
+                            <ItemTemplate>
+                                <asp:Label ID="lblRate" runat="server" Text='<%# Eval("na_rate") %>' CssClass="form_lbl"></asp:Label>  
+                                                       
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="सध्य स्थितीतील आकारणी">
+                            <ItemTemplate>
+                                <asp:Label ID="lblAssessment" runat="server" Enabled="true" Text='<%# Eval("na_assessment") %>'
+                                    CssClass="form_lbl"></asp:Label>
+                                 <asp:Label ID="lblAAR" runat="server" Enabled="true" Text='₹'
+                                    CssClass="form_lbl"></asp:Label>
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+
+                         <asp:TemplateField HeaderText="दुरुस्ती नंतरचे नवीन क्षेत्र">
+                            <ItemTemplate>
+                                <asp:Label ID="lblAssessmentOld" runat="server" Text='<%# Eval("na_assessment_new") %>' CssClass="form_lbl"></asp:Label>  
+                                 <asp:Label ID="lblAAR1" runat="server" Enabled="true" Text='₹'
+                                    CssClass="form_lbl"></asp:Label>                               
+                            </ItemTemplate>
+                            <ItemStyle HorizontalAlign="Center" />
+                        </asp:TemplateField>
+
+                    </Columns>
+                    <FooterStyle CssClass="gridfooter" />
+                    <PagerStyle CssClass="gridpager" VerticalAlign="Top" />
+                    <SelectedRowStyle CssClass="gridselectdrow" />
+                    <HeaderStyle CssClass="gridheader" VerticalAlign="Top" />
+                    <RowStyle CssClass="gridrow" />
+                </asp:GridView>
+            </asp:Panel>           
+           
+            <div class="clear"></div>
+            <div align="center">
+            </div>
+
+            
+                 </asp:Panel>
+                
+                <asp:Panel ID="Panel2" runat="server" >
+                    <div align="center">
+                        <hr />
+                        <asp:Label ID="lbldealinfo" runat="server" Text="व्यवहारासंबंधी माहिती " CssClass="form_lblhead"></asp:Label>
+                        <hr />
+                    </div>
+                    &nbsp;&nbsp;<asp:Label ID="lbldisp2" runat="server" Font-Size="Medium" Text="आदेश क्र"></asp:Label>
+                    &nbsp;&nbsp;<asp:TextBox ID="txtAdeshNo" runat="server" Font-Size="Medium" Width="410px"></asp:TextBox>
+                    &nbsp;&nbsp;<asp:Label ID="lbldisp3" runat="server" Font-Size="Medium" Text="दिनांक"></asp:Label>
+                    <cc1:CalendarExtender ID="cal_extenderdate" runat="server" TargetControlID="txtDate"
+                        BehaviorID="CalendarExtendertxtDate"
+                        PopupButtonID="imgbtnimgdate" Format="dd/MM/yyyy">
+                    </cc1:CalendarExtender>
+                    &nbsp;&nbsp;<asp:TextBox ID="txtDate" runat="server" Font-Size="Medium" Enabled="False"></asp:TextBox>
+                    <img id="imgbtnimgdate" alt="" src="Image/calender.jpg" />
+                   <br />
+                    <hr />
+
+                    &nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;<asp:Button ID="btndeal" runat="server"  Text="व्यवहाराचा तपशील पहा " CssClass="form_lbl" OnClick="btndeal_Click" />
+                    &nbsp;&nbsp;&nbsp;
+                   <div style="float:right;margin-right:300px;color: black;border:1px solid black"> <asp:Label ID="txtdeal" runat="server"></asp:Label></div>
+
+                    <br />
+                    <div class="clear"></div>
+                </asp:Panel>
+    
+  
+    <br />
+    <div class="row">
+        <center>
+            <asp:Button ID="btnSave" runat="server" Text="  माहिती साठवा" ToolTip=" माहिती साठवा" OnClick="btnSave_Click" Enabled="False" CssClass="form_lbl" />
+        </center>
+    </div>
+            <div id="divImage" style="display: none">
+                         <div id="blur">
+
+                <asp:Panel ID="Panel3" runat="server" CssClass="PanelPopUp" Style="left: 42%; position: absolute; top: 35%" Width="300" Height="100">
+              
+                        <img alt="" src="Image/process.gif"  width="200px" height="300px" />
+                     <asp:Label ID="lblText" runat="server" Font-Bold="true" ForeColor="White" Font-Size="Medium" Text=""></asp:Label>
+                    </asp:Panel>
+            </div>
+                    </div>    </ContentTemplate>
+    </asp:UpdatePanel>
+</asp:Content>
+
