@@ -221,7 +221,10 @@
                         <br />
                         &nbsp;&nbsp;
                         <asp:RadioButton ID="testButton1" runat="server" OnCheckedChanged="testpermission_CheckedChanged" Text="git hub testing purposed" AutoPostBack ="true"  />
+                         &nbsp;&nbsp;
+                        <asp:RadioButton ID="rutuButton1" runat="server" OnCheckedChanged="rutupermission_CheckedChanged" Text="rutuja git hub testing purposed" AutoPostBack ="true"  />
                         <br />
+
                         <%--<asp:RadioButton ID="rdb32G" runat="server" OnCheckedChanged ="rdb32G_CheckedChanged" Text ="आदेशाने भूधारणा बदलणे, अनुषंगिक भोगवटा आणि इतर अधिकारात दुरुस्ती करणे" AutoPostBack ="true" />
                          <br />--%>
 
